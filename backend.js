@@ -32,6 +32,18 @@
   const ensure=()=>loadP||(loadP=loadAll().then(startRealtime));
   const wrapErr=e=>{const err=new Error(e&&e.message||'error');err.code=e&&e.code;return err};
 
+  /* ---------- المساعد الذكي ---------- */
+  window.laferAI={
+    async ask(question,history,context,mode){
+      if(!sb)throw new Error('no backend');
+      const{data}=await sb.auth.getSession();const tok=data&&data.session&&data.session.access_token;
+      if(!tok)throw new Error('سجلي دخول مرة ثانية');
+      const r=await fetch(CFG.SUPABASE_URL+'/functions/v1/ask',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify({question,history:history||[],context:context||'',mode:mode||'ask'})});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok){const m={no_key:'المساعد يحتاج مفتاح Claude في Supabase',auth:'سجلي دخول مرة ثانية',forbidden:'إيميلك مو ضمن فريق اللوحة',api:'Claude ما رد: '+(d.detail||'')}[d.error];throw new Error(m||('خطأ '+r.status))}
+      return d.text||'';
+    }
+  };
   /* ---------- الإشعارات ---------- */
   window.laferPush={
     async save(sub){

@@ -297,6 +297,11 @@ body.dreamy main{padding-bottom:0}body.dreamy footer.foot{margin-top:0}
 .chart svg{width:100%;height:auto;display:block}
 .legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:.3rem}
 .legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:3px;background:var(--c);margin-inline-end:.35rem;vertical-align:-1px}
+.chatlog{max-height:min(55vh,32rem);overflow-y:auto;display:flex;flex-direction:column;gap:.6rem;padding:.2rem}
+.msg{max-width:88%;padding:.7rem .95rem;border-radius:1rem;white-space:pre-wrap;line-height:1.7;font-size:.97rem}
+.msg.user{align-self:flex-start;background:var(--accent);color:#2A0F17;font-weight:600;border-end-start-radius:.3rem}
+.msg.bot{align-self:flex-end;background:rgba(255,255,255,.09);border:1px solid var(--line);border-end-end-radius:.3rem}
+.chatf{display:flex;gap:.5rem;margin-top:.8rem}.chatf input{flex:1}
 .levers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.7rem}
 .lever{position:relative;display:flex;flex-direction:column;gap:.25rem;text-align:start;background:rgba(255,255,255,.06);border:1px solid var(--line);border-inline-start:4px solid var(--lc);border-radius:1rem;padding:.85rem 1rem;color:inherit;font:inherit;cursor:pointer}
 .lever:hover{background:rgba(255,255,255,.1)}
@@ -449,6 +454,7 @@ footer.foot p{color:var(--muted);margin-top:1rem;max-width:24rem}
     <button data-go="clients">العميلات</button>
     <button data-go="calendar">التقويم</button>
     <button data-go="tasks">المهام</button>
+    <button data-go="assistant">المساعد</button>
     <div class="dd"><button class="ddbtn" id="ddbtn" aria-expanded="false" aria-controls="mega">LA FER <svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="mega" id="mega" hidden></div></div>
   </nav>
   <button class="search" id="searchBtn" hidden><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>بحث</button>
@@ -710,7 +716,7 @@ void new Date().toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long
   settingsRef=ws.collection('settings');
   settingsRef.onSnapshot(s=>{const d=s.docs.find(x=>x.id==='strategy');S.strategy=d?d.data():{};show();schedule()},onErr);
   claude.use('downloads').then(d=>CAP.downloads=d);
-  CAP.sample=null;
+  CAP.sample=window.laferAI?async(prompt,o)=>({text:await window.laferAI.ask(prompt,[],'','write')}):null;
   claude.use('assets').then(d=>CAP.assets=d);
 })();
 
@@ -1271,13 +1277,37 @@ function presetData(p){
 function rAssistant(){
   const avail=CAP.sample!==null&&CAP.sample!==undefined;
   const p=PRESETS.find(x=>x[0]===S.preset);
-  return `<div class="ph"><div><h2>المساعد الذكي</h2><p>يكتب لك الردود والعروض والتذكيرات والتقارير بأسلوب LA FER، معتمدًا على الاستراتيجية وبياناتك هنا. راجعي أي نص قبل إرساله.</p></div></div>
+  return `<div class="ph"><div><h2>المساعد الذكي</h2><p>اسأليه عن أي شي في لوحتك، ويجاوبك من بياناتك مباشرة.</p></div></div>
+   <div class="panel chatbox"><div id="chatLog" class="chatlog">${chatHTML()}</div>
+    <form id="chatF" class="chatf"><input id="chatQ" placeholder="مثلًا: وش مهامي هالأسبوع؟" autocomplete="off"${avail?'':' disabled'}><button class="btn primary" type="submit"${avail?'':' disabled'}>اسألي</button></form>
+    <div class="seg" style="margin-top:.6rem">${CHAT_Q.map(q=>`<button type="button" data-chatq="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>
+   <h3 class="sh" style="margin-top:2rem">اكتبي لي نص</h3><p class="hint" style="margin:-.4rem 0 .8rem">ردود وعروض وتذكيرات وتقارير بأسلوب LA FER. راجعي أي نص قبل إرساله.</p>
    ${avail?'':'<p class="note">المساعد الذكي يحتاج Claude، وغير متاح في نسخة الموقع المستقلة.</p>'}
    <div class="seg">${PRESETS.map(x=>`<button data-preset="${x[0]}" aria-pressed="${S.preset===x[0]}">${x[1]}</button>`).join('')}</div>
    ${p[2]?`<label>التفاصيل<textarea id="aiIn" placeholder="${esc(p[2])}" style="min-height:7rem"></textarea></label>`:'<p class="note">يجمع المساعد البيانات المطلوبة من لوحتك تلقائيًا.</p>'}
    <div style="display:flex;gap:.5rem;margin:.8rem 0"><button class="btn primary" id="aiGo"${avail?'':' disabled'}>اكتب</button><button class="btn ghost" id="aiStop" hidden>إيقاف</button><button class="btn ghost" id="aiCopy" hidden>نسخ النص</button></div>
    <div class="out" id="aiOut"><span class="hint">النتيجة تظهر هنا.</span></div>`;
 }
+const CHAT_Q=['وش مهامي اليوم وهالأسبوع؟','كم دخلي هالشهر ومن وين؟','مين العميلة اللي تحتاج انتباه؟','وش المستحقات اللي ما انحصلت؟','لخصي لي وضع كل عميلة'];
+S.chat=S.chat||[];
+function chatHTML(){return S.chat.length?S.chat.map(m=>`<div class="msg ${m.role}">${esc(m.text)}</div>`).join(''):'<p class="hint">اسألي عن مهامك، عميلاتك، دخلك، أهدافك، أو أي شي مسجل في اللوحة.</p>'}
+function aiContext(){
+  const pick=x=>{const o={};for(const[k,v]of Object.entries(x)){if(k==='id'||v===''||v==null||(Array.isArray(v)&&!v.length))continue;o[k]=typeof v==='string'&&v.length>500?v.slice(0,500)+'…':v}return o};
+  const mods={};for(const k of Object.keys(MODS))mods[MODS[k].title+' ['+k+']']=(S.data[k]||[]).map(pick);
+  const metrics=(S.data.clients||[]).map(x=>({name:x.name,status:x.status,lastMonthSales:clLastV(x),growthSinceStart:clGrowth(x),monthlyEarning:(+x.salary||0)+clComm(x)}));
+  return JSON.stringify({today:today(),modules:mods,clientMetrics:metrics,strategy:S.strategy||{}});
+}
+async function chatAsk(q){
+  q=(q||'').trim();if(!q||S.chatBusy)return;if(!window.laferAI)return toast('المساعد غير متاح');
+  const hist=S.chat.slice(-8);S.chat.push({role:'user',text:q});S.chat.push({role:'bot',text:'يفكر…'});S.chatBusy=true;paintChat();
+  try{S.chat[S.chat.length-1].text=await window.laferAI.ask(q,hist,aiContext())||'ما وصلني رد.'}
+  catch(e){S.chat[S.chat.length-1].text='ما قدرت أجاوب: '+(e.message||e)}
+  S.chatBusy=false;paintChat();
+}
+function paintChat(){const el=$('#chatLog');if(!el)return;el.innerHTML=chatHTML();el.scrollTop=el.scrollHeight}
+document.addEventListener('submit',e=>{if(e.target.id!=='chatF')return;e.preventDefault();const i=$('#chatQ');const q=i.value;i.value='';chatAsk(q)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-chatq]');if(b)chatAsk(b.dataset.chatq)});
+
 let aiCtl=null;
 async function runAssistant(){
   const sample=CAP.sample;if(!sample)return toast('المساعد غير متاح هنا');
@@ -1315,7 +1345,7 @@ function rMore(){
   return `<div class="ph"><div><h2>كل الأدوات</h2></div></div>
    <h3 class="sh">الإشعارات</h3><div class="panel" style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between"><div><b>ملخص مهامك كل يوم الساعة ٩ الصبح</b><p id="pushState" style="margin:.3rem 0 0;color:var(--faint);font-size:.9rem">نتحقق من حالة الإشعارات…</p></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn primary" id="pushOn" type="button">فعّلي الإشعارات</button><button class="btn ghost" id="pushTest" type="button" hidden>إشعار تجربة</button></div></div>
    <h3 class="sh">حياتي</h3><div class="mgrid">${t('life','أهدافي',nf(activeLife().length)+' هدف نشط')}${t('checkins','المراجعات',nf(S.data.checkins.length)+' مراجعة')}${t('vision','لوحة الأحلام','الأحلام الكبيرة')}</div>
-   <h3 class="sh">صفحات</h3><div class="mgrid">${t('reports','التقارير','الأداء والدخل')}${t('strategy','الاستراتيجية','رؤية LA FER')}${t('search','البحث','في كل الأقسام')}</div>
+   <h3 class="sh">صفحات</h3><div class="mgrid">${t('assistant','المساعد الذكي','اسأليه عن أي شي في لوحتك')}${t('reports','التقارير','الأداء والدخل')}${t('strategy','الاستراتيجية','رؤية LA FER')}${t('search','البحث','في كل الأقسام')}</div>
    ${BIZ().map(([g,ks])=>`<h3 class="sh">${g}</h3><div class="mgrid">${ks.map(k=>t(k,MODS[k].title,nf(S.data[k].length)+' سجل')).join('')}</div>`).join('')}
    <h3 class="sh">أدوات</h3><div class="mgrid">${t('backup','النسخ والتصدير','إكسل ونسخة احتياطية')}</div>`;
 }
