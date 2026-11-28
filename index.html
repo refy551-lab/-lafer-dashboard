@@ -297,6 +297,11 @@ body.dreamy main{padding-bottom:0}body.dreamy footer.foot{margin-top:0}
 .chart svg{width:100%;height:auto;display:block}
 .legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:.3rem}
 .legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:3px;background:var(--c);margin-inline-end:.35rem;vertical-align:-1px}
+.levers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.7rem}
+.lever{position:relative;display:flex;flex-direction:column;gap:.25rem;text-align:start;background:rgba(255,255,255,.06);border:1px solid var(--line);border-inline-start:4px solid var(--lc);border-radius:1rem;padding:.85rem 1rem;color:inherit;font:inherit;cursor:pointer}
+.lever:hover{background:rgba(255,255,255,.1)}
+.lever b{font-size:1rem}.lever .ls{font-size:.82rem;font-weight:700;color:var(--lc)}.lever .lq{font-size:.85rem;color:var(--muted);line-height:1.5}
+.lever .ld{display:none}
 .tbl{overflow-x:auto;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:1.1rem}
 table{border-collapse:collapse;width:100%;min-width:26rem}
 th,td{padding:.65rem .85rem;text-align:start;border-bottom:1px solid var(--line);font-size:.9rem;vertical-align:top}
@@ -516,8 +521,26 @@ const SERVICES=['جلسة تشخيص','ترتيب الموقع','إطلاق كو
 const CL_KIND=['متجر إلكتروني','مشهورة','شراكة','استشارة'];
 const CL_ST=[['talk','تفاوض'],['active','نشطة'],['paused','متوقفة'],['ended','منتهية']];
 const FIN_CAT=['راتب شهري','نسبة مبيعات','مبلغ مقطوع','عمولة مورد','استشارة','مصروف تشغيل','أخرى'];
-const clComm=x=>(+x.salesLast||0)*(+x.rate||0)/100;
-const clGrowth=x=>{const a=num(x.salesStart),b=num(x.salesLast);if(b==null)return null;return a?(b-a)/a:null};
+const clSales=x=>((S.data&&S.data.csales)||[]).filter(r=>r.client===x.name&&r.month).sort((a,b)=>a.month<b.month?-1:1);
+const clLastV=x=>{const r=clSales(x);return r.length?num(r[r.length-1].sales):num(x.salesLast)};
+const clComm=x=>(clLastV(x)||0)*(+x.rate||0)/100;
+const clGrowth=x=>{const a=num(x.salesStart),b=clLastV(x);if(b==null)return null;return a?(b-a)/a:null};
+const clKey=x=>x.code||x.id;
+/* إطار تشخيص النمو: ١٠ روافع تراجعها مع كل عميلة */
+const LEVERS=[
+ ['offer','المنتج والتسعير','القطع مناسبة للفئة؟ الأسعار والهامش منطقية؟'],
+ ['brand','الهوية والثقة','لوجو وألوان ثابتة، تقييمات، سياسة استرجاع واضحة'],
+ ['store','تجربة المتجر','سرعة، تصنيفات، صفحة منتج تبيع، خطوات دفع قليلة'],
+ ['photo','التصوير والمحتوى البصري','صور واضحة للقصّة والقماش، فيديو، موديل مناسبة'],
+ ['pay','الدفع والشحن','تقسيط، خيارات شحن، وقت توصيل واضح'],
+ ['traffic','جلب الزيارات','المعلنات، الإعلانات الممولة، محتوى الحساب'],
+ ['convert','تحويل الزيارة لطلب','عروض، إطلاقات، ندرة، رسائل السلة المتروكة'],
+ ['retain','الاحتفاظ وتكرار الشراء','قائمة عميلات، واتساب، عروض للعميلات السابقات'],
+ ['service','خدمة العملاء','سرعة الرد، قوالب، تعامل مع الشكاوى والتقييمات'],
+ ['ops','التشغيل والمخزون','توفر المقاسات، الخياطة، وقت التجهيز']];
+const LEV_ST=[['0','ما انفحص بعد'],['1','مشكلة تأخر المبيعات'],['2','قيد التحسين'],['3','ممتاز']];
+const LEV_C={'0':'var(--faint)','1':'var(--bad)','2':'var(--warn)','3':'var(--good)'};
+const NOTE_K=['قرار','ملاحظة','فكرة','اجتماع','نتيجة'];
 const FORMATS=['سلسلة قصص','فيديو قصير','بث مباشر','منشور','أخرى'];
 const CHECKS=[['cFilm','التصوير'],['cEdit','المونتاج'],['cAV','الصوت والصورة'],['cText','النصوص والروابط'],['cApproved','الاعتماد']];
 const platPill=p=>p?[lbl(PLAT,p),p]:null;
@@ -577,7 +600,8 @@ const MODS={
  clients:{title:'العميلات والمشاريع',one:'عميلة',prefix:'CL',desc:'كل متجر أو مشهورة أو شراكة تديرينها: الخدمة، الاتفاق المالي، الأرقام، والخطوة الجاية. المالية هي مرجع المبالغ المحصّلة.',
   fields:[['name','اسم العميلة أو المشروع','text',{req:1}],['kind','النوع','select',{o:opt(CL_KIND)}],['service','الخدمة','select',{o:opt(SERVICES)}],['status','الحالة','select',{o:CL_ST,def:'talk'}],['source','جات عن طريق','text'],['contact','التواصل','text'],['start','تاريخ البداية','date'],['nextReview','موعد المراجعة الربعية','date'],
    ['_s1','الاتفاق المالي','sec'],['salary','الراتب الشهري (ر.س)','number'],['rate','النسبة من المبيعات ٪','number'],['fee','مبلغ مقطوع (ر.س)','number'],['contractRef','معرف العقد','text'],['signed','العقد موقّع','check'],
-   ['_s2','الأرقام','sec'],['salesStart','المبيعات الشهرية قبل البداية (ر.س)','number'],['salesLast','مبيعات آخر شهر (ر.س)','number'],['link','رابط المتجر أو الحساب','text',{full:1}],['notes','ملاحظات والخطوة الجاية','textarea',{full:1}]],
+   ['_s2','الأرقام','sec'],['salesStart','المبيعات الشهرية قبل البداية (ر.س)','number'],['salesLast','مبيعات آخر شهر (ر.س)','number'],['link','رابط المتجر أو الحساب','text',{full:1}],['notes','ملاحظات والخطوة الجاية','textarea',{full:1}],
+   ['_s3','هدف الربع','sec'],['goalSales','هدف المبيعات الشهرية (ر.س)','number'],['focus','أولوية هذا الربع','textarea',{full:1}]],
   board:CL_ST,
   sort:(a,b)=>(+b.salary||0)-(+a.salary||0),
   filters:[['stores','المتاجر',x=>x.kind==='متجر إلكتروني'],['celebs','المشاهير',x=>x.kind==='مشهورة'],['nocon','بدون عقد موقّع',x=>x.status==='active'&&!x.signed]],
@@ -589,9 +613,15 @@ const MODS={
     big:+x.salary||+x.rate||+x.fee?[+x.salary?money(x.salary):'',+x.rate?nf(x.rate)+'٪':'',+x.fee?money(x.fee)+' مقطوع':''].filter(Boolean).join(' + '):'',
     bar:g!=null?[Math.min(1,Math.max(0,g/3)),`المبيعات من ${money(x.salesStart)} إلى ${money(x.salesLast)}${+x.salesStart?' · '+(g>=0?'+':'')+pct(g):''}`,g>0]:null,
     meta:[kv('جات عن طريق',x.source),kv('التواصل',x.contact),x.start?kv('من',dateTxt(x.start)):'',kv('التالي',x.notes),x.link?`<b>المتجر:</b> ${linkOr(x.link)}`:''],
-    acts:[...moveActs({talk:[['active','بدأ الشغل']],active:[['paused','إيقاف مؤقت'],['ended','إنهاء']],paused:[['active','استئناف']]},x.status),...(act&&(+x.salary||+x.rate)?[['toFinance','سجّل مستحق الشهر']]:[]),...(act?[['toReview','مراجعة ربعية']]:[])],
+    acts:[['open','صفحة العميلة'],...moveActs({talk:[['active','بدأ الشغل']],active:[['paused','إيقاف مؤقت'],['ended','إنهاء']],paused:[['active','استئناف']]},x.status),...(act&&(+x.salary||+x.rate)?[['toFinance','سجّل مستحق الشهر']]:[]),...(act?[['toReview','مراجعة ربعية']]:[])],
     alert:act&&x.nextReview&&x.nextReview<=addDays(today(),7)}},
   ev:x=>x.nextReview&&x.status==='active'?[{date:x.nextReview,label:'مراجعة ربعية: '+x.name,c:'var(--accent)',type:'عميلة'}]:[]},
+
+ csales:{title:'سجل المبيعات',one:'شهر مبيعات',prefix:'SL',desc:'أرقام كل عميلة شهر بشهر. هذا اللي يبني الرسم في صفحة العميلة ويحسب نسبتك ونموها.',
+  fields:[['client','العميلة','text',{req:1}],['month','الشهر (اختاري أي يوم فيه)','date',{req:1,def:'_today'}],['sales','المبيعات (ر.س)','number',{req:1}],['orders','عدد الطلبات','number'],['adSpend','مصروف الإعلانات والمعلنات (ر.س)','number'],['visits','زيارات المتجر','number'],['notes','وش صار هالشهر؟','textarea',{full:1}]],
+  sort:(a,b)=>(a.month||'')>(b.month||'')?-1:1,
+  card:x=>{const aov=+x.orders?x.sales/x.orders:null,roas=+x.adSpend?x.sales/x.adSpend:null;return {t:x.client+(x.month?' · '+monthTxt(x.month.slice(0,7)):''),big:num(x.sales)!=null?money(x.sales):'',
+    meta:[num(x.orders)!=null?kv('الطلبات',nf(x.orders)):'',aov?kv('متوسط الطلب',money(aov)):'',roas?kv('عائد الإعلانات',roas.toFixed(1)+'×'):'',kv('ملاحظات',x.notes)]}}},
 
  qreviews:{title:'المراجعات الربعية',one:'مراجعة ربعية',prefix:'QR',desc:'كل ٣ شهور مع كل عميلة: الأرقام، القرارات، وش نجح، وش نغيّر، وهدف الربع الجاي. هذا التقرير هو اللي يثبت قيمتك ويفتح موضوع التجديد.',
   fields:[['client','العميلة','text',{req:1}],['quarter','الفترة','text'],['date','تاريخ الاجتماع','date',{def:'_today'}],['salesBefore','مبيعات أول الفترة (ر.س)','number'],['salesAfter','مبيعات آخر الفترة (ر.س)','number'],
@@ -646,8 +676,8 @@ const MODS={
   card:x=>({t:x.title})}
 };
 const LIFE_GROUP=['حياتي',['life','checkins']];
-const GROUPS=[LIFE_GROUP,['العميلات',['clients','qreviews']],['المال والعقود',['finance','contracts']],['التشغيل',['tasks','contacts']]];
-const PAGES={home:'الرئيسية',calendar:'التقويم',reports:'التقارير',strategy:'استراتيجية LA FER',assistant:'المساعد الذكي',search:'البحث',backup:'النسخ والتصدير',more:'كل الأدوات'};
+const GROUPS=[LIFE_GROUP,['العميلات',['clients','csales','qreviews']],['المال والعقود',['finance','contracts']],['التشغيل',['tasks','contacts']]];
+const PAGES={home:'الرئيسية',calendar:'التقويم',reports:'التقارير',strategy:'استراتيجية LA FER',assistant:'المساعد الذكي',search:'البحث',backup:'النسخ والتصدير',more:'كل الأدوات',client:'صفحة العميلة'};
 const STATIC=new Set(['strategy','assistant','search','backup']);
 const STRAT=[['vision','الرؤية','وين تبين LA FER تكون بعد سنة؟ وبعد ٣ سنوات؟'],['services','الخدمات والباقات','وش الخدمات اللي نقدمها؟ ووش ما نقدمه؟'],['ideal','العميلة المثالية','مين العميلة اللي نبغاها؟ وش وضعها وميزانيتها؟'],['pricing','قواعد التسعير','الراتب الثابت، النسبة، الدفع المقدم، ومتى نرفع السعر؟'],['edge','التميّز','ليش تختارنا العميلة بدل غيرنا؟'],['method','منهجية العمل','التشخيص، البناء، الإطلاق، المراجعة الربعية'],['voice','أسلوب التواصل','كيف نكلم العميلات والموردين؟ وش أوقات الرد؟'],['limits','حدود الشغل','وش اللي ما نسويه؟ ومتى نعتذر عن عميلة؟'],['network','شبكة الموردين','الاستديوهات والمبرمجات والمعلنات ونسب العمولة'],['growth','خطة التوسع','متى أوظف أول مساعدة؟ ووش أفوّض أول؟'],['success','تعريف النجاح','وش الرقم اللي نقيس فيه نجاح الشهر والسنة؟']];
 
@@ -701,22 +731,25 @@ document.addEventListener('click',e=>{const b=e.target.closest('#muteW');if(!b)r
 /* ============ navigation ============ */
 const viewTitle=v=>MODS[v]?MODS[v].title:PAGES[v]||'';
 function go(v,replace){
-  if(!MODS[v]&&!PAGES[v])v='home';
+  let hv=v;if(typeof v==='string'&&v.startsWith('client-')){S.clientKey=v.slice(7);v='client'}else hv=v;
+  if(v==='client'&&!S.clientKey)v='clients',hv='clients';
+  if(!MODS[v]&&!PAGES[v])v=hv='home';
   if(S.view!==v)S.filter='all';
   S.view=v;
-  if(location.hash.slice(1)!==v){replace?history.replaceState(null,'','#'+v):location.hash=v}
+  if(v==='client')hv='client-'+S.clientKey;
+  if(location.hash.slice(1)!==hv){replace?history.replaceState(null,'','#'+hv):location.hash=hv}
   document.title=(v==='home'?'':viewTitle(v)+' | ')+'LA FER';
-  document.querySelectorAll('[data-go]').forEach(b=>{const cur=b.dataset.go===v||(b.closest('nav.bottom')&&b.dataset.go==='more'&&!['home','calendar','clients','tasks','vision'].includes(v));cur?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
-  const fabMod=MODS[v]?v:v==='home'?'tasks':v==='calendar'?'tasks':null;
+  document.querySelectorAll('[data-go]').forEach(b=>{const cur=b.dataset.go===v||(v==='client'&&b.dataset.go==='clients')||(b.closest('nav.bottom')&&b.dataset.go==='more'&&!['home','calendar','clients','tasks','vision','client'].includes(v));cur?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+  const fabMod=MODS[v]?v:v==='home'?'tasks':v==='calendar'?'tasks':v==='client'?'tasks':null;
   $('#fab').hidden=!fabMod;if(fabMod){$('#fab').textContent='+ '+MODS[fabMod].one;$('#fab').dataset.mod=fabMod;$('#ctaAdd').textContent='+ '+MODS[fabMod].one;$('#ctaAdd').dataset.mod=fabMod}
   $('#ctaAdd').hidden=!fabMod||!S.ready;closeMega();
   window.scrollTo(0,0);render();
 }
-window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(S.ready&&v&&v!==S.view)go(v,true)});
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(S.ready&&v&&v!==S.view&&v!=='client-'+S.clientKey)go(v,true)});
 $('#fab').addEventListener('click',()=>openForm($('#fab').dataset.mod));
 $('#ctaAdd').addEventListener('click',()=>openForm($('#ctaAdd').dataset.mod));
 $('#searchBtn').addEventListener('click',()=>go('search'));
-const SHORT={life:'الصحة والمال والدراسة والعائلة',checkins:'وقفة أسبوعية وشهرية',clients:'المتاجر والمشاهير والشراكات',qreviews:'تقرير كل ٣ شهور',finance:'الرواتب والنسب والعمولات',contracts:'الاتفاقات المكتوبة',contacts:'الاستديوهات والمعلنات والعملاء المحتملين',tasks:'الاجتماعات والتشغيل'};
+const SHORT={life:'الصحة والمال والدراسة والعائلة',checkins:'وقفة أسبوعية وشهرية',clients:'المتاجر والمشاهير والشراكات',csales:'أرقام كل عميلة شهريًا',qreviews:'تقرير كل ٣ شهور',finance:'الرواتب والنسب والعمولات',contracts:'الاتفاقات المكتوبة',contacts:'الاستديوهات والمعلنات والعملاء المحتملين',tasks:'الاجتماعات والتشغيل'};
 const groupOf=k=>(GROUPS.find(g=>g[1].includes(k))||[''])[0];
 const BIZ=()=>GROUPS.filter(g=>g!==LIFE_GROUP);
 function renderSide(){
@@ -773,7 +806,7 @@ function render(){
   const v=S.view,el=$('#view');
   if(MODS[v]&&MODS[v].page)el.innerHTML=MODS[v].page();
   else if(MODS[v])el.innerHTML=rModule(v);
-  else el.innerHTML=({home:rHome,calendar:rCalendar,reports:rReports,strategy:rStrategy,assistant:rAssistant,search:rSearch,backup:rBackup,more:rMore})[v]();
+  else el.innerHTML=({home:rHome,calendar:rCalendar,reports:rReports,strategy:rStrategy,assistant:rAssistant,search:rSearch,backup:rBackup,more:rMore,client:rClient})[v]();
   document.body.classList.toggle('dreamy',v==='vision');
   if(v==='search')bindSearch();
   if(v==='home')mountHero();
@@ -1063,6 +1096,96 @@ function rCalendar(){
 }
 
 /* ---------- reports ---------- */
+/* ---------- client page ---------- */
+function rClient(){
+  const D=S.data,x=D.clients.find(c=>clKey(c)===S.clientKey);
+  if(!x)return `<div class="ph"><div><h2>ما لقينا العميلة</h2><p>يمكن انحذفت أو تغيّر رمزها.</p></div></div><button class="btn primary" data-go="clients">رجوع للعميلات</button>`;
+  const t=today(),nm=x.name,id=esc(x.id);
+  const sales=clSales(x),last=sales[sales.length-1],prev=sales[sales.length-2];
+  const lastV=clLastV(x),g=clGrowth(x),mom=last&&prev&&+prev.sales?(last.sales-prev.sales)/prev.sales:null;
+  const earn=(+x.salary||0)+clComm(x);
+  const tasks=D.tasks.filter(k=>k.party===nm),openT=tasks.filter(openTask).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1);
+  const fin=D.finance.filter(f=>f.party===nm),paid=sum(fin,f=>f.paid),due=sum(fin.filter(f=>f.type!=='expense'&&finBal(f)>0),finBal);
+  const revs=D.qreviews.filter(r=>r.client===nm).sort((a,b)=>(a.date||'')>(b.date||'')?-1:1);
+  const cons=D.contracts.filter(c=>c.party===nm);
+  const lev=x.levers||{},rated=LEVERS.filter(([k])=>lev[k]&&+lev[k].s>0),score=rated.length?sum(rated,([k])=>+lev[k].s)/(rated.length*3):null;
+  const goal=num(x.goalSales),gp=goal&&lastV!=null?Math.min(1,lastV/goal):null;
+  const days=x.start?Math.max(0,Math.round((new Date(t)-new Date(x.start))/864e5)):null;
+  const log=(Array.isArray(x.log)?[...x.log]:[]).sort((a,b)=>(a.date||'')<(b.date||'')?1:-1);
+  // توصيات المستشارة: قواعد بسيطة من الأرقام والتشخيص
+  const tips=[];
+  if(!sales.length)tips.push(['info','ابدئي بتسجيل مبيعات كل شهر في «سجل المبيعات». بدون أرقام شهرية ما نقدر نقيس أثر شغلك.']);
+  if(mom!=null&&mom<=-0.1)tips.push(['bad',`المبيعات نزلت ${pct(-mom)} عن الشهر اللي قبله. راجعي «جلب الزيارات» و«تحويل الزيارة لطلب» أول.`]);
+  if(mom!=null&&mom>=0.15)tips.push(['good',`المبيعات طلعت ${pct(mom)} عن الشهر اللي قبله. وثّقي وش اللي اشتغل في سجل القرارات عشان نكرره.`]);
+  if(last&&+last.adSpend&&last.sales/last.adSpend<3)tips.push(['warn',`عائد الإعلانات آخر شهر ${(last.sales/last.adSpend).toFixed(1)}× فقط. القاعدة العامة: أقل من 3× يعني نراجع اختيار المعلنات أو العرض نفسه.`]);
+  if(last&&+last.orders&&prev&&+prev.orders&&last.sales/last.orders<prev.sales/prev.orders*0.9)tips.push(['warn','متوسط قيمة الطلب نزل. جربي طقم أو قطعة مكملة أو شحن مجاني فوق مبلغ معين.']);
+  const probs=LEVERS.filter(([k])=>lev[k]&&lev[k].s==='1');
+  if(probs.length)tips.push(['bad','أولويات التحسين من التشخيص: '+probs.slice(0,3).map(l=>l[1]).join('، ')+'.']);
+  if(!rated.length)tips.push(['info','ما سوّينا تشخيص للمتجر بعد. اضغطي على كل رافعة تحت وقيّميها، وبيطلع لك ترتيب الأولويات.']);
+  if(x.status==='active'&&!x.signed)tips.push(['warn','العميلة نشطة بدون عقد موقّع. اكتبي الاتفاق (الراتب، النسبة، طريقة حساب المبيعات) قبل الشهر الجاي.']);
+  if(x.status==='active'&&!openT.length)tips.push(['info','ما فيه مهام مفتوحة لهالعميلة. حطي خطوة وحدة على الأقل لهالأسبوع.']);
+  if(due>0)tips.push(['warn',`عندك ${money(due)} مستحقة من هالعميلة ما انحصلت.`]);
+  if(x.nextReview&&x.nextReview<=addDays(t,7))tips.push(['info',x.nextReview<t?'موعد المراجعة الربعية فات. جدوليها هالأسبوع.':'المراجعة الربعية قريبة. جهزي أرقام الربع وأهم ٣ قرارات.']);
+  if(goal&&gp!=null&&gp<0.7)tips.push(['warn',`آخر شهر وصل ${pct(gp)} من هدف ${money(goal)}. وش الرافعة اللي لو تحسنت تقفل الفرق؟`]);
+  const TIPC={good:'var(--good)',bad:'var(--bad)',warn:'var(--warn)',info:'var(--info)'};
+  const months=sales.slice(-12).map(r=>r.month.slice(0,7));
+  const btn=(a,l,cls='ghost')=>`<button class="btn ${cls}" type="button" data-act="${a}" data-mod="clients" data-id="${id}">${l}</button>`;
+  return `<div class="ph"><div><button class="lnk" data-go="clients" style="font-size:.9rem;color:var(--faint)">← العميلات</button>
+    <h2>${esc(nm)}</h2><p>${[x.kind,x.service,lbl(CL_ST,x.status),x.source?'جات عن طريق '+esc(x.source):''].filter(Boolean).join(' · ')}</p></div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap">${btn('csale','+ مبيعات شهر','primary')}${btn('cnote','+ ملاحظة أو قرار')}${btn('ctask','+ مهمة')}<button class="btn ghost" type="button" data-edit="clients" data-id="${id}">تعديل البيانات</button></div></div>
+
+  <div class="tiles">
+   <div class="tile hl"><b>${lastV!=null?money(lastV):'—'}</b><span>مبيعات آخر شهر${mom!=null?` · <span style="color:var(--${mom>=0?'good':'bad'})">${mom>=0?'+':''}${pct(mom)}</span>`:''}</span></div>
+   <div class="tile"><b>${g!=null?(g>=0?'+':'')+pct(g):num(x.salesStart)===0&&lastV?'من الصفر':'—'}</b><span>النمو من يوم بدأتي${days!=null?` · ${nf(days)} يوم`:''}</span></div>
+   <div class="tile"><b>${money(earn)}</b><span>دخلك الشهري منها (راتب + ${nf(+x.rate||0)}٪)</span></div>
+   <div class="tile ${due>0?'bad':''}"><b>${money(due)}</b><span>مستحق ما انحصل · محصّل ${money(paid)}</span></div>
+  </div>
+
+  <div class="two" style="margin-top:1.5rem">
+   <div><h3 class="sh">هدف الربع</h3><div class="panel">
+     ${goal?`<div class="gstat"><b>${money(lastV||0)}</b><span>من ${money(goal)} شهريًا</span></div><div class="bar ${gp>=1?'good':''}"><i style="width:${Math.round((gp||0)*100)}%"></i></div>`:'<p class="empty">ما حددنا هدف مبيعات. اضغطي «تعديل البيانات» وحطي هدف شهري واقعي للربع.</p>'}
+     ${x.focus?`<p class="n" style="margin-top:.8rem"><b>الأولوية:</b> ${esc(x.focus)}</p>`:''}
+     ${x.nextReview?`<p class="n"><b>المراجعة الربعية:</b> ${dateTxt(x.nextReview)}</p>`:''}
+   </div></div>
+   <div><h3 class="sh">توصيات <span class="c">${nf(tips.length)}</span></h3><div class="list">
+     ${tips.length?tips.map(([k,txt])=>`<div class="item" style="border-inline-start:4px solid ${TIPC[k]}"><span class="main"><span class="t" style="font-weight:600">${txt}</span></span></div>`).join(''):'<p class="empty">كل شي ماشي صح. كملي على الخطة.</p>'}
+   </div></div>
+  </div>
+
+  <h3 class="sh" style="margin-top:2rem">المبيعات شهر بشهر</h3>
+  ${sales.length?`<div class="panel chart" dir="ltr">${groupBars(months,[{name:'المبيعات',c:'var(--accent)',v:sales.slice(-12).map(r=>+r.sales||0)}])}</div>
+  <div class="tbl" style="margin-top:.8rem"><table><thead><tr><th>الشهر</th><th>المبيعات</th><th>التغير</th><th>الطلبات</th><th>متوسط الطلب</th><th>الإعلانات</th><th>العائد</th></tr></thead><tbody>
+   ${[...sales].reverse().map((r,i,a)=>{const p=a[i+1],ch=p&&+p.sales?(r.sales-p.sales)/p.sales:null;return `<tr><td><button class="lnk" data-edit="csales" data-id="${esc(r.id)}">${monthTxt(r.month.slice(0,7))}</button></td><td>${money(r.sales)}</td><td>${ch==null?'—':`<span style="color:var(--${ch>=0?'good':'bad'})">${ch>=0?'+':''}${pct(ch)}</span>`}</td><td>${num(r.orders)!=null?nf(r.orders):'—'}</td><td>${+r.orders?money(r.sales/r.orders):'—'}</td><td>${num(r.adSpend)!=null?money(r.adSpend):'—'}</td><td>${+r.adSpend?(r.sales/r.adSpend).toFixed(1)+'×':'—'}</td></tr>`}).join('')}
+  </tbody></table></div>`:`<div class="panel"><p class="empty">سجلي مبيعات أول شهر عشان يطلع الرسم والجدول.</p>${btn('csale','+ مبيعات شهر','primary')}</div>`}
+
+  <h3 class="sh" style="margin-top:2rem">تشخيص النمو ${score!=null?`<span class="c">${pct(score)}</span>`:''}</h3>
+  <p class="hint" style="margin:-.4rem 0 .8rem">عشر روافع تحرك مبيعات أي متجر. اضغطي على كل وحدة وقيّميها، وحدّثيها بعد كل مراجعة.</p>
+  <div class="levers">${LEVERS.map(([k,l,d])=>{const v=lev[k]||{},st=v.s||'0';return `<button type="button" class="lever" data-act="lever" data-mod="clients" data-id="${id}" data-arg="${k}" style="--lc:${LEV_C[st]}"><span class="ld"></span><b>${l}</b><span class="ls">${lbl(LEV_ST,st)}</span><span class="lq">${esc(v.note||d)}</span></button>`}).join('')}</div>
+
+  <div class="two" style="margin-top:2rem">
+   <div><h3 class="sh">المهام <span class="c">${nf(openT.length)}</span></h3><div class="list">
+     ${openT.length?openT.slice(0,8).map(k=>`<button class="item" data-edit="tasks" data-id="${esc(k.id)}"><span class="main"><span class="t">${esc(k.title)}</span><span class="m">${esc(lbl(TASK_ST,k.status)||'')}</span></span>${k.due?`<span class="date ${isLate(k.due)?'late':''}">${dateTxt(k.due)}</span>`:''}</button>`).join(''):'<p class="empty">ما فيه مهام مفتوحة.</p>'}
+   </div></div>
+   <div><h3 class="sh">سجل القرارات والملاحظات <span class="c">${nf(log.length)}</span></h3><div class="list">
+     ${log.length?log.slice(0,10).map(n=>`<div class="item"><span class="main"><span class="t">${esc(n.text)}</span><span class="m">${esc(n.kind||'ملاحظة')} · ${dateTxt(n.date)}</span></span></div>`).join(''):'<p class="empty">سجلي هنا كل قرار ونتيجة. هذا اللي يصير قصة نجاح في ملف إنجازاتك.</p>'}
+   </div></div>
+  </div>
+
+  <div class="two" style="margin-top:2rem">
+   <div><h3 class="sh">المراجعات الربعية <span class="c">${nf(revs.length)}</span></h3><div class="list">
+     ${revs.length?revs.map(r=>`<button class="item" data-edit="qreviews" data-id="${esc(r.id)}"><span class="main"><span class="t">${esc(r.quarter||'مراجعة')}</span><span class="m">${esc(r.decisions||r.worked||'')}</span></span>${r.date?`<span class="date">${dateTxt(r.date)}</span>`:''}</button>`).join(''):'<p class="empty">ما فيه مراجعات بعد.</p>'}
+     ${btn('toReview','+ مراجعة ربعية')}
+   </div></div>
+   <div><h3 class="sh">المال والعقود</h3><div class="list">
+     ${fin.slice(0,6).map(f=>`<button class="item" data-edit="finance" data-id="${esc(f.id)}"><span class="main"><span class="t">${esc(f.desc||f.cat||'مستحق')}</span><span class="m">${esc(f.cat||'')}</span></span><span class="date ${finState(f)==='overdue'?'late':''}">${money(f.amount)}${finBal(f)>0?' · باقي '+money(finBal(f)):' ✓'}</span></button>`).join('')}
+     ${cons.map(c=>`<button class="item" data-edit="contracts" data-id="${esc(c.id)}"><span class="main"><span class="t">عقد ${esc(c.code||'')}</span><span class="m">${esc(c.rights||c.scope||'')}</span></span>${c.end?`<span class="date">ينتهي ${dateTxt(c.end)}</span>`:''}</button>`).join('')}
+     ${!fin.length&&!cons.length?'<p class="empty">ما فيه مستحقات أو عقود مسجلة.</p>':''}
+     ${x.status==='active'&&(+x.salary||+x.rate)?btn('toFinance','+ سجّلي مستحق الشهر'):''}
+   </div></div>
+  </div>
+  ${x.contact||x.link||x.notes?`<h3 class="sh" style="margin-top:2rem">بيانات</h3><div class="panel">${x.contact?`<p class="n"><b>التواصل:</b> ${esc(x.contact)}</p>`:''}${x.link?`<p class="n"><b>المتجر:</b> ${linkOr(x.link)}</p>`:''}${x.notes?`<p class="n"><b>ملاحظات:</b> ${esc(x.notes)}</p>`:''}</div>`:''}`;
+}
+
 function rReports(){
   const D=S.data,t=today(),m=t.slice(0,7);
   const months=[];for(let i=5;i>=0;i--)months.push(addMonths(m,-i));
@@ -1304,6 +1427,11 @@ document.addEventListener('click',async e=>{
     else if(a==='gnum')openMini('تحديث الرقم · '+x.title,[['val','الرقم الحالي'+(x.unit?' ('+x.unit+')':''),'number',{req:1,val:num(x.current)??''}],['date','التاريخ','date',{val:today()}]],async v=>{const val=num(v.val);if(val==null)throw new Error('val');const hist=[...(x.history||[]),{date:v.date||today(),value:val}].slice(-300);await refs.life.doc(x.id).update({current:val,history:hist});toast('تم التحديث')});
     else if(a==='move'){ac.disabled=true;await refs[mk].doc(x.id).update({status:ac.dataset.arg});toast('تم التحديث')}
     else if(a==='contacted'){await refs[mk].doc(x.id).update({lastContact:today(),status:x.status==='new'?'contacted':x.status});toast('تم تسجيل التواصل')}
+    else if(a==='open')go('client-'+clKey(x));
+    else if(a==='csale')openForm('csales',null,{client:x.name,month:today()});
+    else if(a==='ctask')openForm('tasks',null,{party:x.name,area:'عميلة'});
+    else if(a==='cnote')openMini('ملاحظة أو قرار · '+x.name,[['kind','النوع','select',{o:opt(NOTE_K),val:'قرار'}],['date','التاريخ','date',{val:today()}],['text','وش صار أو وش قررنا؟','textarea',{req:1,full:1}]],async v=>{if(!v.text)throw new Error('text');const log=Array.isArray(x.log)?[...x.log]:[];log.push({kind:v.kind||'ملاحظة',date:v.date||today(),text:v.text});await refs.clients.doc(x.id).update({log});toast('تم الحفظ')});
+    else if(a==='lever'){const k=ac.dataset.arg,L=LEVERS.find(l=>l[0]===k),cur=(x.levers||{})[k]||{};openMini(L[1]+' · '+x.name,[['s','التقييم','select',{o:LEV_ST,val:cur.s||'0'}],['note','وش لاحظتي؟ ووش الخطوة؟','textarea',{full:1,val:cur.note||''}]],async v=>{const lv={...(x.levers||{})};lv[k]={s:v.s||'0',note:v.note||'',at:today()};await refs.clients.doc(x.id).update({levers:lv});toast('تم التحديث')})}
     else if(a==='toFinance')openForm('finance',null,{type:'income',cat:+x.salary?'راتب شهري':'نسبة مبيعات',party:x.name,dealRef:x.code||'',desc:'مستحق '+monthTxt(today().slice(0,7)),due:today(),amount:num((+x.salary||0)+clComm(x))});
     else if(a==='toReview')openForm('qreviews',null,{client:x.name,salesBefore:num(x.salesStart),salesAfter:num(x.salesLast)});
     else if(a==='pay')openMini('تسجيل دفعة · '+x.party,[['amt','المبلغ المدفوع (ر.س)','number',{req:1,val:finBal(x)}],['date','تاريخ الدفعة','date',{val:today()}]],async v=>{
