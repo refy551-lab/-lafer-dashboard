@@ -716,7 +716,7 @@ const SHORT={life:'الصحة والمال والدراسة والعائلة',ch
 const groupOf=k=>(GROUPS.find(g=>g[1].includes(k))||[''])[0];
 const BIZ=()=>GROUPS.filter(g=>g!==LIFE_GROUP);
 function renderSide(){
-  $('#mega').innerHTML=`<div class="g">صفحات</div>${[['strategy','استراتيجية LA FER','الرؤية والخدمات والتسعير'],['reports','التقارير','الدخل ونمو العميلات'],['backup','النسخ والتصدير','إكسل ونسخة احتياطية']].map(([k,l,d])=>`<button data-go="${k}"><b>${l}</b><span>${d}</span></button>`).join('')}
+  $('#mega').innerHTML=`<div class="g">صفحات</div>${[['more','الإشعارات وكل الأدوات','فعّلي إشعارات المهام'],['strategy','استراتيجية LA FER','الرؤية والخدمات والتسعير'],['reports','التقارير','الدخل ونمو العميلات'],['backup','النسخ والتصدير','إكسل ونسخة احتياطية']].map(([k,l,d])=>`<button data-go="${k}"><b>${l}</b><span>${d}</span></button>`).join('')}
    ${BIZ().map(([g,ks])=>`<div class="g">${g}</div>${ks.map(k=>`<button data-go="${k}"><b>${MODS[k].title}</b><span>${SHORT[k]}</span></button>`).join('')}`).join('')}`;
 }
 function renderFoot(){
