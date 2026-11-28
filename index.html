@@ -742,12 +742,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('#muteW');if(!b)r
 /* ============ navigation ============ */
 const viewTitle=v=>MODS[v]?MODS[v].title:PAGES[v]||'';
 function go(v,replace){
-  let hv=v;if(typeof v==='string'&&v.startsWith('client-')){S.clientKey=v.slice(7);v='client'}else hv=v;
+  let hv=v;if(typeof v==='string'&&v.startsWith('client-')){S.clientKey=v.slice(7);v='client'}else if(typeof v==='string'&&v.startsWith('pricing')){const sc=v.slice(8);if(sc!==(S.prScope||''))PR=null;S.prScope=sc;v='pricing'}else hv=v;
   if(v==='client'&&!S.clientKey)v='clients',hv='clients';
   if(!MODS[v]&&!PAGES[v])v=hv='home';
   if(S.view!==v)S.filter='all';
   S.view=v;
   if(v==='client')hv='client-'+S.clientKey;
+  if(v==='pricing')hv=S.prScope?'pricing-'+S.prScope:'pricing';
   if(location.hash.slice(1)!==hv){replace?history.replaceState(null,'','#'+hv):location.hash=hv}
   document.title=(v==='home'?'':viewTitle(v)+' | ')+'LA FER';
   document.querySelectorAll('[data-go]').forEach(b=>{const cur=b.dataset.go===v||(v==='client'&&b.dataset.go==='clients')||(b.closest('nav.bottom')&&b.dataset.go==='more'&&!['home','calendar','clients','tasks','vision','client'].includes(v));cur?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
@@ -756,7 +757,7 @@ function go(v,replace){
   $('#ctaAdd').hidden=!fabMod||!S.ready;closeMega();
   window.scrollTo(0,0);render();
 }
-window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(S.ready&&v&&v!==S.view&&v!=='client-'+S.clientKey)go(v,true)});
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(S.ready&&v&&v!==S.view&&v!=='client-'+S.clientKey&&v!==(S.prScope?'pricing-'+S.prScope:'pricing'))go(v,true)});
 $('#fab').addEventListener('click',()=>openForm($('#fab').dataset.mod));
 $('#ctaAdd').addEventListener('click',()=>openForm($('#ctaAdd').dataset.mod));
 $('#searchBtn').addEventListener('click',()=>go('search'));
@@ -1176,6 +1177,7 @@ function rClient(){
   <div class="levers">${LEVERS.map(([k,l,d])=>{const v=lev[k]||{},st=v.s||'0';return `<button type="button" class="lever" data-act="lever" data-mod="clients" data-id="${id}" data-arg="${k}" style="--lc:${LEV_C[st]}"><span class="ld"></span><b>${l}</b><span class="ls">${lbl(LEV_ST,st)}</span><span class="lq">${esc(v.note||d)}</span></button>`}).join('')}</div>
 
   ${rStore(x)}
+  ${rClientPricing(x)}
 
   <div class="two" style="margin-top:2rem">
    <div><h3 class="sh">المهام <span class="c">${nf(openT.length)}</span></h3><div class="list">
@@ -1235,10 +1237,20 @@ function rStore(x){
   </div></div>`;
 }
 
+function rClientPricing(x){
+  const k=clKey(x),g=((S.pricing||{}).by||{})[k]||{},items=g.items||[];
+  return `<h3 class="sh" style="margin-top:2rem">تسعير العبايات <span class="c">${nf(items.length)}</span></h3>
+  ${items.length?`<div class="tbl"><table><thead><tr><th>العباية</th><th>التكلفة الكاملة</th><th>السعر</th><th>الربح للقطعة</th><th>الهامش</th></tr></thead><tbody>${items.map(it=>{const S0=S.prScope;S.prScope=k;const r=prCalc(it,g);S.prScope=S0;return `<tr><td><b>${esc(it.name)}</b></td><td>${m2(r.full)}</td><td>${num(it.price)?m2(it.price):'—'}</td><td style="color:var(--${r.profit>0?'good':'bad'})">${r.profit!=null?m2(r.profit):'—'}</td><td>${r.mrg!=null?p1(r.mrg):'—'}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="empty">ما سعّرتي أي عباية لهالمشروع بعد.</p>'}
+  <button class="btn primary" type="button" data-go="pricing-${esc(k)}" style="margin-top:.8rem">فتح حاسبة الأسعار</button>`;
+}
+
 /* ============ حاسبة الأسعار ============ */
 const PR_G=[['fixed','المصاريف الثابتة شهريًا (ر.س)','راتب، اشتراك سلة، أي شي ثابت'],['units','القطع المتوقع بيعها شهريًا','عشان نوزع الثابت على القطع'],['fee','رسوم الدفع (٪ من السعر)','مدى، تابي، تمارا… متوسطها'],['pct','نسب من المبيعات (٪)','مثل نسبة إدارة النمو ٥٪'],['mkt','تسويق لكل قطعة (ر.س)','إعلانات أو معلنات ÷ القطع'],['ship','شحن يتحمله المتجر لكل قطعة (ر.س)','صفر إذا العميلة تدفع الشحن'],['vat','ضريبة القيمة المضافة (٪)','صفر إذا المتجر مو مسجل بالضريبة']];
 const PR_C=[['sew','الخياطة'],['extra','إضافات (تطريز، أزرار، شك…)'],['pack','التغليف'],['other','تكاليف ثانية للقطعة']];
 let PR=null;
+const prG=()=>{const P=S.pricing||{};return S.prScope?((P.by||{})[S.prScope]||{}):P};
+const prPut=o=>{const P={...(S.pricing||{})};if(S.prScope)P.by={...(P.by||{}),[S.prScope]:o};else Object.assign(P,o);S.pricing=P;return settingsRef.doc('pricing').set(P)};
+const prScopeName=()=>{const x=S.prScope&&(S.data.clients||[]).find(c=>clKey(c)===S.prScope);return x?x.name:''};
 const prNew=()=>({id:'',name:'',client:'',fab:[{n:'',m:'',p:'',w:''}],sew:'',extra:'',pack:'',other:'',margin:'',price:''});
 const pn=v=>num(v)||0, m2=n=>(Math.round((+n||0)*100)/100).toLocaleString('en-US',{maximumFractionDigits:2})+' ر.س', p1=n=>isFinite(n)?(Math.round(n*1000)/10)+'٪':'—';
 function prCalc(d,g){
@@ -1251,9 +1263,9 @@ function prCalc(d,g){
   return r;
 }
 function rPricing(){
-  if(!PR)PR=prNew();const g=S.pricing||{},items=(g.items||[]).slice().sort((a,b)=>(a.name||'')>(b.name||'')?1:-1);
+  if(!PR){PR=prNew();PR.client=prScopeName()}const g=prG(),items=(g.items||[]).slice().sort((a,b)=>(a.name||'')>(b.name||'')?1:-1);
   const inp=(k,v,ph='')=>`<input inputmode="decimal" data-pk="${k}" value="${esc(v??'')}" placeholder="${ph}">`;
-  return `<div class="ph"><div><h2>حاسبة الأسعار</h2><p>أدخلي الأرقام وتطلع لك التكلفة والسعر والربح لحظيًا. الهامش والسعر قرارك.</p></div>
+  const cn=prScopeName();return `<div class="ph"><div>${cn?`<button class="lnk" data-go="client-${esc(S.prScope)}" style="font-size:.9rem;color:var(--faint)">← ${esc(cn)}</button>`:''}<h2>حاسبة الأسعار${cn?` · ${esc(cn.split('|').pop().trim())}`:''}</h2><p>أدخلي الأرقام وتطلع لك التكلفة والسعر والربح لحظيًا. الهامش والسعر قرارك.</p></div>
    <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn ghost" type="button" data-pa="new">+ عباية جديدة</button></div></div>
   <div id="prc" class="prc">
    <div class="prf">
@@ -1262,7 +1274,7 @@ function rPricing(){
     <h3 class="sh" style="margin-top:1.5rem">العباية</h3>
     <div class="panel fgrid">
      <label>اسم العباية<input data-pk="d.name" value="${esc(PR.name)}" placeholder="مثل: حنان"></label>
-     <label>العميلة / المتجر<input data-pk="d.client" value="${esc(PR.client)}" placeholder="اختياري"></label>
+     ${S.prScope?'<span></span>':`<label>العميلة / المتجر<input data-pk="d.client" value="${esc(PR.client)}" placeholder="اختياري"></label>`}
      <div class="fsec">الأقمشة</div>
      <div class="full" id="prfab"><div class="fabrow fabh"><span>القماش</span><span>الأمتار</span><span>سعر المتر</span><span>الهدر ٪</span></div>${PR.fab.map((f,i)=>`<div class="fabrow"><input data-pk="f.${i}.n" value="${esc(f.n)}" placeholder="القماش"><input inputmode="decimal" data-pk="f.${i}.m" value="${esc(f.m)}" placeholder="الأمتار"><input inputmode="decimal" data-pk="f.${i}.p" value="${esc(f.p)}" placeholder="سعر المتر"><input inputmode="decimal" data-pk="f.${i}.w" value="${esc(f.w)}" placeholder="الهدر ٪">${PR.fab.length>1?`<button type="button" class="btn ghost sm" data-pa="delfab:${i}" aria-label="حذف القماش">×</button>`:''}</div>`).join('')}
       <button type="button" class="btn ghost sm" data-pa="addfab" style="margin-top:.5rem">+ قماش ثاني</button></div>
@@ -1280,7 +1292,7 @@ function rPricing(){
   ${items.length?`<div class="tbl"><table><thead><tr><th>العباية</th><th>التكلفة الكاملة</th><th>السعر</th><th>الربح للقطعة</th><th>الهامش</th><th>التعادل شهريًا</th><th></th></tr></thead><tbody>${items.map(it=>{const r=prCalc(it,g);return `<tr><td><b>${esc(it.name||'بدون اسم')}</b>${it.client?`<br><span class="hint">${esc(it.client)}</span>`:''}</td><td>${m2(r.full)}</td><td>${num(it.price)?m2(it.price):'—'}</td><td style="color:var(--${r.profit>0?'good':'bad'})">${r.profit!=null?m2(r.profit):'—'}</td><td>${r.mrg!=null?p1(r.mrg):'—'}</td><td>${r.be?nf(r.be)+' قطعة':'—'}</td><td style="white-space:nowrap"><button class="lnk" data-pa="edit:${esc(it.id)}">تعديل</button> · <button class="lnk" data-pa="del:${esc(it.id)}" style="color:var(--bad)">حذف</button></td></tr>`}).join('')}</tbody></table></div>`:'<p class="empty">احفظي أول عباية وتطلع هنا للمقارنة.</p>'}`;
 }
 function prPaint(){
-  const el=$('#pres');if(!el)return;const g=S.pricing||{},r=prCalc(PR,g),row=(l,v,b)=>`<div class="prl${b?' b':''}"><span>${l}</span><b>${v}</b></div>`;
+  const el=$('#pres');if(!el)return;const g=prG(),r=prCalc(PR,g),row=(l,v,b)=>`<div class="prl${b?' b':''}"><span>${l}</span><b>${v}</b></div>`;
   el.innerHTML=`<h4 style="margin:0 0 .6rem">${esc(PR.name||'النتيجة')}</h4>
    ${row('تكلفة القماش',m2(r.fab))}${row('تكلفة القطعة المباشرة',m2(r.direct),1)}
    ${row('حصة المصاريف الثابتة',m2(r.share))}${row('تسويق وشحن للقطعة',m2(r.varc))}${row('التكلفة الكاملة',m2(r.full),1)}
@@ -1291,16 +1303,16 @@ function prPaint(){
     ${r.be?row('تحتاجين تبيعين عشان تغطين الثابت',nf(r.be)+' قطعة بالشهر'):''}`:'<p class="hint" style="margin-top:1rem">اكتبي سعر البيع عشان يطلع ربحك الفعلي.</p>'}`;
 }
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.pk;if(!k||!PR)return;const v=e.target.value,[a,b,c]=k.split('.');
-  if(a==='g'){S.pricing={...(S.pricing||{}),[b]:v};clearTimeout(prPaint.t);prPaint.t=setTimeout(()=>settingsRef&&settingsRef.doc('pricing').set(S.pricing).catch(()=>{}),800)}
+  if(a==='g'){const o={...prG(),[b]:v};const P={...(S.pricing||{})};if(S.prScope)P.by={...(P.by||{}),[S.prScope]:o};else Object.assign(P,o);S.pricing=P;clearTimeout(prPaint.t);prPaint.t=setTimeout(()=>settingsRef&&settingsRef.doc('pricing').set(S.pricing).catch(()=>{}),800)}
   else if(a==='d')PR[b]=v;else if(a==='f')PR.fab[+b][c]=v;prPaint()});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-pa]');if(!b)return;const[a,arg]=b.dataset.pa.split(':');const g=S.pricing||{},items=[...(g.items||[])];
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-pa]');if(!b)return;const[a,arg]=b.dataset.pa.split(':');const g=prG(),items=[...(g.items||[])];
   if(a==='addfab'){PR.fab.push({n:'',m:'',p:'',w:''});return render()}
   if(a==='delfab'){PR.fab.splice(+arg,1);return render()}
-  if(a==='new'){PR=prNew();render();return window.scrollTo({top:0,behavior:'smooth'})}
+  if(a==='new'){PR=prNew();PR.client=prScopeName();render();return window.scrollTo({top:0,behavior:'smooth'})}
   if(a==='edit'){const it=items.find(x=>x.id===arg);if(it){PR=JSON.parse(JSON.stringify(it));render();window.scrollTo({top:0,behavior:'smooth'})}return}
-  if(a==='del'){if(!confirm('نحذف هالعباية من الحاسبة؟'))return;S.pricing={...g,items:items.filter(x=>x.id!==arg)}}
-  if(a==='save'){if(!PR.name.trim())return toast('اكتبي اسم العباية');const it={...PR,id:PR.id||('PR'+Date.now().toString(36))};const i=items.findIndex(x=>x.id===it.id);i>=0?items[i]=it:items.push(it);S.pricing={...g,items};PR=prNew()}
-  if(a==='del'||a==='save'){try{await settingsRef.doc('pricing').set(S.pricing);toast(a==='save'?'انحفظت':'انحذفت')}catch(err){toast(errMsg(err))}render()}
+  if(a==='del'){if(!confirm('نحذف هالعباية من الحاسبة؟'))return;var nx={...g,items:items.filter(x=>x.id!==arg)}}
+  if(a==='save'){if(!PR.name.trim())return toast('اكتبي اسم العباية');const it={...PR,id:PR.id||('PR'+Date.now().toString(36))};const i=items.findIndex(x=>x.id===it.id);i>=0?items[i]=it:items.push(it);var nx={...g,items};PR=prNew();PR.client=prScopeName()}
+  if(a==='del'||a==='save'){try{await prPut(nx);toast(a==='save'?'انحفظت':'انحذفت')}catch(err){toast(errMsg(err))}render()}
 });
 
 function rReports(){
