@@ -525,6 +525,9 @@ const TFA=[['','—'],['on','مفعّل'],['off','غير مفعّل'],['na','ل�
 const AREAS=['اجتماع','عميلة','تصوير','موقع','معلنات','مالي','موردون','LA FER','دراسة','أخرى'];
 const SERVICES=['جلسة تشخيص','ترتيب الموقع','إطلاق كولكشن','إدارة نمو شهرية','إدارة أعمال مشاهير','إدارة مشاريع الشراكات'];
 const CL_KIND=['متجر إلكتروني','مشهورة','شراكة','استشارة'];
+const CL_SECTOR=['عبايات وأزياء محتشمة','أزياء وإكسسوارات','عطور وتجميل','أكل وحلويات','خدمات','أخرى'];
+const SRC_TYPE=[['','—'],['ref','إحالة'],['direct','تواصل مباشر'],['social','سوشال ميديا'],['other','أخرى']];
+const EASE=[['','—'],['5','٥ ممتازة'],['4','٤ مريحة'],['3','٣ عادية'],['2','٢ متعبة'],['1','١ صعبة جدًا']];
 const CL_ST=[['talk','تفاوض'],['active','نشطة'],['paused','متوقفة'],['ended','منتهية']];
 const FIN_CAT=['راتب شهري','نسبة مبيعات','مبلغ مقطوع','عمولة مورد','استشارة','مصروف تشغيل','أخرى'];
 const clSales=x=>((S.data&&S.data.csales)||[]).filter(r=>r.client===x.name&&r.month).sort((a,b)=>a.month<b.month?-1:1);
@@ -607,7 +610,8 @@ const MODS={
   fields:[['name','اسم العميلة أو المشروع','text',{req:1}],['kind','النوع','select',{o:opt(CL_KIND)}],['service','الخدمة','select',{o:opt(SERVICES)}],['status','الحالة','select',{o:CL_ST,def:'talk'}],['source','جات عن طريق','text'],['contact','التواصل','text'],['start','تاريخ البداية','date'],['nextReview','موعد المراجعة الربعية','date'],
    ['_s1','الاتفاق المالي','sec'],['salary','الراتب الشهري (ر.س)','number'],['rate','النسبة من المبيعات ٪','number'],['fee','مبلغ مقطوع (ر.س)','number'],['contractRef','معرف العقد','text'],['signed','العقد موقّع','check'],
    ['_s2','الأرقام','sec'],['salesStart','المبيعات الشهرية قبل البداية (ر.س)','number'],['salesLast','مبيعات آخر شهر (ر.س)','number'],['link','رابط المتجر أو الحساب','text',{full:1}],['notes','ملاحظات والخطوة الجاية','textarea',{full:1}],
-   ['_s3','هدف الربع','sec'],['goalSales','هدف المبيعات الشهرية (ر.س)','number'],['focus','أولوية هذا الربع','textarea',{full:1}]],
+   ['_s3','هدف الربع','sec'],['goalSales','هدف المبيعات الشهرية (ر.س)','number'],['focus','أولوية هذا الربع','textarea',{full:1}],
+   ['_s4','تجربة التخصص (تدخل في صفحة قرار التخصص)','sec'],['sector','القطاع','select',{o:[['','—'],...opt(CL_SECTOR)]}],['srcType','نوع المصدر','select',{o:SRC_TYPE}],['hours','ساعات الشغل بالشهر تقريبًا','number'],['ease','سهولة التعامل','select',{o:EASE}],['refs','كم عميلة جابت لك؟','number']],
   board:CL_ST,
   sort:(a,b)=>(+b.salary||0)-(+a.salary||0),
   filters:[['stores','المتاجر',x=>x.kind==='متجر إلكتروني'],['celebs','المشاهير',x=>x.kind==='مشهورة'],['nocon','بدون عقد موقّع',x=>x.status==='active'&&!x.signed]],
@@ -683,7 +687,7 @@ const MODS={
 };
 const LIFE_GROUP=['حياتي',['life','checkins']];
 const GROUPS=[LIFE_GROUP,['العميلات',['clients','csales','qreviews']],['المال والعقود',['finance','contracts']],['التشغيل',['tasks','contacts']]];
-const PAGES={home:'الرئيسية',calendar:'التقويم',reports:'التقارير',strategy:'استراتيجية LA FER',assistant:'المساعد الذكي',search:'البحث',backup:'النسخ والتصدير',more:'كل الأدوات',client:'صفحة العميلة'};
+const PAGES={home:'الرئيسية',calendar:'التقويم',reports:'التقارير',strategy:'استراتيجية LA FER',assistant:'المساعد الذكي',search:'البحث',backup:'النسخ والتصدير',niche:'قرار التخصص',more:'كل الأدوات',client:'صفحة العميلة'};
 const STATIC=new Set(['strategy','assistant','search','backup']);
 const STRAT=[['vision','الرؤية','وين تبين LA FER تكون بعد سنة؟ وبعد ٣ سنوات؟'],['services','الخدمات والباقات','وش الخدمات اللي نقدمها؟ ووش ما نقدمه؟'],['ideal','العميلة المثالية','مين العميلة اللي نبغاها؟ وش وضعها وميزانيتها؟'],['pricing','قواعد التسعير','الراتب الثابت، النسبة، الدفع المقدم، ومتى نرفع السعر؟'],['edge','التميّز','ليش تختارنا العميلة بدل غيرنا؟'],['method','منهجية العمل','التشخيص، البناء، الإطلاق، المراجعة الربعية'],['voice','أسلوب التواصل','كيف نكلم العميلات والموردين؟ وش أوقات الرد؟'],['limits','حدود الشغل','وش اللي ما نسويه؟ ومتى نعتذر عن عميلة؟'],['network','شبكة الموردين','الاستديوهات والمبرمجات والمعلنات ونسب العمولة'],['growth','خطة التوسع','متى أوظف أول مساعدة؟ ووش أفوّض أول؟'],['success','تعريف النجاح','وش الرقم اللي نقيس فيه نجاح الشهر والسنة؟']];
 
@@ -759,14 +763,14 @@ const SHORT={life:'الصحة والمال والدراسة والعائلة',ch
 const groupOf=k=>(GROUPS.find(g=>g[1].includes(k))||[''])[0];
 const BIZ=()=>GROUPS.filter(g=>g!==LIFE_GROUP);
 function renderSide(){
-  $('#mega').innerHTML=`<div class="g">صفحات</div>${[['more','الإشعارات وكل الأدوات','فعّلي إشعارات المهام'],['strategy','استراتيجية LA FER','الرؤية والخدمات والتسعير'],['reports','التقارير','الدخل ونمو العميلات'],['backup','النسخ والتصدير','إكسل ونسخة احتياطية']].map(([k,l,d])=>`<button data-go="${k}"><b>${l}</b><span>${d}</span></button>`).join('')}
+  $('#mega').innerHTML=`<div class="g">صفحات</div>${[['more','الإشعارات وكل الأدوات','فعّلي إشعارات المهام'],['strategy','استراتيجية LA FER','الرؤية والخدمات والتسعير'],['niche','قرار التخصص','وين تميزنا؟ القرار في ٣١ ديسمبر'],['reports','التقارير','الدخل ونمو العميلات'],['backup','النسخ والتصدير','إكسل ونسخة احتياطية']].map(([k,l,d])=>`<button data-go="${k}"><b>${l}</b><span>${d}</span></button>`).join('')}
    ${BIZ().map(([g,ks])=>`<div class="g">${g}</div>${ks.map(k=>`<button data-go="${k}"><b>${MODS[k].title}</b><span>${SHORT[k]}</span></button>`).join('')}`).join('')}`;
 }
 function renderFoot(){
   const b=(k,l)=>`<li><button data-go="${k}">${l}</button></li>`;
   $('#foot').innerHTML=`<div class="in"><div><a class="logo" href="#home" data-go="home"><span class="mark">L</span><b>LA FER</b></a><p>لوحة إدارة LA FER: العميلات والمال والتشغيل وأهدافي · خاصة.</p><button type="button" class="lnk" onclick="laferSignOut()">تسجيل الخروج</button></div>
    ${GROUPS.map(([g,ks])=>`<div><h5>${g}</h5><ul>${ks.map(k=>b(k,MODS[k].title)).join('')}${g===LIFE_GROUP[0]?b('vision','لوحة الأحلام'):''}</ul></div>`).join('')}
-   <div><h5>أدوات</h5><ul>${b('vision','لوحة الأحلام')}${b('strategy','استراتيجية LA FER')}${b('reports','التقارير')}${b('backup','النسخ والتصدير')}</ul></div></div>`;
+   <div><h5>أدوات</h5><ul>${b('vision','لوحة الأحلام')}${b('strategy','استراتيجية LA FER')}${b('niche','قرار التخصص')}${b('reports','التقارير')}${b('backup','النسخ والتصدير')}</ul></div></div>`;
 }
 function closeMega(){const m=$('#mega');if(m){m.hidden=true;$('#ddbtn').setAttribute('aria-expanded','false')}}
 $('#ddbtn').addEventListener('click',e=>{e.stopPropagation();const m=$('#mega'),o=m.hidden;m.hidden=!o;$('#ddbtn').setAttribute('aria-expanded',o)});
@@ -812,7 +816,7 @@ function render(){
   const v=S.view,el=$('#view');
   if(MODS[v]&&MODS[v].page)el.innerHTML=MODS[v].page();
   else if(MODS[v])el.innerHTML=rModule(v);
-  else el.innerHTML=({home:rHome,calendar:rCalendar,reports:rReports,strategy:rStrategy,assistant:rAssistant,search:rSearch,backup:rBackup,more:rMore,client:rClient})[v]();
+  else el.innerHTML=({home:rHome,calendar:rCalendar,reports:rReports,niche:rNiche,strategy:rStrategy,assistant:rAssistant,search:rSearch,backup:rBackup,more:rMore,client:rClient})[v]();
   document.body.classList.toggle('dreamy',v==='vision');
   if(v==='search')bindSearch();
   if(v==='home')mountHero();
@@ -1239,6 +1243,41 @@ function groupBars(labels,series,count){
    <div class="legend" dir="rtl">${series.map(s=>`<span style="--c:${s.c}">${s.name}</span>`).join('')}</div>`;
 }
 
+/* ---------- niche decision ---------- */
+const clSeg=x=>x.kind==='متجر إلكتروني'?'متجر · '+(x.sector||'قطاع غير محدد'):(x.kind||'نوع غير محدد');
+const clMonthly=x=>(+x.salary||0)+clComm(x);
+function rNiche(){
+  const t=today(),end=t.slice(0,4)+'-12-31',left=Math.max(0,Math.round((new Date(end)-new Date(t))/864e5));
+  const cl=S.data.clients.filter(x=>x.status&&x.status!=='talk');
+  const G={};cl.forEach(x=>(G[clSeg(x)]||(G[clSeg(x)]=[])).push(x));
+  const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
+  const rows=Object.entries(G).map(([seg,a])=>{
+    const gr=a.map(clGrowth).filter(v=>v!=null),hrs=sum(a,x=>x.hours),inc=sum(a,clMonthly);
+    const ea=a.map(x=>num(x.ease)).filter(v=>v!=null),rf=a.filter(x=>num(x.refs)!=null);
+    return {seg,n:a.length,growth:avg(gr),perHour:hrs>0?inc/hrs:null,inc,ease:avg(ea),refs:rf.length?sum(rf,x=>x.refs)/a.length:null,refTot:sum(rf,x=>x.refs)}});
+  const Q=[['growth','أعلى نمو للعميلة'],['perHour','أعلى ربح مقابل وقتك'],['refs','العميلات يجيبون عميلات']];
+  const win={};Q.forEach(([k])=>{const c=rows.filter(r=>r[k]!=null&&r[k]>0).sort((a,b)=>b[k]-a[k]);win[k]=c[0]?c[0].seg:null});
+  rows.forEach(r=>r.pts=Q.filter(([k])=>win[k]===r.seg).length);rows.sort((a,b)=>b.pts-a.pts||(b.growth??-9)-(a.growth??-9));
+  const top=rows.find(r=>r.pts>=2);
+  const miss=cl.map(x=>{const m=[];if(clGrowth(x)==null)m.push('المبيعات قبل وبعد');if(!(+x.hours>0))m.push('الساعات');if(num(x.ease)==null)m.push('سهولة التعامل');if(num(x.refs)==null)m.push('كم عميلة جابت');if(x.kind==='متجر إلكتروني'&&!x.sector)m.push('القطاع');return m.length?[x,m]:null}).filter(Boolean);
+  const verdict=!cl.length?'<p class="empty">أضيفي عميلاتك في «العميلات والمشاريع» عشان تبدأ المقارنة.</p>'
+   :top?`<div class="panel" style="border-inline-start:4px solid var(--good)"><h4>الفايز حاليًا: ${esc(top.seg)}</h4><p>فاز بـ ${nf(top.pts)} من ٣ أسئلة.${top.n<2?' بس العينة عميلة وحدة، فلا تعتمدينه قبل ما يكون عندك أكثر.':''}</p></div>`
+   :`<div class="panel"><h4>ما فيه فايز واضح لين الحين</h4><p>ولا نوع فاز بسؤالين من الثلاثة. كمّلي تعبئة الأرقام الناقصة تحت.</p></div>`;
+  const cell=(r,k,f)=>r[k]==null?'—':`${win[k]===r.seg?'<b style="color:var(--good)">':''}${f(r[k])}${win[k]===r.seg?' ★</b>':''}`;
+  return `<div class="ph"><div><h2>قرار التخصص</h2><p>نبقى واسعين لين نهاية السنة، وبعدها نتخصص في النوع اللي يفوز بسؤالين من ثلاثة. كل الأرقام تجي من صفحات العميلات، فعبّيها أول بأول.</p></div></div>
+  <div class="tiles">
+   <div class="tile hl"><b>${nf(left)}</b><span>يوم باقي على القرار (٣١ ديسمبر)</span></div>
+   <div class="tile"><b>${nf(cl.length)}</b><span>عميلة داخلة في المقارنة</span></div>
+   <div class="tile"><b>${nf(rows.length)}</b><span>نوع عميلات</span></div>
+   <div class="tile ${miss.length?'bad':''}"><b>${nf(miss.length)}</b><span>عميلة بياناتها ناقصة</span></div>
+  </div>
+  <h3 class="sh">النتيجة</h3>${verdict}
+  ${rows.length?`<h3 class="sh">المقارنة</h3><div class="tbl"><table><thead><tr><th>النوع</th><th>العدد</th><th>${Q[0][1]}<br><span class="hint">متوسط النمو</span></th><th>${Q[1][1]}<br><span class="hint">دخلك بالساعة</span></th><th>${Q[2][1]}<br><span class="hint">إحالات لكل عميلة</span></th><th>سهولة التعامل</th><th>النقاط</th></tr></thead><tbody>
+   ${rows.map(r=>`<tr><td><b>${esc(r.seg)}</b></td><td>${nf(r.n)}</td><td>${cell(r,'growth',v=>(v>=0?'+':'')+pct(v))}</td><td>${cell(r,'perHour',v=>money(v))}</td><td>${cell(r,'refs',v=>NF.format(Math.round(v*10)/10))}</td><td>${r.ease==null?'—':NF.format(Math.round(r.ease*10)/10)+' / ٥'}</td><td><b>${nf(r.pts)}</b> / ٣</td></tr>`).join('')}</tbody></table></div>
+   <p class="hint" style="margin-top:.6rem">النمو من «المبيعات قبل البداية» إلى آخر شهر مسجل. الدخل بالساعة = الراتب الشهري + نسبتك من آخر شهر ÷ ساعات الشغل بالشهر. سهولة التعامل للمعلومية وما تدخل في النقاط.</p>`:''}
+  ${miss.length?`<h3 class="sh">بيانات ناقصة</h3><div class="tbl"><table><thead><tr><th>العميلة</th><th>الناقص</th></tr></thead><tbody>${miss.map(([x,m])=>`<tr><td><button class="lnk" data-edit="clients" data-id="${esc(x.id)}">${esc(x.name)}</button></td><td>${m.join('، ')}</td></tr>`).join('')}</tbody></table></div>`:''}`;
+}
+
 /* ---------- strategy ---------- */
 function rStrategy(){
   const s=S.strategy||{};
@@ -1345,7 +1384,7 @@ function rMore(){
   return `<div class="ph"><div><h2>كل الأدوات</h2></div></div>
    <h3 class="sh">الإشعارات</h3><div class="panel" style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between"><div><b>ملخص مهامك كل يوم الساعة ٩ الصبح</b><p id="pushState" style="margin:.3rem 0 0;color:var(--faint);font-size:.9rem">نتحقق من حالة الإشعارات…</p></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn primary" id="pushOn" type="button">فعّلي الإشعارات</button><button class="btn ghost" id="pushTest" type="button" hidden>إشعار تجربة</button></div></div>
    <h3 class="sh">حياتي</h3><div class="mgrid">${t('life','أهدافي',nf(activeLife().length)+' هدف نشط')}${t('checkins','المراجعات',nf(S.data.checkins.length)+' مراجعة')}${t('vision','لوحة الأحلام','الأحلام الكبيرة')}</div>
-   <h3 class="sh">صفحات</h3><div class="mgrid">${t('assistant','المساعد الذكي','اسأليه عن أي شي في لوحتك')}${t('reports','التقارير','الأداء والدخل')}${t('strategy','الاستراتيجية','رؤية LA FER')}${t('search','البحث','في كل الأقسام')}</div>
+   <h3 class="sh">صفحات</h3><div class="mgrid">${t('assistant','المساعد الذكي','اسأليه عن أي شي في لوحتك')}${t('reports','التقارير','الأداء والدخل')}${t('niche','قرار التخصص','وين تميزنا؟')}${t('strategy','الاستراتيجية','رؤية LA FER')}${t('search','البحث','في كل الأقسام')}</div>
    ${BIZ().map(([g,ks])=>`<h3 class="sh">${g}</h3><div class="mgrid">${ks.map(k=>t(k,MODS[k].title,nf(S.data[k].length)+' سجل')).join('')}</div>`).join('')}
    <h3 class="sh">أدوات</h3><div class="mgrid">${t('backup','النسخ والتصدير','إكسل ونسخة احتياطية')}</div>`;
 }
