@@ -52,7 +52,7 @@ nav.main>button,.ddbtn{border:0;background:none;color:var(--muted);padding:.5rem
 nav.main>button:hover,.ddbtn:hover{color:#fff}
 nav.main>button[aria-current="page"]{color:#fff;background:rgba(255,255,255,.1)}
 .dd{position:relative}
-.mega{position:absolute;top:calc(100% + .7rem);inset-inline-start:0;width:min(56rem,92vw);max-height:calc(100vh - 7rem);overflow-y:auto;background:var(--night-2);border:1px solid var(--line);border-radius:1.2rem;padding:1.2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem 1rem;box-shadow:0 24px 60px rgba(0,0,0,.45);z-index:40}
+.mega{position:fixed;top:5rem;left:0;right:0;margin-inline:auto;width:min(56rem,calc(100vw - 2rem));max-height:calc(100dvh - 7rem);overflow-y:auto;background:var(--night-2);border:1px solid var(--line);border-radius:1.2rem;padding:1.2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem 1rem;box-shadow:0 24px 60px rgba(0,0,0,.45);z-index:60}
 .mega .g{grid-column:1/-1;display:flex;align-items:center;gap:.5rem;color:var(--accent-2);font-weight:700;font-size:.85rem;letter-spacing:.06em;margin-top:.6rem}
 .mega .g:first-child{margin-top:0}
 .mega button{border:0;background:none;text-align:start;padding:.55rem .7rem;border-radius:.7rem;display:block;width:100%}
@@ -773,8 +773,9 @@ function renderFoot(){
    <div><h5>أدوات</h5><ul>${b('vision','لوحة الأحلام')}${b('strategy','استراتيجية LA FER')}${b('niche','قرار التخصص')}${b('reports','التقارير')}${b('backup','النسخ والتصدير')}</ul></div></div>`;
 }
 function closeMega(){const m=$('#mega');if(m){m.hidden=true;$('#ddbtn').setAttribute('aria-expanded','false')}}
-$('#ddbtn').addEventListener('click',e=>{e.stopPropagation();const m=$('#mega'),o=m.hidden;m.hidden=!o;$('#ddbtn').setAttribute('aria-expanded',o)});
-document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeMega()});
+document.body.appendChild($('#mega'));
+$('#ddbtn').addEventListener('click',e=>{e.stopPropagation();const m=$('#mega'),o=m.hidden;if(o)m.style.top=(document.querySelector('header.top').getBoundingClientRect().bottom+8)+'px';m.hidden=!o;$('#ddbtn').setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd,#mega')||e.target.closest('#mega [data-go]'))closeMega()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMega()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
 
