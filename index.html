@@ -525,7 +525,6 @@ const TFA=[['','—'],['on','مفعّل'],['off','غير مفعّل'],['na','ل�
 const AREAS=['اجتماع','عميلة','تصوير','موقع','معلنات','مالي','موردون','LA FER','دراسة','أخرى'];
 const SERVICES=['جلسة تشخيص','ترتيب الموقع','إطلاق كولكشن','إدارة نمو شهرية','إدارة أعمال مشاهير','إدارة مشاريع الشراكات'];
 const CL_KIND=['متجر إلكتروني','مشهورة','شراكة','استشارة'];
-const CL_SECTOR=['عبايات وأزياء محتشمة','أزياء وإكسسوارات','عطور وتجميل','أكل وحلويات','خدمات','أخرى'];
 const SRC_TYPE=[['','—'],['ref','إحالة'],['direct','تواصل مباشر'],['social','سوشال ميديا'],['other','أخرى']];
 const EASE=[['','—'],['5','٥ ممتازة'],['4','٤ مريحة'],['3','٣ عادية'],['2','٢ متعبة'],['1','١ صعبة جدًا']];
 const CL_ST=[['talk','تفاوض'],['active','نشطة'],['paused','متوقفة'],['ended','منتهية']];
@@ -611,7 +610,7 @@ const MODS={
    ['_s1','الاتفاق المالي','sec'],['salary','الراتب الشهري (ر.س)','number'],['rate','النسبة من المبيعات ٪','number'],['fee','مبلغ مقطوع (ر.س)','number'],['contractRef','معرف العقد','text'],['signed','العقد موقّع','check'],
    ['_s2','الأرقام','sec'],['salesStart','المبيعات الشهرية قبل البداية (ر.س)','number'],['salesLast','مبيعات آخر شهر (ر.س)','number'],['link','رابط المتجر أو الحساب','text',{full:1}],['notes','ملاحظات والخطوة الجاية','textarea',{full:1}],
    ['_s3','هدف الربع','sec'],['goalSales','هدف المبيعات الشهرية (ر.س)','number'],['focus','أولوية هذا الربع','textarea',{full:1}],
-   ['_s4','تجربة التخصص (تدخل في صفحة قرار التخصص)','sec'],['sector','القطاع','select',{o:[['','—'],...opt(CL_SECTOR)]}],['srcType','نوع المصدر','select',{o:SRC_TYPE}],['hours','ساعات الشغل بالشهر تقريبًا','number'],['ease','سهولة التعامل','select',{o:EASE}],['refs','كم عميلة جابت لك؟','number']],
+   ['_s4','تجربة التخصص (تدخل في صفحة قرار التخصص)','sec'],['srcType','نوع المصدر','select',{o:SRC_TYPE}],['hours','ساعات الشغل بالشهر تقريبًا','number'],['ease','سهولة التعامل','select',{o:EASE}],['refs','كم عميلة جابت لك؟','number']],
   board:CL_ST,
   sort:(a,b)=>(+b.salary||0)-(+a.salary||0),
   filters:[['stores','المتاجر',x=>x.kind==='متجر إلكتروني'],['celebs','المشاهير',x=>x.kind==='مشهورة'],['nocon','بدون عقد موقّع',x=>x.status==='active'&&!x.signed]],
@@ -1245,7 +1244,7 @@ function groupBars(labels,series,count){
 }
 
 /* ---------- niche decision ---------- */
-const clSeg=x=>x.kind==='متجر إلكتروني'?'متجر · '+(x.sector||'قطاع غير محدد'):(x.kind||'نوع غير محدد');
+const clSeg=x=>x.kind||'نوع غير محدد';
 const clMonthly=x=>(+x.salary||0)+clComm(x);
 function rNiche(){
   const t=today(),end=t.slice(0,4)+'-12-31',left=Math.max(0,Math.round((new Date(end)-new Date(t))/864e5));
@@ -1260,12 +1259,12 @@ function rNiche(){
   const win={};Q.forEach(([k])=>{const c=rows.filter(r=>r[k]!=null&&r[k]>0).sort((a,b)=>b[k]-a[k]);win[k]=c[0]?c[0].seg:null});
   rows.forEach(r=>r.pts=Q.filter(([k])=>win[k]===r.seg).length);rows.sort((a,b)=>b.pts-a.pts||(b.growth??-9)-(a.growth??-9));
   const top=rows.find(r=>r.pts>=2);
-  const miss=cl.map(x=>{const m=[];if(clGrowth(x)==null)m.push('المبيعات قبل وبعد');if(!(+x.hours>0))m.push('الساعات');if(num(x.ease)==null)m.push('سهولة التعامل');if(num(x.refs)==null)m.push('كم عميلة جابت');if(x.kind==='متجر إلكتروني'&&!x.sector)m.push('القطاع');return m.length?[x,m]:null}).filter(Boolean);
+  const miss=cl.map(x=>{const m=[];if(clGrowth(x)==null)m.push('المبيعات قبل وبعد');if(!(+x.hours>0))m.push('الساعات');if(num(x.ease)==null)m.push('سهولة التعامل');if(num(x.refs)==null)m.push('كم عميلة جابت');if(!x.kind)m.push('النوع');return m.length?[x,m]:null}).filter(Boolean);
   const verdict=!cl.length?'<p class="empty">أضيفي عميلاتك في «العميلات والمشاريع» عشان تبدأ المقارنة.</p>'
    :top?`<div class="panel" style="border-inline-start:4px solid var(--good)"><h4>الفايز حاليًا: ${esc(top.seg)}</h4><p>فاز بـ ${nf(top.pts)} من ٣ أسئلة.${top.n<2?' بس العينة عميلة وحدة، فلا تعتمدينه قبل ما يكون عندك أكثر.':''}</p></div>`
    :`<div class="panel"><h4>ما فيه فايز واضح لين الحين</h4><p>ولا نوع فاز بسؤالين من الثلاثة. كمّلي تعبئة الأرقام الناقصة تحت.</p></div>`;
   const cell=(r,k,f)=>r[k]==null?'—':`${win[k]===r.seg?'<b style="color:var(--good)">':''}${f(r[k])}${win[k]===r.seg?' ★</b>':''}`;
-  return `<div class="ph"><div><h2>قرار التخصص</h2><p>نبقى واسعين لين نهاية السنة، وبعدها نتخصص في النوع اللي يفوز بسؤالين من ثلاثة. كل الأرقام تجي من صفحات العميلات، فعبّيها أول بأول.</p></div></div>
+  return `<div class="ph"><div><h2>قرار التخصص</h2><p>نقارن الأنواع الأربعة (متجر إلكتروني، مشهورة، شراكة، استشارة) بغض النظر عن مجال المشروع، وفي ٣١ ديسمبر نتخصص في النوع اللي يفوز بسؤالين من ثلاثة. كل الأرقام تجي من صفحات العميلات، فعبّيها أول بأول.</p></div></div>
   <div class="tiles">
    <div class="tile hl"><b>${nf(left)}</b><span>يوم باقي على القرار (٣١ ديسمبر)</span></div>
    <div class="tile"><b>${nf(cl.length)}</b><span>عميلة داخلة في المقارنة</span></div>
