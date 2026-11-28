@@ -54,6 +54,7 @@ nav.main>button[aria-current="page"]{color:#fff;background:rgba(255,255,255,.1)}
 .dd{position:relative}
 .mega{position:fixed;top:5rem;left:0;right:0;margin-inline:auto;width:min(56rem,calc(100vw - 2rem));max-height:calc(100dvh - 7rem);overflow-y:auto;background:var(--night-2);border:1px solid var(--line);border-radius:1.2rem;padding:1.2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem 1rem;box-shadow:0 24px 60px rgba(0,0,0,.45);z-index:60}
 .funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}.funnel .fs{background:rgba(255,255,255,.05);border-radius:.9rem;padding:.8rem;text-align:center}.funnel .fs b{display:block;font-size:1.4rem}.funnel .fs span{font-size:.82rem;color:var(--faint)}.funnel .fs i{display:block;font-style:normal;color:var(--accent-2);font-weight:700;margin-top:.2rem}@media(max-width:600px){.funnel{grid-template-columns:repeat(2,1fr)}}
+.prc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.5rem;align-items:start}.prsticky{position:sticky;top:6rem}.prl{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dashed var(--line);font-size:.92rem}.prl span{color:var(--faint)}.prl.b b{color:#fff;font-size:1.02rem}.prhl{margin-top:.8rem;background:rgba(255,255,255,.07);border-radius:.9rem;padding:.8rem;display:grid;gap:.2rem;border-inline-start:4px solid var(--good)}.prhl.neg{border-color:var(--bad)}.prhl b{font-size:1.5rem}.fabrow{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:.5rem;margin-bottom:.5rem}.fabh span{font-size:.78rem;color:var(--faint);font-weight:700}@media(max-width:560px){.fabh{display:none}}.btn.sm{padding:.35rem .8rem;font-size:.85rem}@media(max-width:900px){.prc{grid-template-columns:1fr}.prsticky{position:static}}@media(max-width:560px){.fabrow{grid-template-columns:1fr 1fr}}
 .mega .g{grid-column:1/-1;display:flex;align-items:center;gap:.5rem;color:var(--accent-2);font-weight:700;font-size:.85rem;letter-spacing:.06em;margin-top:.6rem}
 .mega .g:first-child{margin-top:0}
 .mega button{border:0;background:none;text-align:start;padding:.55rem .7rem;border-radius:.7rem;display:block;width:100%}
@@ -687,8 +688,8 @@ const MODS={
 };
 const LIFE_GROUP=['حياتي',['life','checkins']];
 const GROUPS=[LIFE_GROUP,['العميلات',['clients','csales','qreviews']],['المال والعقود',['finance','contracts']],['التشغيل',['tasks','contacts']]];
-const PAGES={home:'الرئيسية',calendar:'التقويم',reports:'التقارير',strategy:'استراتيجية LA FER',assistant:'المساعد الذكي',search:'البحث',backup:'النسخ والتصدير',niche:'قرار التخصص',more:'كل الأدوات',client:'صفحة العميلة'};
-const STATIC=new Set(['strategy','assistant','search','backup']);
+const PAGES={home:'الرئيسية',calendar:'التقويم',reports:'التقارير',strategy:'استراتيجية LA FER',assistant:'المساعد الذكي',search:'البحث',backup:'النسخ والتصدير',pricing:'حاسبة الأسعار',niche:'قرار التخصص',more:'كل الأدوات',client:'صفحة العميلة'};
+const STATIC=new Set(['strategy','assistant','search','backup','pricing']);
 const STRAT=[['vision','الرؤية','وين تبين LA FER تكون بعد سنة؟ وبعد ٣ سنوات؟'],['services','الخدمات والباقات','وش الخدمات اللي نقدمها؟ ووش ما نقدمه؟'],['ideal','العميلة المثالية','مين العميلة اللي نبغاها؟ وش وضعها وميزانيتها؟'],['pricing','قواعد التسعير','الراتب الثابت، النسبة، الدفع المقدم، ومتى نرفع السعر؟'],['edge','التميّز','ليش تختارنا العميلة بدل غيرنا؟'],['method','منهجية العمل','التشخيص، البناء، الإطلاق، المراجعة الربعية'],['voice','أسلوب التواصل','كيف نكلم العميلات والموردين؟ وش أوقات الرد؟'],['limits','حدود الشغل','وش اللي ما نسويه؟ ومتى نعتذر عن عميلة؟'],['network','شبكة الموردين','الاستديوهات والمبرمجات والمعلنات ونسب العمولة'],['growth','خطة التوسع','متى أوظف أول مساعدة؟ ووش أفوّض أول؟'],['success','تعريف النجاح','وش الرقم اللي نقيس فيه نجاح الشهر والسنة؟']];
 
 /* ============ state & start ============ */
@@ -718,7 +719,7 @@ void new Date().toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long
     refs[k].onSnapshot(s=>{S.data[k]=s.docs.map(d=>({id:d.id,...d.data()}));if(!s.metadata.fromCache){clearTimeout(timer);$('#banner').hidden=true}show();schedule()},onErr);
   }
   settingsRef=ws.collection('settings');
-  settingsRef.onSnapshot(s=>{const d=s.docs.find(x=>x.id==='strategy');S.strategy=d?d.data():{};S.store=Object.fromEntries(s.docs.filter(x=>x.id.startsWith('store-')).map(x=>[x.id.slice(6),x.data()]));show();schedule()},onErr);
+  settingsRef.onSnapshot(s=>{const d=s.docs.find(x=>x.id==='strategy');S.strategy=d?d.data():{};S.pricing=(s.docs.find(x=>x.id==='pricing')||{data:()=>null}).data()||{};S.store=Object.fromEntries(s.docs.filter(x=>x.id.startsWith('store-')).map(x=>[x.id.slice(6),x.data()]));show();schedule()},onErr);
   claude.use('downloads').then(d=>CAP.downloads=d);
   CAP.sample=window.laferAI?async(prompt,o)=>({text:await window.laferAI.ask(prompt,[],'','write')}):null;
   claude.use('assets').then(d=>CAP.assets=d);
@@ -763,14 +764,14 @@ const SHORT={life:'الصحة والمال والدراسة والعائلة',ch
 const groupOf=k=>(GROUPS.find(g=>g[1].includes(k))||[''])[0];
 const BIZ=()=>GROUPS.filter(g=>g!==LIFE_GROUP);
 function renderSide(){
-  $('#mega').innerHTML=`<div class="g">صفحات</div>${[['more','الإشعارات وكل الأدوات','فعّلي إشعارات المهام'],['strategy','استراتيجية LA FER','الرؤية والخدمات والتسعير'],['niche','قرار التخصص','وين تميزنا؟ القرار في ٣١ ديسمبر'],['reports','التقارير','الدخل ونمو العميلات'],['backup','النسخ والتصدير','إكسل ونسخة احتياطية']].map(([k,l,d])=>`<button data-go="${k}"><b>${l}</b><span>${d}</span></button>`).join('')}
+  $('#mega').innerHTML=`<div class="g">صفحات</div>${[['more','الإشعارات وكل الأدوات','فعّلي إشعارات المهام'],['pricing','حاسبة الأسعار','تكلفة العباية وسعرها وربحها'],['strategy','استراتيجية LA FER','الرؤية والخدمات والتسعير'],['niche','قرار التخصص','وين تميزنا؟ القرار في ٣١ ديسمبر'],['reports','التقارير','الدخل ونمو العميلات'],['backup','النسخ والتصدير','إكسل ونسخة احتياطية']].map(([k,l,d])=>`<button data-go="${k}"><b>${l}</b><span>${d}</span></button>`).join('')}
    ${BIZ().map(([g,ks])=>`<div class="g">${g}</div>${ks.map(k=>`<button data-go="${k}"><b>${MODS[k].title}</b><span>${SHORT[k]}</span></button>`).join('')}`).join('')}`;
 }
 function renderFoot(){
   const b=(k,l)=>`<li><button data-go="${k}">${l}</button></li>`;
   $('#foot').innerHTML=`<div class="in"><div><a class="logo" href="#home" data-go="home"><span class="mark">L</span><b>LA FER</b></a><p>لوحة إدارة LA FER: العميلات والمال والتشغيل وأهدافي · خاصة.</p><button type="button" class="lnk" onclick="laferSignOut()">تسجيل الخروج</button></div>
    ${GROUPS.map(([g,ks])=>`<div><h5>${g}</h5><ul>${ks.map(k=>b(k,MODS[k].title)).join('')}${g===LIFE_GROUP[0]?b('vision','لوحة الأحلام'):''}</ul></div>`).join('')}
-   <div><h5>أدوات</h5><ul>${b('vision','لوحة الأحلام')}${b('strategy','استراتيجية LA FER')}${b('niche','قرار التخصص')}${b('reports','التقارير')}${b('backup','النسخ والتصدير')}</ul></div></div>`;
+   <div><h5>أدوات</h5><ul>${b('pricing','حاسبة الأسعار')}${b('vision','لوحة الأحلام')}${b('strategy','استراتيجية LA FER')}${b('niche','قرار التخصص')}${b('reports','التقارير')}${b('backup','النسخ والتصدير')}</ul></div></div>`;
 }
 function closeMega(){const m=$('#mega');if(m){m.hidden=true;$('#ddbtn').setAttribute('aria-expanded','false')}}
 document.body.appendChild($('#mega'));
@@ -817,9 +818,10 @@ function render(){
   const v=S.view,el=$('#view');
   if(MODS[v]&&MODS[v].page)el.innerHTML=MODS[v].page();
   else if(MODS[v])el.innerHTML=rModule(v);
-  else el.innerHTML=({home:rHome,calendar:rCalendar,reports:rReports,niche:rNiche,strategy:rStrategy,assistant:rAssistant,search:rSearch,backup:rBackup,more:rMore,client:rClient})[v]();
+  else el.innerHTML=({home:rHome,calendar:rCalendar,reports:rReports,niche:rNiche,strategy:rStrategy,assistant:rAssistant,search:rSearch,backup:rBackup,pricing:rPricing,more:rMore,client:rClient})[v]();
   document.body.classList.toggle('dreamy',v==='vision');
   if(v==='search')bindSearch();
+  if(v==='pricing')prPaint();
   if(v==='home')mountHero();
 }
 
@@ -1233,6 +1235,74 @@ function rStore(x){
   </div></div>`;
 }
 
+/* ============ حاسبة الأسعار ============ */
+const PR_G=[['fixed','المصاريف الثابتة شهريًا (ر.س)','راتب، اشتراك سلة، أي شي ثابت'],['units','القطع المتوقع بيعها شهريًا','عشان نوزع الثابت على القطع'],['fee','رسوم الدفع (٪ من السعر)','مدى، تابي، تمارا… متوسطها'],['pct','نسب من المبيعات (٪)','مثل نسبة إدارة النمو ٥٪'],['mkt','تسويق لكل قطعة (ر.س)','إعلانات أو معلنات ÷ القطع'],['ship','شحن يتحمله المتجر لكل قطعة (ر.س)','صفر إذا العميلة تدفع الشحن'],['vat','ضريبة القيمة المضافة (٪)','صفر إذا المتجر مو مسجل بالضريبة']];
+const PR_C=[['sew','الخياطة'],['extra','إضافات (تطريز، أزرار، شك…)'],['pack','التغليف'],['other','تكاليف ثانية للقطعة']];
+let PR=null;
+const prNew=()=>({id:'',name:'',client:'',fab:[{n:'',m:'',p:'',w:''}],sew:'',extra:'',pack:'',other:'',margin:'',price:''});
+const pn=v=>num(v)||0, m2=n=>(Math.round((+n||0)*100)/100).toLocaleString('en-US',{maximumFractionDigits:2})+' ر.س', p1=n=>isFinite(n)?(Math.round(n*1000)/10)+'٪':'—';
+function prCalc(d,g){
+  const fab=d.fab.reduce((a,f)=>a+pn(f.m)*pn(f.p)*(1+pn(f.w)/100),0);
+  const direct=fab+pn(d.sew)+pn(d.extra)+pn(d.pack)+pn(d.other);
+  const share=pn(g.units)?pn(g.fixed)/pn(g.units):0, varc=pn(g.mkt)+pn(g.ship), full=direct+share+varc, fee=(pn(g.fee)+pn(g.pct))/100, vat=pn(g.vat)/100;
+  const r={fab,direct,share,varc,full,fee,vat};
+  const m=num(d.margin);if(m!=null&&1-fee-m/100>0){r.sugNet=full/(1-fee-m/100);r.sugGross=r.sugNet*(1+vat)}
+  const pr=num(d.price);if(pr){r.net=pr/(1+vat);r.feeAmt=r.net*fee;r.profit=r.net-r.feeAmt-full;r.mrg=r.profit/r.net;r.mult=direct?r.net/direct:null;r.contrib=r.net-r.feeAmt-direct-varc;r.be=r.contrib>0&&pn(g.fixed)?Math.ceil(pn(g.fixed)/r.contrib):null}
+  return r;
+}
+function rPricing(){
+  if(!PR)PR=prNew();const g=S.pricing||{},items=(g.items||[]).slice().sort((a,b)=>(a.name||'')>(b.name||'')?1:-1);
+  const inp=(k,v,ph='')=>`<input inputmode="decimal" data-pk="${k}" value="${esc(v??'')}" placeholder="${ph}">`;
+  return `<div class="ph"><div><h2>حاسبة الأسعار</h2><p>أدخلي الأرقام وتطلع لك التكلفة والسعر والربح لحظيًا. الهامش والسعر قرارك.</p></div>
+   <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn ghost" type="button" data-pa="new">+ عباية جديدة</button></div></div>
+  <div id="prc" class="prc">
+   <div class="prf">
+    <h3 class="sh">إعدادات عامة <span class="c">تنحفظ لكل العبايات</span></h3>
+    <div class="panel fgrid">${PR_G.map(([k,l,h])=>`<label>${l}${inp('g.'+k,g[k])}<span class="hint">${h}</span></label>`).join('')}</div>
+    <h3 class="sh" style="margin-top:1.5rem">العباية</h3>
+    <div class="panel fgrid">
+     <label>اسم العباية<input data-pk="d.name" value="${esc(PR.name)}" placeholder="مثل: حنان"></label>
+     <label>العميلة / المتجر<input data-pk="d.client" value="${esc(PR.client)}" placeholder="اختياري"></label>
+     <div class="fsec">الأقمشة</div>
+     <div class="full" id="prfab"><div class="fabrow fabh"><span>القماش</span><span>الأمتار</span><span>سعر المتر</span><span>الهدر ٪</span></div>${PR.fab.map((f,i)=>`<div class="fabrow"><input data-pk="f.${i}.n" value="${esc(f.n)}" placeholder="القماش"><input inputmode="decimal" data-pk="f.${i}.m" value="${esc(f.m)}" placeholder="الأمتار"><input inputmode="decimal" data-pk="f.${i}.p" value="${esc(f.p)}" placeholder="سعر المتر"><input inputmode="decimal" data-pk="f.${i}.w" value="${esc(f.w)}" placeholder="الهدر ٪">${PR.fab.length>1?`<button type="button" class="btn ghost sm" data-pa="delfab:${i}" aria-label="حذف القماش">×</button>`:''}</div>`).join('')}
+      <button type="button" class="btn ghost sm" data-pa="addfab" style="margin-top:.5rem">+ قماش ثاني</button></div>
+     <div class="fsec">تكاليف القطعة</div>
+     ${PR_C.map(([k,l])=>`<label>${l} (ر.س)${inp('d.'+k,PR[k])}</label>`).join('')}
+     <div class="fsec">التسعير</div>
+     <label>الهامش اللي تبينه (٪ من السعر)${inp('d.margin',PR.margin,'مثل: ٤٠')}<span class="hint">يطلع لك السعر اللي يحقق هالهامش</span></label>
+     <label>سعر البيع اللي بتحطينه (ر.س)${inp('d.price',PR.price,'شامل الضريبة إن وجدت')}<span class="hint">يطلع لك ربحك الفعلي منه</span></label>
+    </div>
+    <div style="display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap"><button class="btn primary" type="button" data-pa="save">${PR.id?'حفظ التعديل':'حفظ العباية'}</button>${PR.id?`<button class="btn ghost" type="button" data-pa="new">إلغاء</button>`:''}</div>
+   </div>
+   <div class="prr"><div class="panel prsticky" id="pres"></div></div>
+  </div>
+  <h3 class="sh" style="margin-top:2rem">العبايات المحفوظة <span class="c">${nf(items.length)}</span></h3>
+  ${items.length?`<div class="tbl"><table><thead><tr><th>العباية</th><th>التكلفة الكاملة</th><th>السعر</th><th>الربح للقطعة</th><th>الهامش</th><th>التعادل شهريًا</th><th></th></tr></thead><tbody>${items.map(it=>{const r=prCalc(it,g);return `<tr><td><b>${esc(it.name||'بدون اسم')}</b>${it.client?`<br><span class="hint">${esc(it.client)}</span>`:''}</td><td>${m2(r.full)}</td><td>${num(it.price)?m2(it.price):'—'}</td><td style="color:var(--${r.profit>0?'good':'bad'})">${r.profit!=null?m2(r.profit):'—'}</td><td>${r.mrg!=null?p1(r.mrg):'—'}</td><td>${r.be?nf(r.be)+' قطعة':'—'}</td><td style="white-space:nowrap"><button class="lnk" data-pa="edit:${esc(it.id)}">تعديل</button> · <button class="lnk" data-pa="del:${esc(it.id)}" style="color:var(--bad)">حذف</button></td></tr>`}).join('')}</tbody></table></div>`:'<p class="empty">احفظي أول عباية وتطلع هنا للمقارنة.</p>'}`;
+}
+function prPaint(){
+  const el=$('#pres');if(!el)return;const g=S.pricing||{},r=prCalc(PR,g),row=(l,v,b)=>`<div class="prl${b?' b':''}"><span>${l}</span><b>${v}</b></div>`;
+  el.innerHTML=`<h4 style="margin:0 0 .6rem">${esc(PR.name||'النتيجة')}</h4>
+   ${row('تكلفة القماش',m2(r.fab))}${row('تكلفة القطعة المباشرة',m2(r.direct),1)}
+   ${row('حصة المصاريف الثابتة',m2(r.share))}${row('تسويق وشحن للقطعة',m2(r.varc))}${row('التكلفة الكاملة',m2(r.full),1)}
+   ${r.sugNet!=null?`<div class="prhl"><span>السعر اللي يحقق هامش ${esc(String(num(PR.margin)))}٪</span><b>${m2(r.sugGross)}</b>${r.vat?`<span class="hint">قبل الضريبة ${m2(r.sugNet)}</span>`:''}</div>`:num(PR.margin)!=null?`<p class="hint" style="color:var(--bad)">الهامش مع رسوم الدفع أكبر من ١٠٠٪. خففيه.</p>`:''}
+   ${r.net!=null?`<div class="fsec" style="margin-top:1rem">من سعر ${m2(num(PR.price))}</div>
+    ${r.vat?row('السعر بدون الضريبة',m2(r.net)):''}${row(pn(g.pct)?'رسوم الدفع والنسب':'رسوم الدفع',m2(r.feeAmt))}
+    <div class="prhl ${r.profit>0?'':'neg'}"><span>ربحك الصافي للقطعة</span><b>${m2(r.profit)}</b><span class="hint">هامش ${p1(r.mrg)}${r.mult?` · السعر = التكلفة المباشرة × ${r.mult.toFixed(2)}`:''}</span></div>
+    ${r.be?row('تحتاجين تبيعين عشان تغطين الثابت',nf(r.be)+' قطعة بالشهر'):''}`:'<p class="hint" style="margin-top:1rem">اكتبي سعر البيع عشان يطلع ربحك الفعلي.</p>'}`;
+}
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.pk;if(!k||!PR)return;const v=e.target.value,[a,b,c]=k.split('.');
+  if(a==='g'){S.pricing={...(S.pricing||{}),[b]:v};clearTimeout(prPaint.t);prPaint.t=setTimeout(()=>settingsRef&&settingsRef.doc('pricing').set(S.pricing).catch(()=>{}),800)}
+  else if(a==='d')PR[b]=v;else if(a==='f')PR.fab[+b][c]=v;prPaint()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-pa]');if(!b)return;const[a,arg]=b.dataset.pa.split(':');const g=S.pricing||{},items=[...(g.items||[])];
+  if(a==='addfab'){PR.fab.push({n:'',m:'',p:'',w:''});return render()}
+  if(a==='delfab'){PR.fab.splice(+arg,1);return render()}
+  if(a==='new'){PR=prNew();render();return window.scrollTo({top:0,behavior:'smooth'})}
+  if(a==='edit'){const it=items.find(x=>x.id===arg);if(it){PR=JSON.parse(JSON.stringify(it));render();window.scrollTo({top:0,behavior:'smooth'})}return}
+  if(a==='del'){if(!confirm('نحذف هالعباية من الحاسبة؟'))return;S.pricing={...g,items:items.filter(x=>x.id!==arg)}}
+  if(a==='save'){if(!PR.name.trim())return toast('اكتبي اسم العباية');const it={...PR,id:PR.id||('PR'+Date.now().toString(36))};const i=items.findIndex(x=>x.id===it.id);i>=0?items[i]=it:items.push(it);S.pricing={...g,items};PR=prNew()}
+  if(a==='del'||a==='save'){try{await settingsRef.doc('pricing').set(S.pricing);toast(a==='save'?'انحفظت':'انحذفت')}catch(err){toast(errMsg(err))}render()}
+});
+
 function rReports(){
   const D=S.data,t=today(),m=t.slice(0,7);
   const months=[];for(let i=5;i>=0;i--)months.push(addMonths(m,-i));
@@ -1423,7 +1493,7 @@ function rMore(){
    <h3 class="sh">حياتي</h3><div class="mgrid">${t('life','أهدافي',nf(activeLife().length)+' هدف نشط')}${t('checkins','المراجعات',nf(S.data.checkins.length)+' مراجعة')}${t('vision','لوحة الأحلام','الأحلام الكبيرة')}</div>
    <h3 class="sh">صفحات</h3><div class="mgrid">${t('assistant','المساعد الذكي','اسأليه عن أي شي في لوحتك')}${t('reports','التقارير','الأداء والدخل')}${t('niche','قرار التخصص','وين تميزنا؟')}${t('strategy','الاستراتيجية','رؤية LA FER')}${t('search','البحث','في كل الأقسام')}</div>
    ${BIZ().map(([g,ks])=>`<h3 class="sh">${g}</h3><div class="mgrid">${ks.map(k=>t(k,MODS[k].title,nf(S.data[k].length)+' سجل')).join('')}</div>`).join('')}
-   <h3 class="sh">أدوات</h3><div class="mgrid">${t('backup','النسخ والتصدير','إكسل ونسخة احتياطية')}</div>`;
+   <h3 class="sh">أدوات</h3><div class="mgrid">${t('pricing','حاسبة الأسعار','تكلفة العباية وسعرها وربحها')}${t('backup','النسخ والتصدير','إكسل ونسخة احتياطية')}</div>`;
 }
 
 /* ---------- backup ---------- */
