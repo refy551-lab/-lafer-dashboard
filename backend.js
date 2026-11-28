@@ -32,6 +32,21 @@
   const ensure=()=>loadP||(loadP=loadAll().then(startRealtime));
   const wrapErr=e=>{const err=new Error(e&&e.message||'error');err.code=e&&e.code;return err};
 
+  /* ---------- الإشعارات ---------- */
+  window.laferPush={
+    async save(sub){
+      if(!sb)throw new Error('no backend');
+      const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sub.endpoint));
+      const id=[...new Uint8Array(buf)].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join('');
+      const{error}=await sb.from('docs').upsert({col:'push',id,data:{sub,ua:navigator.userAgent,at:new Date().toISOString()},updated_at:new Date().toISOString()});
+      if(error)throw wrapErr(error);
+    },
+    async test(endpoint){
+      const r=await fetch(CFG.SUPABASE_URL+'/functions/v1/notify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({test:true,endpoint})});
+      return r.ok;
+    }
+  };
+
   function docRef(c,id){return{
     id,
     async get(){await ensure();const d=mapOf(c).get(id);return{id,exists:!!d,data:()=>d}},

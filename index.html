@@ -732,6 +732,39 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMega()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
 
 /* ============ render ============ */
+/* ---------- push notifications ---------- */
+const PUSH_OK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const IS_APP=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4);const r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+async function pushStatus(){
+  const st=$('#pushState'),on=$('#pushOn'),te=$('#pushTest');if(!st)return;
+  if(!PUSH_OK()){st.textContent=/iPhone|iPad/.test(navigator.userAgent)&&!IS_APP()?'افتحي اللوحة من أيقونتها على الشاشة الرئيسية، مو من Safari، عشان تشتغل الإشعارات.':'هذا الجهاز ما يدعم الإشعارات (يحتاج iOS 16.4 أو أحدث).';on.hidden=true;return}
+  if(Notification.permission==='denied'){st.textContent='الإشعارات مقفلة. فعّليها من إعدادات الجوال ← الإشعارات ← LA FER.';on.hidden=true;return}
+  let sub=null;try{sub=await (await navigator.serviceWorker.ready).pushManager.getSubscription()}catch(e){}
+  if(sub&&Notification.permission==='granted'){st.textContent='مفعّلة على هذا الجهاز ✓';on.textContent='تحديث الاشتراك';te.hidden=false}
+  else st.textContent='غير مفعّلة على هذا الجهاز.';
+}
+async function pushOn(){
+  try{
+    if(!PUSH_OK())return pushStatus();
+    const perm=await Notification.requestPermission();
+    if(perm!=='granted'){toast('ما تم السماح بالإشعارات');return pushStatus()}
+    const reg=await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u((window.LAFER_CONFIG||{}).VAPID_PUBLIC||'')});
+    await window.laferPush.save(sub.toJSON());
+    toast('تم تفعيل الإشعارات على هذا الجهاز');pushStatus();
+  }catch(e){toast('ما قدرنا نفعّل الإشعارات: '+(e.message||e))}
+}
+async function pushTest(){
+  try{const sub=await (await navigator.serviceWorker.ready).pushManager.getSubscription();
+    if(!sub)return toast('فعّلي الإشعارات أول');
+    toast((await window.laferPush.test(sub.endpoint))?'أرسلنا إشعار تجربة':'ما وصل الإشعار. تأكدي إن خطوة Supabase خلصت');
+  }catch(e){toast('ما وصل الإشعار: '+(e.message||e))}
+}
+document.addEventListener('click',e=>{if(e.target.closest('#pushOn'))pushOn();else if(e.target.closest('#pushTest'))pushTest()});
+
 function render(){
   const v=S.view,el=$('#view');
   if(MODS[v]&&MODS[v].page)el.innerHTML=MODS[v].page();
@@ -1151,7 +1184,9 @@ function bindSearch(){const q=$('#q');const run=()=>{S.q=q.value;const v=q.value
 /* ---------- more ---------- */
 function rMore(){
   const t=(k,l,d)=>`<button data-go="${k}"><b>${l}</b><span>${d}</span></button>`;
+  setTimeout(pushStatus,0);
   return `<div class="ph"><div><h2>كل الأدوات</h2></div></div>
+   <h3 class="sh">الإشعارات</h3><div class="panel" style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between"><div><b>ملخص مهامك كل يوم الساعة ٩ الصبح</b><p id="pushState" style="margin:.3rem 0 0;color:var(--faint);font-size:.9rem">نتحقق من حالة الإشعارات…</p></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn primary" id="pushOn" type="button">فعّلي الإشعارات</button><button class="btn ghost" id="pushTest" type="button" hidden>إشعار تجربة</button></div></div>
    <h3 class="sh">حياتي</h3><div class="mgrid">${t('life','أهدافي',nf(activeLife().length)+' هدف نشط')}${t('checkins','المراجعات',nf(S.data.checkins.length)+' مراجعة')}${t('vision','لوحة الأحلام','الأحلام الكبيرة')}</div>
    <h3 class="sh">صفحات</h3><div class="mgrid">${t('reports','التقارير','الأداء والدخل')}${t('strategy','الاستراتيجية','رؤية LA FER')}${t('search','البحث','في كل الأقسام')}</div>
    ${BIZ().map(([g,ks])=>`<h3 class="sh">${g}</h3><div class="mgrid">${ks.map(k=>t(k,MODS[k].title,nf(S.data[k].length)+' سجل')).join('')}</div>`).join('')}
