@@ -1409,14 +1409,14 @@ function scWeekVal(k,ws){
   if(k==='cash')return sum(D.finance.filter(x=>x.type!=='expense'),x=>paidBetween(x,ws,we));
 }
 function scorecard(c){
-  const G=c.C.goals,cw=weekStart(today()),weeks=[];for(let i=0,w=cw;i<13;i++,w=addDays(w,-7))weeks.push(w);
+  const G=c.C.goals,cw=weekStart(today()),w0=weekStart(c.C.start),weeks=[];for(let i=0,w=cw;i<13&&w>=w0;i++,w=addDays(w,-7))weeks.push(w);if(!weeks.length)weeks.push(w0);
   const cell=(k,ws,typ)=>{const v=scWeekVal(k,ws),g=+G[k]||0,curW=ws===cw;
     const cls=g&&v!=null?(v>=g?'ok':curW?'':'no'):'';
     const txt=v==null?'—':typ==='money'?kfmt(v):nf(v);
     return typ==='manual'?`<td class="${cls}"><button class="scb" data-y1tt="${ws}" aria-label="سجّلي فيديوهات أسبوع ${dateTxt(ws)}">${txt}</button></td>`:`<td class="${cls}">${txt}</td>`};
   return `<div class="tbl sc"><table><thead><tr><th>المؤشر</th><th>المستهدف</th>${weeks.map(w=>`<th class="${w===cw?'cw':''}">${w===cw?'هالأسبوع':dateTxt(w)}</th>`).join('')}</tr></thead>
    <tbody>${SC_ROWS.map(([k,l,typ])=>`<tr><th>${l}${typ==='manual'?' <span class="hint">(اضغطي الخانة)</span>':''}</th><td class="gl">${+G[k]?(typ==='money'?money(G[k]):nf(G[k])):'—'}</td>${weeks.map(w=>cell(k,w,typ)).join('')}</tr>`).join('')}</tbody></table></div>
-   <div class="y1foot"><p class="hint">الأرقام تنحسب تلقائيًا من الفرص والمالية. الأسبوع يبدأ الأحد. الأخضر وصل المستهدف، والأحمر ما وصل.</p><button class="mini" id="y1Goals" type="button">تعديل المستهدفات الأسبوعية</button></div>`;
+   <div class="y1foot"><p class="hint">تبدأ الأسابيع من بداية المشروع (${dateTxt(c.C.start)})، وكل أسبوع جديد ينضاف تلقائيًا لين آخر ١٣ أسبوع. الأرقام تنحسب من الفرص والمالية. الأسبوع يبدأ الأحد. الأخضر وصل المستهدف، والأحمر ما وصل.</p><button class="mini" id="y1Goals" type="button">تعديل المستهدفات الأسبوعية</button></div>`;
 }
 
 function roadmap(){
