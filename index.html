@@ -511,6 +511,16 @@ footer.foot p{color:var(--muted);margin-top:1rem;max-width:24rem}
 .rs.doing>i{border-color:var(--accent);background:var(--accent)}.rs.done>i{border-color:var(--good);background:var(--good)}.rs.risk>i{border-color:var(--bad);background:var(--bad)}
 .hd{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-inline-end:.35rem;background:var(--faint)}.hd.good{background:var(--good)}.hd.mid{background:var(--warn)}.hd.bad{background:var(--bad)}
 .tbl .late{color:var(--bad);font-weight:700}
+.ttw{margin:.4rem 0 .6rem}
+.ttb{position:relative;height:8.5rem;display:grid;grid-template-columns:repeat(var(--n,8),1fr);gap:.4rem;align-items:end;border-bottom:1px solid var(--line)}
+.ttb>div{height:100%;display:flex;align-items:flex-end;justify-content:center}
+.ttb b{width:70%;max-width:2.4rem;border-radius:.45rem .45rem 0 0;background:var(--accent);position:relative}
+.ttb b.cw{background:var(--accent-2)}.ttb b.ok{background:var(--good)}
+.ttb b em{position:absolute;top:-1.3rem;inset-inline:0;text-align:center;font-style:normal;font-size:.78rem;font-weight:800}
+.ttb u{position:absolute;inset-inline:0;height:0;border-top:2px dashed var(--warn)}
+.ttl{display:grid;grid-template-columns:repeat(var(--n,8),1fr);gap:.4rem;margin-top:.3rem}.ttl span{text-align:center;font-size:.7rem;color:var(--faint);line-height:1.2}.ttl span.cw{color:var(--accent-2);font-weight:800}
+.ttmsg{display:block;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.08rem;line-height:1.5;color:#fff;border-inline-start:3px solid var(--accent-2);padding-inline-start:.6rem;margin:.2rem 0}
+.msgc{white-space:normal!important;min-width:12rem}
 </style>
 
 </head>
@@ -680,6 +690,8 @@ const isCold=x=>openDeal(x)&&!!dealLast(x)&&daysTo(dealLast(x))<=-7;
 const reach=(x,st)=>{const r={...(x.reached||{})};if(st==='lost'||PIPE_I[st]==null)return r;PIPE.slice(0,PIPE_I[st]+1).forEach(p=>{if(!r[p[0]])r[p[0]]=p[0]==='lead'?(x.date||today()):today()});return r};
 const krProg=x=>{const s=num(x.startVal)||0,t=num(x.target),c=num(x.current);if(t==null||c==null||t===s)return null;return Math.max(0,Math.min(1,(c-s)/(t-s)))};
 const msTasks=x=>((S.data&&S.data.tasks)||[]).filter(t=>t.party===x.title&&t.status!=='cancelled');
+const TT_ST=[['idea','فكرة'],['ready','جاهز للتصوير'],['shot','مصوّر'],['published','منشور']];
+const TT_FMT=['تعليمي','قصة','قبل وبعد','نصيحة سريعة','خلف الكواليس','رد على تعليق','أخرى'];
 const MODS={
  life:{title:'أهدافي',one:'هدف',prefix:'G',page:()=>rLife(),desc:'كل أهدافي في الحياة: الصحة، الذات، المال، الدراسة، العائلة، وLA FER.',
   fields:[['title','الهدف','text',{req:1,full:1}],['area','المجال','select',{o:LIFE_AREAS.map(a=>[a[0],a[1]]),def:'health'}],['kind','طريقة المتابعة','select',{o:GKIND,def:'habit'}],['status','الحالة','select',{o:GST,def:'active'}],['start','تاريخ البداية','date',{def:'_today'}],['deadline','الموعد المستهدف','date'],['why','ليش هذا الهدف مهم لي؟','textarea',{full:1}],
@@ -803,13 +815,22 @@ const MODS={
   filters:[['open','المفتوحة',x=>x.status!=='closed'],['closed','المغلقة',x=>x.status==='closed',1]],
   card:x=>{const s=riskScore(x);return {t:x.title,status:[lbl(RISK_ST,x.status),x.status==='active'?'bad':x.status==='closed'?'good':''],pills:[['الدرجة '+nf(s)+' من ٢٥',s>=15?'high':s>=8?'mid':'']],meta:[kv('الاحتمال',x.prob),kv('الأثر',x.impact),kv('الخطة',x.plan)],
     acts:moveActs({watch:[['active','صارت فعلًا'],['closed','إغلاق']],active:[['closed','انحلت']],closed:[['watch','إرجاع']]},x.status),alert:x.status==='active'}}}
+ ,tiktok:{title:'تيك توك',one:'فيديو',prefix:'TT',page:()=>rTikTok(),desc:'كل فيديو له رسالة.',
+  fields:[['message','الرسالة: وش أبغى المشاهد يطلع فيه؟','textarea',{req:1,full:1,ph:'مثال: متجرك ما يحتاج متابعين أكثر، يحتاج صفحة منتج تبيع'}],['hook','الهوك: أول جملة في الفيديو','text',{full:1,ph:'مثال: ٣ أخطاء تخلي متجر العبايات ما يبيع'}],
+   ['status','الحالة','select',{o:TT_ST,def:'idea'}],['date','تاريخ النشر','date'],['format','النوع','select',{o:[['',''],...opt(TT_FMT)]}],['cta','الدعوة للفعل','text',{ph:'مثال: راسليني «نمو» وأقولك وين المشكلة'}],['link','رابط الفيديو','text',{full:1}],
+   ['_m','الأرقام (بعد النشر)','sec'],['views','المشاهدات','number'],['likes','الإعجابات','number'],['comments','التعليقات','number'],['shares','المشاركات','number'],['saves','الحفظ','number'],['follows','متابعين جدد','number'],['dms','رسائل واستفسارات','number'],
+   ['notes','وش تعلمت من هالفيديو؟','textarea',{full:1}]],
+  card:x=>{const pub=x.status==='published',er=engRate(x);return {t:x.hook||'فيديو بدون هوك',status:[lbl(TT_ST,x.status),pub?'good':x.status==='idea'?'':'mid'],pills:[x.format?[x.format]:null],date:x.date?dateP(x.date,false):null,
+    big:pub&&num(x.views)!=null?nf(x.views)+' <span class="hint">مشاهدة'+(er!=null?' · تفاعل '+pct(er):'')+'</span>':'',
+    meta:[`<span class="ttmsg">${esc(x.message||'')}</span>`,kv('الدعوة للفعل',x.cta),num(x.dms)?kv('رسائل',nf(x.dms)):'',num(x.follows)?kv('متابعين جدد',nf(x.follows)):'',kv('تعلمت',x.notes),x.link?`<b>الفيديو:</b> ${linkOr(x.link)}`:''],
+    acts:pub?[['ttStats','حدّثي الأرقام']]:[...moveActs({idea:[['ready','جاهز للتصوير']],ready:[['shot','صوّرته']]},x.status),['ttPub','نشرته ✦']]}}}
  ,wscore:{title:'السجل الأسبوعي',one:'أسبوع',desc:'',fields:[['tiktok','فيديوهات تيك توك','number']],card:x=>({t:x.id})}
  ,vision:{title:'لوحة الأحلام',one:'حلم',page:()=>rVision(),desc:'',
   fields:[['kind','النوع','select',{o:[['dream','حلم'],['quote','عبارة تحفيزية']],def:'dream'}],['title','الحلم أو العبارة','text',{req:1,full:1}],['category','التصنيف','select',{o:VCATS_OPTS,def:'business'}],['year','متى؟ (سنة أو موعد)','text'],['status','الحالة','select',{o:[['dream','حلم'],['progress','قيد التحقيق'],['done','تحقق']],def:'dream'}],['note','ليش هالحلم مهم؟','textarea',{full:1}],['image','صورة الحلم','image']],
   card:x=>({t:x.title})}
 };
 const LIFE_GROUP=['حياتي',['life','checkins']];
-const GROUPS=[LIFE_GROUP,['العميلات',['clients','csales','qreviews']],['المال والعقود',['finance','contracts']],['التشغيل',['tasks','contacts']],['النمو والمبيعات',['deals','okrs','miles','risks']]];
+const GROUPS=[LIFE_GROUP,['العميلات',['clients','csales','qreviews']],['المال والعقود',['finance','contracts']],['التشغيل',['tasks','contacts']],['النمو والمبيعات',['deals','tiktok','okrs','miles','risks']]];
 const PAGES={home:'الرئيسية',year1:'مشروع السنة الأولى',calendar:'التقويم',reports:'التقارير',strategy:'استراتيجية LA FER',assistant:'المساعد الذكي',search:'البحث',backup:'النسخ والتصدير',pricing:'حاسبة الأسعار',niche:'قرار التخصص',more:'كل الأدوات',client:'صفحة العميلة'};
 const STATIC=new Set(['strategy','assistant','search','backup','pricing']);
 const STRAT=[['vision','الرؤية','وين تبين LA FER تكون بعد سنة؟ وبعد ٣ سنوات؟'],['services','الخدمات والباقات','وش الخدمات اللي نقدمها؟ ووش ما نقدمه؟'],['ideal','العميلة المثالية','مين العميلة اللي نبغاها؟ وش وضعها وميزانيتها؟'],['pricing','قواعد التسعير','الراتب الثابت، النسبة، الدفع المقدم، ومتى نرفع السعر؟'],['edge','التميّز','ليش تختارنا العميلة بدل غيرنا؟'],['method','منهجية العمل','التشخيص، البناء، الإطلاق، المراجعة الربعية'],['voice','أسلوب التواصل','كيف نكلم العميلات والموردين؟ وش أوقات الرد؟'],['limits','حدود الشغل','وش اللي ما نسويه؟ ومتى نعتذر عن عميلة؟'],['network','شبكة الموردين','الاستديوهات والمبرمجات والمعلنات ونسب العمولة'],['growth','خطة التوسع','متى أوظف أول مساعدة؟ ووش أفوّض أول؟'],['success','تعريف النجاح','وش الرقم اللي نقيس فيه نجاح الشهر والسنة؟']];
@@ -883,7 +904,7 @@ window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(S.re
 $('#fab').addEventListener('click',()=>openForm($('#fab').dataset.mod));
 $('#ctaAdd').addEventListener('click',()=>openForm($('#ctaAdd').dataset.mod));
 $('#searchBtn').addEventListener('click',()=>go('search'));
-const SHORT={life:'الصحة والمال والدراسة والعائلة',checkins:'وقفة أسبوعية وشهرية',clients:'المتاجر والمشاهير والشراكات',csales:'أرقام كل عميلة شهريًا',qreviews:'تقرير كل ٣ شهور',finance:'الرواتب والنسب والعمولات',contracts:'الاتفاقات المكتوبة',contacts:'الاستديوهات والمعلنات والعملاء المحتملين',tasks:'الاجتماعات والتشغيل',deals:'من أول تواصل لين التعاقد',okrs:'أهداف كل ربع ونتائجها',miles:'المحطات الكبيرة في الطريق',risks:'وش ممكن يوقفنا؟'};
+const SHORT={life:'الصحة والمال والدراسة والعائلة',checkins:'وقفة أسبوعية وشهرية',clients:'المتاجر والمشاهير والشراكات',csales:'أرقام كل عميلة شهريًا',qreviews:'تقرير كل ٣ شهور',finance:'الرواتب والنسب والعمولات',contracts:'الاتفاقات المكتوبة',contacts:'الاستديوهات والمعلنات والعملاء المحتملين',tasks:'الاجتماعات والتشغيل',deals:'من أول تواصل لين التعاقد',tiktok:'كل فيديو له رسالة',okrs:'أهداف كل ربع ونتائجها',miles:'المحطات الكبيرة في الطريق',risks:'وش ممكن يوقفنا؟'};
 const groupOf=k=>(GROUPS.find(g=>g[1].includes(k))||[''])[0];
 const BIZ=()=>GROUPS.filter(g=>g!==LIFE_GROUP);
 function renderSide(){
@@ -1270,8 +1291,8 @@ function y1Actions(c){
   if(c.started&&!c.ended&&c.pace!=null&&c.pace<.95){const gapM=c.runRate-c.goalM,per=c.ret.length?Math.max(500,c.mrrAll/c.ret.length):1250;out.push(['bad',`متأخرة عن الخطة بـ${money(c.expected-c.achieved)}`,`تحتاجين ${money(c.runRate)} بالشهر من الحين بدل ${money(c.goalM)}. تقريبًا ${nf(Math.max(1,Math.ceil(gapM/per)))} عميلة إضافية بقيمة ${money(per)}.`,'over'])}
   const od=D.finance.filter(x=>x.type!=='expense'&&finState(x)==='overdue');
   if(od.length)out.push(['bad',`${money(sum(od,finBal))} متأخرة التحصيل`,'من: '+[...new Set(od.map(x=>x.party))].slice(0,4).join('، '),'finance']);
-  const ws=weekStart(t),tt=(D.wscore.find(x=>x.id===ws)||{}).tiktok;
-  if(c.started&&!(+tt>0))out.push(['warn','ما سجلتي فيديو تيك توك هالأسبوع','تيك توك واحد من مصدرين للعميلات. المستهدف '+nf(c.C.goals.tiktok)+' بالأسبوع.','week']);
+  const ws=weekStart(t),tt=scWeekVal('tiktok',ws);
+  if(c.started&&!(+tt>0))out.push(['warn','ما نشرتي فيديو تيك توك هالأسبوع','تيك توك واحد من مصدرين للعميلات. المستهدف '+nf(c.C.goals.tiktok)+' بالأسبوع.','tiktok']);
   const ren=y1Renewals().filter(r=>r.days>=0&&r.days<=30);
   if(ren.length)out.push(['warn',`تجديد قريب: ${ren.map(r=>r.name).join('، ')}`,'جهزي تقرير النتائج قبل اجتماع التجديد بأسبوع. التقرير هو اللي يقنع.','clients']);
   const noCon=c.act.filter(x=>!x.signed);
@@ -1405,7 +1426,7 @@ function scWeekVal(k,ws){
   if(k==='calls')return D.deals.filter(x=>inW((x.reached||{}).call)).length;
   if(k==='proposals')return D.deals.filter(x=>inW((x.reached||{}).proposal)).length;
   if(k==='won')return D.deals.filter(x=>inW(x.wonAt||(x.reached||{}).won)).length;
-  if(k==='tiktok'){const r=D.wscore.find(x=>x.id===ws);return r&&num(r.tiktok)!=null?num(r.tiktok):null}
+  if(k==='tiktok'){const a=ttWeek(ws),r=D.wscore.find(x=>x.id===ws);return a?a:r&&num(r.tiktok)!=null?num(r.tiktok):D.tiktok.length?0:null}
   if(k==='cash')return sum(D.finance.filter(x=>x.type!=='expense'),x=>paidBetween(x,ws,we));
 }
 function scorecard(c){
@@ -1413,9 +1434,9 @@ function scorecard(c){
   const cell=(k,ws,typ)=>{const v=scWeekVal(k,ws),g=+G[k]||0,curW=ws===cw;
     const cls=g&&v!=null?(v>=g?'ok':curW?'':'no'):'';
     const txt=v==null?'—':typ==='money'?kfmt(v):nf(v);
-    return typ==='manual'?`<td class="${cls}"><button class="scb" data-y1tt="${ws}" aria-label="سجّلي فيديوهات أسبوع ${dateTxt(ws)}">${txt}</button></td>`:`<td class="${cls}">${txt}</td>`};
+    return typ==='manual'?`<td class="${cls}"><button class="scb" data-go="tiktok" aria-label="صفحة تيك توك">${txt}</button></td>`:`<td class="${cls}">${txt}</td>`};
   return `<div class="tbl sc"><table><thead><tr><th>المؤشر</th><th>المستهدف</th>${weeks.map(w=>`<th class="${w===cw?'cw':''}">${w===cw?'هالأسبوع':dateTxt(w)}</th>`).join('')}</tr></thead>
-   <tbody>${SC_ROWS.map(([k,l,typ])=>`<tr><th>${l}${typ==='manual'?' <span class="hint">(اضغطي الخانة)</span>':''}</th><td class="gl">${+G[k]?(typ==='money'?money(G[k]):nf(G[k])):'—'}</td>${weeks.map(w=>cell(k,w,typ)).join('')}</tr>`).join('')}</tbody></table></div>
+   <tbody>${SC_ROWS.map(([k,l,typ])=>`<tr><th>${l}${typ==='manual'?' <span class="hint">(من صفحة تيك توك)</span>':''}</th><td class="gl">${+G[k]?(typ==='money'?money(G[k]):nf(G[k])):'—'}</td>${weeks.map(w=>cell(k,w,typ)).join('')}</tr>`).join('')}</tbody></table></div>
    <div class="y1foot"><p class="hint">تبدأ الأسابيع من بداية المشروع (${dateTxt(c.C.start)})، وكل أسبوع جديد ينضاف تلقائيًا لين آخر ١٣ أسبوع. الأرقام تنحسب من الفرص والمالية. الأسبوع يبدأ الأحد. الأخضر وصل المستهدف، والأحمر ما وصل.</p><button class="mini" id="y1Goals" type="button">تعديل المستهدفات الأسبوعية</button></div>`;
 }
 
@@ -1457,7 +1478,7 @@ function rYear1(){
     <div class="panel chart"><h4>الطريق للـ${nf(c.C.target)}</h4><div dir="ltr">${cumLine(c.months,c.mRev,c.C.target)}</div></div></div>
    <div class="panel" style="margin-top:1rem"><h4>من وين يجي الدخل؟</h4>${(()=>{const t=[['ret','رواتب ثابتة'],['pct','نسبة مبيعات'],['one','مشاريع ومبالغ مقطوعة']].map(([k,l])=>[l,sum(c.mBy(k),v=>v)]),tot=sum(t,r=>r[1]);return tot?`<div class="mix">${t.map(([l,v],i)=>v?`<i style="flex:${v};--c:${['var(--accent)','var(--accent-2)','var(--info)'][i]}"></i>`:'').join('')}</div><div class="legend">${t.map(([l,v],i)=>`<span style="--c:${['var(--accent)','var(--accent-2)','var(--info)'][i]}">${l}: ${money(v)} (${pct(v/tot)})</span>`).join('')}</div><p class="hint" style="margin-top:.5rem">الوكالات القوية تخلي الثابت أكثر من نص الدخل، عشان الشهر الضعيف ما يهزها.</p>`:'<p class="empty">أول ما تسجلين دفعة في المالية، بيطلع هنا توزيع الدخل.</p>'})()}</div>`;
   else if(tab==='pipe')body=`${pipeStats()}<div class="y1foot" style="margin:1rem 0"><p class="hint">اسحبي البطاقة لمرحلة ثانية، أو استخدمي أزرارها. الفرصة اللي ما تواصلتي معها ٧ أيام تطلع «بردت».</p><button class="btn primary" data-new="deals">+ فرصة</button></div>${S.data.deals.length?pipeBoard():'<p class="empty">ما فيه فرص للحين. اكتبي ٥ أسماء من معارفك عندهم متاجر، وأضيفيهم كعميلات محتملات.</p>'}`;
-  else if(tab==='week')body=scorecard(c);
+  else if(tab==='week')body=scorecard(c)+'<div style="margin-top:.8rem"><button class="btn ghost" data-go="tiktok">صفحة تيك توك ←</button></div>';
   else if(tab==='okr')body=`<div class="y1foot" style="margin-bottom:.4rem"><span></span><button class="btn primary" data-new="okrs">+ نتيجة رئيسية</button></div>${okrsView()}`;
   else if(tab==='road')body=`<div class="y1foot" style="margin-bottom:1rem"><p class="hint">من ${monthLong(c.C.start.slice(0,7))} إلى ${monthLong(addMonths(c.C.end.slice(0,7),-1))}.</p><button class="btn primary" data-new="miles">+ محطة</button></div>${roadmap()}`;
   else if(tab==='clients')body=healthView();
@@ -1465,6 +1486,39 @@ function rYear1(){
   return `${y1Hero(c)}${y1Nba(c)}
    <div class="seg y1tabs">${Y1TABS.map(([k,l])=>`<button data-filter="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</div>
    <div class="y1body">${body}</div>`;
+}
+
+/* ---------- صفحة تيك توك ---------- */
+const ttPub=()=>S.data.tiktok.filter(x=>x.status==='published'&&x.date);
+const ttWeek=ws=>ttPub().filter(x=>inRange(x.date,ws,addDays(ws,6))).length;
+function rTikTok(){
+  const all=S.data.tiktok,pub=ttPub(),G=+Y1().goals.tiktok||0,cw=weekStart(today()),f=S.filter;
+  const first=[Y1().start,...pub.map(x=>x.date)].sort()[0],w0=weekStart(first),weeks=[];for(let i=0,w=cw;i<8&&w>=w0;i++,w=addDays(w,-7))weeks.unshift(w);if(!weeks.length)weeks.push(cw);
+  const wc=weeks.map(ttWeek),thisW=wc[wc.length-1];
+  let streak=0;for(let i=wc.length-2;i>=0&&G&&wc[i]>=G;i--)streak++;if(G&&thisW>=G)streak++;
+  const vs=pub.map(x=>num(x.views)).filter(v=>v!=null),avgV=avg(vs),er=avg(pub.map(engRate).filter(v=>v!=null));
+  const dms=sum(pub,x=>x.dms),leads=S.data.deals.filter(x=>x.source==='tiktok'),wonL=leads.filter(x=>x.status==='won').length;
+  const mx=Math.max(G,...wc,1);
+  const chart=`<div class="ttw" style="--n:${weeks.length}"><div class="ttb">${weeks.map((w,i)=>`<div><b class="${G&&wc[i]>=G?'ok':''}${w===cw?' cw':''}" style="height:${wc[i]?Math.max(6,wc[i]/mx*100):0}%">${wc[i]?`<em>${nf(wc[i])}</em>`:''}</b></div>`).join('')}${G?`<u style="bottom:${G/mx*100}%"></u>`:''}</div><div class="ttl">${weeks.map(w=>`<span class="${w===cw?'cw':''}">${w===cw?'هالأسبوع':dateTxt(w)}</span>`).join('')}</div></div>`;
+  const msgs={};pub.forEach(x=>{const k=(x.message||'').trim();if(!k)return;(msgs[k]||(msgs[k]=[])).push(x)});
+  const msgRows=Object.entries(msgs).map(([m,a])=>({m,n:a.length,v:avg(a.map(x=>num(x.views)).filter(v=>v!=null)),d:sum(a,x=>x.dms)})).sort((a,b)=>(b.v||0)-(a.v||0));
+  let items=[...all].sort((a,b)=>(b.date||'9999')>(a.date||'9999')?1:-1);
+  if(f==='ideas')items=items.filter(x=>x.status!=='published');else if(f==='pub')items=items.filter(x=>x.status==='published');else if(f==='top')items=pub.filter(x=>num(x.views)!=null).sort((a,b)=>num(b.views)-num(a.views)).slice(0,10);
+  return `<div class="ph"><div><span class="eyebrow">النمو والمبيعات</span><h2>تيك توك</h2><p>القاعدة: <b>كل فيديو له رسالة</b>. سجّلي الرسالة قبل التصوير، وبعد النشر حدّثي الأرقام، وشوفي أي رسالة تجيب عميلات.</p></div><div class="btns"><button class="btn ghost" data-go="year1">مشروع السنة</button><button class="btn primary" data-new="tiktok">+ فيديو</button></div></div>
+   <div class="tiles kpis">
+    <div class="tile hl"><b>${nf(thisW)}${G?` <small>/ ${nf(G)}</small>`:''}</b><span>فيديوهات هالأسبوع</span>${G?`<div class="bar ${thisW>=G?'good':''}"><i style="width:${Math.min(100,thisW/G*100)}%"></i></div>`:''}</div>
+    <div class="tile"><b>${nf(streak)}</b><span>أسابيع متتالية وصلتي فيها المستهدف</span></div>
+    <div class="tile"><b>${nf(pub.length)}</b><span>فيديو منشور</span><i class="dl">${nf(all.length-pub.length)} فكرة بانتظار التصوير</i></div>
+    <div class="tile"><b>${avgV==null?'—':nf(avgV)}</b><span>متوسط المشاهدات</span></div>
+    <div class="tile"><b>${pct(er)}</b><span>نسبة التفاعل</span><i class="dl">(لايك + تعليق + مشاركة + حفظ) ÷ المشاهدات</i></div>
+    <div class="tile"><b>${nf(dms)}</b><span>رسائل واستفسارات</span><i class="dl">${nf(leads.length)} فرصة في المبيعات · ${nf(wonL)} تعاقد</i></div>
+   </div>
+   <div class="y1two" style="margin-top:1rem">
+    <div class="panel"><h4>الفيديوهات كل أسبوع</h4>${chart}<p class="hint">الخط الذهبي = المستهدف الأسبوعي (${nf(G)}). تقدرين تغيرينه من «مشروع السنة ← الأسبوع».</p></div>
+    <div class="panel"><h4>رسائلي: أي رسالة تشتغل؟</h4>${msgRows.length?`<div class="tbl flat"><table><thead><tr><th>الرسالة</th><th>فيديوهات</th><th>متوسط المشاهدات</th><th>رسائل</th></tr></thead><tbody>${msgRows.slice(0,8).map(r=>`<tr><td class="msgc">${esc(r.m)}</td><td>${nf(r.n)}</td><td>${r.v==null?'—':nf(r.v)}</td><td>${nf(r.d)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">بعد ما تنشرين أول فيديو، بتشوفين هنا كل رسالة وأداءها.</p>'}</div>
+   </div>
+   <div class="seg" style="margin-top:1.3rem"><button data-filter="all" aria-pressed="${!['ideas','pub','top'].includes(f)}">الكل</button><button data-filter="ideas" aria-pressed="${f==='ideas'}">الأفكار والتجهيز</button><button data-filter="pub" aria-pressed="${f==='pub'}">المنشور</button><button data-filter="top" aria-pressed="${f==='top'}">الأعلى مشاهدة</button></div>
+   ${items.length?`<div class="grid">${items.map(x=>cardHTML('tiktok',x)).join('')}</div>`:`<p class="empty">${all.length?'ما فيه فيديوهات هنا.':'ما فيه فيديوهات للحين. ابدئي بأول فكرة: وش الرسالة اللي تبين متجر العبايات يطلع فيها؟'}</p>`}`;
 }
 
 /* ---------- calendar ---------- */
@@ -1926,7 +1980,7 @@ function fieldHTML0(f,v){const[k,l,t,o={}]=f;
   if(t==='image')return `<label class="full">${l}<input type="file" name="${k}" accept="image/*">${v?`<img class="prev" src="${esc(/^https?:/.test(v)?v:'/_blob/'+v)}" alt="" onerror="this.remove()">`:'<span class="hint">اختياري: صورة تعبّر عن الحلم</span>'}</label>`;
   if(t==='check')return `<label class="chk"><input type="checkbox" name="${k}"${v?' checked':''}>${l}</label>`;
   if(t==='select')return `<label class="${full}">${l}<select name="${k}">${o.o.map(([a,b])=>`<option value="${esc(a)}"${String(a)===String(v??'')?' selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
-  if(t==='textarea')return `<label class="${full}">${l}<textarea name="${k}"${o.ph?` placeholder="${esc(o.ph)}"`:''}>${esc(v)}</textarea></label>`;
+  if(t==='textarea')return `<label class="${full}">${l}<textarea name="${k}"${o.req?' required':''}${o.ph?` placeholder="${esc(o.ph)}"`:''}>${esc(v)}</textarea></label>`;
   return `<label class="${full}">${l}<input name="${k}" type="${t==='number'?'text':t}" value="${esc(v??'')}"${o.req?' required':''}${o.ph?` placeholder="${esc(o.ph)}"`:''}${t==='number'?' inputmode="decimal" dir="ltr" style="text-align:right" data-num="1"':''}></label>`;
 }
 function defaultFor(o){if(!o||o.def==null)return '';if(o.def==='_today')return today();if(o.def==='_q')return curQ();if(o.def==='_month')return today().slice(0,7);if(o.def==='_week'){const d=new Date(today()+'T00:00');return addDays(today(),-d.getDay())}return o.def}
@@ -2030,11 +2084,13 @@ document.addEventListener('click',async e=>{
   if(t.closest('#y1Review')){const c=y1Calc(),m=today().slice(0,7),inM=d=>!!d&&d.slice(0,7)===m,D=S.data.deals;
     return openForm('checkins',null,{period:'month',date:today(),wins:`الأرقام (${monthLong(m)}): المحصّل ${money(c.thisM)} · العميلات الدائمات ${nf(c.ret.length)} · فرص جديدة ${nf(c.newLeads)} · عروض ${nf(D.filter(x=>inM((x.reached||{}).proposal)).length)} · تعاقدات ${nf(c.wonM)} · المحقق من الهدف ${money(c.achieved)} (${pct(c.achieved/c.C.target)})\n\nوش نجح:\n`})}
   const ac=t.closest('[data-act]');if(!ac)return;
-  const a=ac.dataset.act;if(!['stage','toClient','msTask'].includes(a))return;
+  const a=ac.dataset.act;if(!['stage','toClient','msTask','ttPub','ttStats'].includes(a))return;
   const x=(S.data[ac.dataset.mod]||[]).find(i=>i.id===ac.dataset.id);if(!x)return;
   try{
     if(a==='stage'){ac.disabled=true;await moveDeal(x,ac.dataset.arg,e);ac.disabled=false}
     else if(a==='toClient')openForm('clients',null,{name:x.name,kind:x.kind||'',status:'active',source:lbl(DSRC,x.source)+(x.refBy?' · '+x.refBy:''),contact:x.contact||'',start:today(),srcType:x.source==='ref'?'ref':x.source==='tiktok'?'social':'other'});
+    else if(a==='ttPub'){ac.disabled=true;await refs.tiktok.doc(x.id).update({status:'published',date:x.date||today()});burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2);toast('نشرتيه ✦ رجعي بعد يومين وحدّثي الأرقام')}
+    else if(a==='ttStats')openMini('أرقام الفيديو · '+(x.hook||x.code||''),[['views','المشاهدات','number'],['likes','الإعجابات','number'],['comments','التعليقات','number'],['shares','المشاركات','number'],['saves','الحفظ','number'],['follows','متابعين جدد','number'],['dms','رسائل واستفسارات','number']].map(f=>[...f.slice(0,3),{val:x[f[0]]??''}]),async v=>{const up={};for(const k of ['views','likes','comments','shares','saves','follows','dms'])up[k]=num(v[k]);await refs.tiktok.doc(x.id).update(up);toast('تم تحديث الأرقام')});
     else if(a==='msTask')openForm('tasks',null,{area:'LA FER',party:x.title,due:x.date,owner:x.owner||''});
   }catch(err){toast(errMsg(err));ac.disabled=false}
 });
