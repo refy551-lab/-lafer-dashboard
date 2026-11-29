@@ -441,6 +441,76 @@ footer.foot p{color:var(--muted);margin-top:1rem;max-width:24rem}
 .pwf .sbtn{padding:.8rem 1rem}
 .lnk2{border:0;background:none;color:var(--accent-2);text-decoration:underline;padding:.2rem;font-size:.92rem}
 .foot .lnk{border:0;background:none;text-decoration:underline;color:var(--accent-2);padding:0;margin-top:.6rem}
+
+/* ===== مشروع السنة الأولى ===== */
+@media (max-width:1280px){nav.main>button[data-go="checkins"]{display:none}nav.main>button,.ddbtn{padding:.5rem .6rem}}
+.y1hero{position:relative;overflow:hidden;border-radius:1.6rem;padding:1.8rem 2rem 1.5rem;margin:.5rem 0 1.2rem;background:radial-gradient(120% 140% at 100% 0%,rgba(246,195,168,.22),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(229,143,163,.25),transparent 60%),var(--glass);border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.y1top{display:flex;justify-content:space-between;gap:1.5rem;align-items:flex-start;flex-wrap:wrap}
+.y1top h2{font-family:"Amiri","Noto Naskh Arabic",serif;font-weight:700;font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.2}
+.y1top p{color:var(--muted);margin-top:.2rem}
+.y1count{text-align:center;min-width:7rem;padding:.7rem 1rem;border-radius:1.1rem;background:rgba(0,0,0,.18);border:1px solid var(--line)}
+.y1count b{display:block;font-size:2.2rem;font-weight:900;line-height:1.1;color:var(--accent-2)}.y1count span{font-size:.82rem;color:var(--muted);font-weight:700}
+.y1num{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;margin-top:1.3rem}
+.y1num b{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:900;letter-spacing:-.02em;line-height:1}
+.y1num span{color:var(--muted);font-weight:700}
+.pace{font-style:normal;font-weight:800;font-size:.85rem;padding:.2rem .8rem;border-radius:999px;margin-inline-start:auto}
+.pace.ahead{background:var(--good);color:#0D2A1C}.pace.on{background:var(--accent-2);color:var(--accent-ink)}.pace.behind{background:var(--bad);color:#2A0F0C}.pace.soon{background:rgba(255,255,255,.12);color:#fff}
+.y1bar{position:relative;height:14px;border-radius:8px;background:rgba(255,255,255,.12);margin-top:.9rem}
+.y1bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 0 18px rgba(246,195,168,.45)}
+.y1bar u{position:absolute;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:#fff;opacity:.85}
+.y1sub{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin-top:.45rem}
+.y1run{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:1rem;margin-top:1.3rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.1);align-items:end}
+.y1run span{display:block;font-size:.8rem;color:var(--faint);font-weight:700}.y1run b{font-size:1.3rem;font-weight:900}
+@media (max-width:760px){.y1hero{padding:1.3rem 1.1rem}.y1run{grid-template-columns:1fr 1fr}.y1edit{grid-column:1/-1}.pace{margin-inline-start:0}}
+.nba{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.6rem;margin-bottom:1.3rem}
+.nba h4{grid-column:1/-1;font-size:1.05rem}
+.nbi{text-align:start;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:1rem;padding:.75rem .9rem;border-inline-start:4px solid var(--info)}
+.nbi:hover{background:rgba(255,255,255,.09)}
+.nbi b{display:block;font-weight:800;font-size:.95rem}.nbi span{display:block;font-size:.83rem;color:var(--muted);margin-top:.15rem}
+.nbi.bad{border-inline-start-color:var(--bad)}.nbi.warn{border-inline-start-color:var(--warn)}
+.nba.ok{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;padding:.8rem 1rem;border-radius:1rem;background:rgba(94,211,154,.1);border:1px solid rgba(94,211,154,.35)}.nba.ok span{color:var(--muted);font-size:.9rem}
+.y1tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 4.6rem);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding:.5rem 0;margin-bottom:1rem}
+@media (max-width:960px){.y1tabs{top:calc(env(safe-area-inset-top,0px) + 3.6rem)}}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
+.kpi b small{font-size:.95rem;color:var(--faint);font-weight:700}
+.dl{display:block;font-style:normal;font-size:.76rem;color:var(--faint);font-weight:700;margin-top:.25rem}.dl span{font-weight:500}
+.dl.up{color:var(--good)}.dl.dn{color:var(--bad)}
+.y1two{display:grid;grid-template-columns:repeat(auto-fit,minmax(22rem,1fr));gap:1rem}
+@media (max-width:520px){.y1two{grid-template-columns:1fr}}
+.mix{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:.4rem 0 .6rem}.mix i{background:var(--c)}
+.y1foot{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:.7rem}.y1foot p{color:var(--muted);font-size:.92rem}
+.board.pipe{grid-template-columns:repeat(6,minmax(14rem,1fr))}
+@media (max-width:700px){.board.pipe{grid-template-columns:repeat(6,86%)}}
+.colv{font-size:.8rem;color:var(--accent-2);font-weight:700;margin:-.5rem .25rem .6rem}
+.col.dropok{outline:2px dashed var(--accent-2);outline-offset:2px;background:rgba(246,195,168,.08)}
+.card.dragging{opacity:.45}
+[data-drag]{cursor:grab}
+.y1fun{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin-top:.6rem}
+.y1fun .fs{background:rgba(255,255,255,.05);border-radius:.9rem;padding:.7rem .4rem;text-align:center}.y1fun .fs b{display:block;font-size:1.4rem;font-weight:900}.y1fun .fs span{font-size:.78rem;color:var(--faint);font-weight:700;display:block;line-height:1.3}.y1fun .fs i{display:block;font-style:normal;color:var(--accent-2);font-weight:800;font-size:.85rem;margin-top:.2rem}
+@media (max-width:600px){.y1fun{grid-template-columns:repeat(3,1fr)}}
+.tbl.flat{background:none;border:0}
+.tbl.sc th,.tbl.sc td{text-align:center;white-space:nowrap}
+.tbl.sc tbody th{text-align:start;font-weight:700}
+.tbl.sc td.gl{color:var(--accent-2);font-weight:800}
+.tbl.sc td.ok{background:rgba(94,211,154,.18);color:var(--good);font-weight:800}
+.tbl.sc td.no{background:rgba(255,127,115,.14);color:var(--bad);font-weight:800}
+.tbl.sc th.cw{color:var(--accent-2)}
+.scb{border:1px dashed var(--line);background:none;border-radius:.5rem;min-width:2.4rem;padding:.1rem .4rem;font-weight:800;color:inherit}
+.okrtip{font-size:.9rem;color:var(--muted);background:rgba(255,255,255,.05);border-radius:1rem;padding:.8rem 1rem;border-inline-start:4px solid var(--accent-2)}
+.okrtip b{color:#fff}
+.okr{background:var(--glass);border:1px solid rgba(255,255,255,.16);border-radius:1.2rem;padding:1rem 1.2rem;margin-bottom:.8rem}
+.okrh{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
+.okrh h4{font-size:1.1rem}
+.okrp{display:flex;gap:.5rem;align-items:center;flex:none}
+.kr{margin-top:.9rem}.krt{display:flex;justify-content:space-between;gap:.6rem;align-items:center}.krt b{font-weight:700}
+.road{position:relative;padding-inline-start:1.6rem}
+.road::before{content:"";position:absolute;inset-block:0;inset-inline-start:.45rem;width:2px;background:linear-gradient(var(--accent),var(--accent-2),transparent)}
+.rm{font-weight:800;color:var(--accent-2);margin:1.2rem 0 .5rem}.rm:first-child{margin-top:0}
+.rs{position:relative;margin-bottom:.7rem;max-width:40rem}
+.rs>i{position:absolute;inset-inline-start:-1.55rem;top:1.1rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--bg);border:2px solid var(--faint)}
+.rs.doing>i{border-color:var(--accent);background:var(--accent)}.rs.done>i{border-color:var(--good);background:var(--good)}.rs.risk>i{border-color:var(--bad);background:var(--bad)}
+.hd{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-inline-end:.35rem;background:var(--faint)}.hd.good{background:var(--good)}.hd.mid{background:var(--warn)}.hd.bad{background:var(--bad)}
+.tbl .late{color:var(--bad);font-weight:700}
 </style>
 
 </head>
@@ -450,6 +520,7 @@ footer.foot p{color:var(--muted);margin-top:1rem;max-width:24rem}
   <span class="vsep"></span>
   <nav class="main" id="mainnav" aria-label="التنقل الرئيسي">
     <button data-go="home">الرئيسية</button>
+    <button data-go="year1">مشروع السنة</button>
     <button data-go="life">الأهداف</button>
     <button data-go="checkins">المراجعات</button>
     <button data-go="vision">لوحة الأحلام</button>
@@ -590,6 +661,25 @@ const lifeProg=x=>{if(x.status==='done')return 1;
   const st=stepList(x);if(!st.length)return null;const d=new Set(x.doneSteps||[]);return st.filter(s=>d.has(s)).length/st.length};
 const activeLife=()=>S.data.life.filter(x=>x.status!=='done'&&x.status!=='paused');
 const SH=(k,v)=>({show:[k,v]});
+/* ---------- مشروع السنة الأولى: الثوابت ---------- */
+const Y1_DEF={target:60000,start:'2026-12-01',end:'2027-12-01',title:'إطلاق LA FER وأول ٦٠ ألف ريال',goals:{leads:3,calls:2,proposals:1,won:0,tiktok:3,cash:1250}};
+const Y1=()=>{const s=S.y1||{};return {...Y1_DEF,...s,target:num(s.target)||Y1_DEF.target,goals:{...Y1_DEF.goals,...(s.goals||{})}}};
+const PIPE=[['lead','عميلة محتملة',.1],['call','مكالمة تعارف',.25],['proposal','عرض مرسل',.5],['nego','تفاوض',.75],['won','تم التعاقد',1],['lost','ما تم',0]];
+const PIPE_I=Object.fromEntries(PIPE.map((p,i)=>[p[0],i]));
+const PROB=k=>(PIPE.find(p=>p[0]===k)||[0,0,0])[2];
+const DSRC=[['ref','معارف وإحالات'],['tiktok','تيك توك'],['other','أخرى']];
+const DTYPE=[['retainer','إدارة شهرية (راتب + نسبة)'],['project','مشروع بمبلغ مقطوع'],['consult','جلسة استشارة']];
+const LOST_R=[['','—'],['price','السعر'],['timing','التوقيت مو مناسب'],['silent','ما ردت'],['competitor','اختارت غيرنا'],['fit','مو مناسبة لنا']];
+const MS_ST=[['todo','لم تبدأ'],['doing','جارية'],['done','تمت'],['risk','في خطر']];
+const OKR_SCORE=[['','—'],...[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1].map(v=>[String(v),NF.format(v)+(v===.7?' · نجاح':v===1?' · ممتاز':'')])];
+const Y1Q=[['q1','الربع ١ · ديسمبر إلى فبراير','2026-12','2027-02'],['q2','الربع ٢ · مارس إلى مايو','2027-03','2027-05'],['q3','الربع ٣ · يونيو إلى أغسطس','2027-06','2027-08'],['q4','الربع ٤ · سبتمبر إلى نوفمبر','2027-09','2027-11']];
+const curQ=()=>{const m=today().slice(0,7);return (Y1Q.find(q=>m>=q[2]&&m<=q[3])||(m>Y1Q[3][3]?Y1Q[3]:Y1Q[0]))[0]};
+const openDeal=x=>x.status!=='won'&&x.status!=='lost';
+const dealLast=x=>x.lastContact||x.date||'';
+const isCold=x=>openDeal(x)&&!!dealLast(x)&&daysTo(dealLast(x))<=-7;
+const reach=(x,st)=>{const r={...(x.reached||{})};if(st==='lost'||PIPE_I[st]==null)return r;PIPE.slice(0,PIPE_I[st]+1).forEach(p=>{if(!r[p[0]])r[p[0]]=p[0]==='lead'?(x.date||today()):today()});return r};
+const krProg=x=>{const s=num(x.startVal)||0,t=num(x.target),c=num(x.current);if(t==null||c==null||t===s)return null;return Math.max(0,Math.min(1,(c-s)/(t-s)))};
+const msTasks=x=>((S.data&&S.data.tasks)||[]).filter(t=>t.party===x.title&&t.status!=='cancelled');
 const MODS={
  life:{title:'أهدافي',one:'هدف',prefix:'G',page:()=>rLife(),desc:'كل أهدافي في الحياة: الصحة، الذات، المال، الدراسة، العائلة، وLA FER.',
   fields:[['title','الهدف','text',{req:1,full:1}],['area','المجال','select',{o:LIFE_AREAS.map(a=>[a[0],a[1]]),def:'health'}],['kind','طريقة المتابعة','select',{o:GKIND,def:'habit'}],['status','الحالة','select',{o:GST,def:'active'}],['start','تاريخ البداية','date',{def:'_today'}],['deadline','الموعد المستهدف','date'],['why','ليش هذا الهدف مهم لي؟','textarea',{full:1}],
@@ -682,13 +772,45 @@ const MODS={
   card:x=>{const due=x.followUp&&x.followUp<=today()&&!['agreed','no'].includes(x.status);return {t:x.name,status:[lbl(REL_ST,x.status),x.status],pills:[x.type?[x.type]:null,num(x.commission)?['عمولة '+nf(x.commission)+'٪','good']:null,x.priority==='high'?['عالية','high']:null],date:x.followUp?{d:x.followUp,late:due,pre:'متابعة '}:null,
     meta:[kv('التواصل',[x.person,x.channel].filter(Boolean).join(' · ')),kv('الفرصة',x.opportunity),kv('الخطوة القادمة',x.nextStep),x.lastContact?kv('آخر تواصل',dateTxt(x.lastContact)):''],acts:[['contacted','تواصلت اليوم']],alert:due}},
   ev:x=>x.followUp&&!['agreed','no'].includes(x.status)?[{date:x.followUp,label:'متابعة: '+x.name,c:'var(--muted)',type:'متابعة'}]:[]}
+ ,deals:{title:'فرص المبيعات',one:'فرصة',prefix:'OP',page:()=>rDeals(),desc:'كل عميلة محتملة من أول تواصل لين التعاقد. القاعدة: كل فرصة مفتوحة لها خطوة جاية وموعد.',
+  fields:[['name','اسم المتجر أو المشهورة','text',{req:1}],['kind','النوع','select',{o:opt(CL_KIND)}],['status','المرحلة','select',{o:PIPE.map(p=>[p[0],p[1]]),def:'lead'}],['source','المصدر','select',{o:DSRC,def:'ref'}],['refBy','مين أحالها؟ (للمعارف)','text'],['date','تاريخ أول تواصل','date',{def:'_today'}],
+   ['_v','القيمة','sec'],['dtype','نوع الاتفاق','select',{o:DTYPE,def:'retainer'}],['value','القيمة الشهرية المتوقعة (ر.س)','number'],['contact','التواصل','text'],
+   ['_n','المتابعة','sec'],['lastContact','آخر تواصل','date',{def:'_today'}],['nextDue','موعد الخطوة الجاية','date'],['nextStep','الخطوة الجاية','text',{full:1,ph:'مثال: أرسل لها عرض الباقة الشهرية'}],
+   ['lostReason','سبب عدم التعاقد','select',{o:LOST_R,...SH('status','lost')}],['notes','ملاحظات','textarea',{full:1}]],
+  sort:(a,b)=>(a.nextDue||'9')<(b.nextDue||'9')?-1:1,
+  card:x=>{const cold=isCold(x),late=openDeal(x)&&x.nextDue&&x.nextDue<today(),i=PIPE_I[x.status]??0;return {t:x.name,
+    status:x.status==='won'?['تم التعاقد','good']:x.status==='lost'?[lbl(LOST_R,x.lostReason)||'ما تم','bad']:cold?['بردت · '+nf(-daysTo(dealLast(x)))+' يوم','bad']:null,
+    pills:[[lbl(DSRC,x.source)],x.kind?[x.kind]:null],date:x.nextDue&&openDeal(x)?{d:x.nextDue,late,pre:'التالي '}:null,
+    big:num(x.value)?money(x.value)+(x.dtype==='retainer'||!x.dtype?' <span class="hint">بالشهر</span>':''):'',
+    meta:[kv('الخطوة الجاية',x.nextStep),kv('أحالتها',x.refBy),x.lastContact?kv('آخر تواصل',dateTxt(x.lastContact)):''],
+    acts:openDeal(x)?[['contacted','تواصلت اليوم'],i<3?['stage','← '+PIPE[i+1][1],PIPE[i+1][0]]:['stage','تم التعاقد ✦','won'],['stage','ما تم','lost']]:x.status==='won'?[['toClient','أضيفيها للعميلات']]:[['stage','إرجاع للفرص','lead']],
+    alert:cold||late}},
+  ev:x=>openDeal(x)&&x.nextDue?[{date:x.nextDue,label:'متابعة فرصة: '+x.name,c:'var(--accent-2)',type:'مبيعات'}]:[]}
+ ,okrs:{title:'أهداف الربع (OKRs)',one:'نتيجة رئيسية',prefix:'KR',page:()=>rOkrPage(),desc:'لكل ربع ١ إلى ٣ أهداف، ولكل هدف ٢ إلى ٤ نتائج تنقاس بالأرقام. آخر الربع قيّمي كل نتيجة من ٠ إلى ١: الـ٠٫٧ تعتبر نجاح.',
+  fields:[['quarter','الربع','select',{o:Y1Q.map(q=>[q[0],q[1]]),def:'_q'}],['objective','الهدف (Objective): وش نبغى نحقق؟','text',{req:1,full:1,ph:'مثال: نثبّت LA FER كخيار أول لمتاجر العبايات في جدة'}],['kr','النتيجة الرئيسية (Key Result): كيف نعرف إنا وصلنا؟','text',{req:1,full:1,ph:'مثال: نوقّع عقدين إدارة شهرية'}],
+   ['unit','الوحدة','text',{ph:'عميلة، ريال، فيديو…'}],['startVal','نقطة البداية','number',{def:0}],['target','المستهدف','number',{req:1}],['current','الرقم الحالي','number',{def:0}],['score','تقييم آخر الربع (٠ إلى ١)','select',{o:OKR_SCORE}]],
+  card:x=>({t:x.kr})}
+ ,miles:{title:'محطات المشروع',one:'محطة',prefix:'MS',desc:'المحطات الكبيرة في طريق الـ٦٠ ألف. كل محطة لها تاريخ وحالة، واربطي فيها المهام.',
+  fields:[['title','المحطة','text',{req:1,full:1,ph:'مثال: أول عميلة جاية من تيك توك'}],['date','التاريخ المستهدف','date',{req:1}],['status','الحالة','select',{o:MS_ST,def:'todo'}],['owner','المسؤولة','text',{def:'ريفال'}],['notes','متى نعتبرها تمت؟','textarea',{full:1}]],
+  sort:(a,b)=>(a.date||'9')<(b.date||'9')?-1:1,
+  card:x=>{const late=x.status!=='done'&&x.date&&x.date<today();return {t:x.title,status:[lbl(MS_ST,x.status),x.status==='done'?'good':x.status==='risk'||late?'bad':x.status==='doing'?'mid':''],date:x.date?dateP(x.date,late):null,
+    meta:[kv('المسؤولة',x.owner),kv('تمت لما',x.notes),msTasks(x).length?kv('المهام المرتبطة',nf(msTasks(x).filter(t=>t.status==='done').length)+' من '+nf(msTasks(x).length)+' مكتملة'):''],
+    acts:[...moveActs({todo:[['doing','بدأت']],doing:[['done','تمت ✦'],['risk','في خطر']],risk:[['doing','رجعت للمسار'],['done','تمت ✦']]},x.status),['msTask','+ مهمة مرتبطة']],alert:late}},
+  ev:x=>x.date&&x.status!=='done'?[{date:x.date,label:'محطة: '+x.title,c:'var(--accent)',type:'محطة'}]:[]}
+ ,risks:{title:'المخاطر والعوائق',one:'مخاطرة',prefix:'RK',desc:'وش ممكن يوقفك عن الهدف؟ قيّمي الاحتمال والأثر، وجهزي خطة قبل ما تصير.',
+  fields:[['title','المخاطرة أو العائق','text',{req:1,full:1,ph:'مثال: ضغط الدراسة وقت الاختبارات'}],['prob','الاحتمال (١ إلى ٥)','select',{o:SCORE.slice(1),def:'3'}],['impact','الأثر (١ إلى ٥)','select',{o:SCORE.slice(1),def:'3'}],['status','الحالة','select',{o:RISK_ST,def:'watch'}],['plan','خطة التعامل','textarea',{full:1,ph:'مثال: أجهز محتوى أسبوعين قدام قبل الاختبارات'}]],
+  sort:(a,b)=>(a.status==='closed')-(b.status==='closed')||riskScore(b)-riskScore(a),
+  filters:[['open','المفتوحة',x=>x.status!=='closed'],['closed','المغلقة',x=>x.status==='closed',1]],
+  card:x=>{const s=riskScore(x);return {t:x.title,status:[lbl(RISK_ST,x.status),x.status==='active'?'bad':x.status==='closed'?'good':''],pills:[['الدرجة '+nf(s)+' من ٢٥',s>=15?'high':s>=8?'mid':'']],meta:[kv('الاحتمال',x.prob),kv('الأثر',x.impact),kv('الخطة',x.plan)],
+    acts:moveActs({watch:[['active','صارت فعلًا'],['closed','إغلاق']],active:[['closed','انحلت']],closed:[['watch','إرجاع']]},x.status),alert:x.status==='active'}}}
+ ,wscore:{title:'السجل الأسبوعي',one:'أسبوع',desc:'',fields:[['tiktok','فيديوهات تيك توك','number']],card:x=>({t:x.id})}
  ,vision:{title:'لوحة الأحلام',one:'حلم',page:()=>rVision(),desc:'',
   fields:[['kind','النوع','select',{o:[['dream','حلم'],['quote','عبارة تحفيزية']],def:'dream'}],['title','الحلم أو العبارة','text',{req:1,full:1}],['category','التصنيف','select',{o:VCATS_OPTS,def:'business'}],['year','متى؟ (سنة أو موعد)','text'],['status','الحالة','select',{o:[['dream','حلم'],['progress','قيد التحقيق'],['done','تحقق']],def:'dream'}],['note','ليش هالحلم مهم؟','textarea',{full:1}],['image','صورة الحلم','image']],
   card:x=>({t:x.title})}
 };
 const LIFE_GROUP=['حياتي',['life','checkins']];
-const GROUPS=[LIFE_GROUP,['العميلات',['clients','csales','qreviews']],['المال والعقود',['finance','contracts']],['التشغيل',['tasks','contacts']]];
-const PAGES={home:'الرئيسية',calendar:'التقويم',reports:'التقارير',strategy:'استراتيجية LA FER',assistant:'المساعد الذكي',search:'البحث',backup:'النسخ والتصدير',pricing:'حاسبة الأسعار',niche:'قرار التخصص',more:'كل الأدوات',client:'صفحة العميلة'};
+const GROUPS=[LIFE_GROUP,['العميلات',['clients','csales','qreviews']],['المال والعقود',['finance','contracts']],['التشغيل',['tasks','contacts']],['النمو والمبيعات',['deals','okrs','miles','risks']]];
+const PAGES={home:'الرئيسية',year1:'مشروع السنة الأولى',calendar:'التقويم',reports:'التقارير',strategy:'استراتيجية LA FER',assistant:'المساعد الذكي',search:'البحث',backup:'النسخ والتصدير',pricing:'حاسبة الأسعار',niche:'قرار التخصص',more:'كل الأدوات',client:'صفحة العميلة'};
 const STATIC=new Set(['strategy','assistant','search','backup','pricing']);
 const STRAT=[['vision','الرؤية','وين تبين LA FER تكون بعد سنة؟ وبعد ٣ سنوات؟'],['services','الخدمات والباقات','وش الخدمات اللي نقدمها؟ ووش ما نقدمه؟'],['ideal','العميلة المثالية','مين العميلة اللي نبغاها؟ وش وضعها وميزانيتها؟'],['pricing','قواعد التسعير','الراتب الثابت، النسبة، الدفع المقدم، ومتى نرفع السعر؟'],['edge','التميّز','ليش تختارنا العميلة بدل غيرنا؟'],['method','منهجية العمل','التشخيص، البناء، الإطلاق، المراجعة الربعية'],['voice','أسلوب التواصل','كيف نكلم العميلات والموردين؟ وش أوقات الرد؟'],['limits','حدود الشغل','وش اللي ما نسويه؟ ومتى نعتذر عن عميلة؟'],['network','شبكة الموردين','الاستديوهات والمبرمجات والمعلنات ونسب العمولة'],['growth','خطة التوسع','متى أوظف أول مساعدة؟ ووش أفوّض أول؟'],['success','تعريف النجاح','وش الرقم اللي نقيس فيه نجاح الشهر والسنة؟']];
 
@@ -719,7 +841,7 @@ void new Date().toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long
     refs[k].onSnapshot(s=>{S.data[k]=s.docs.map(d=>({id:d.id,...d.data()}));if(!s.metadata.fromCache){clearTimeout(timer);$('#banner').hidden=true}show();schedule()},onErr);
   }
   settingsRef=ws.collection('settings');
-  settingsRef.onSnapshot(s=>{const d=s.docs.find(x=>x.id==='strategy');S.strategy=d?d.data():{};S.pricing=(s.docs.find(x=>x.id==='pricing')||{data:()=>null}).data()||{};S.store=Object.fromEntries(s.docs.filter(x=>x.id.startsWith('store-')).map(x=>[x.id.slice(6),x.data()]));show();schedule()},onErr);
+  settingsRef.onSnapshot(s=>{const d=s.docs.find(x=>x.id==='strategy');S.strategy=d?d.data():{};S.pricing=(s.docs.find(x=>x.id==='pricing')||{data:()=>null}).data()||{};S.y1=(s.docs.find(x=>x.id==='year1')||{data:()=>null}).data()||{};S.store=Object.fromEntries(s.docs.filter(x=>x.id.startsWith('store-')).map(x=>[x.id.slice(6),x.data()]));show();schedule()},onErr);
   claude.use('downloads').then(d=>CAP.downloads=d);
   CAP.sample=window.laferAI?async(prompt,o)=>({text:await window.laferAI.ask(prompt,[],'','write')}):null;
   claude.use('assets').then(d=>CAP.assets=d);
@@ -752,7 +874,7 @@ function go(v,replace){
   if(location.hash.slice(1)!==hv){replace?history.replaceState(null,'','#'+hv):location.hash=hv}
   document.title=(v==='home'?'':viewTitle(v)+' | ')+'LA FER';
   document.querySelectorAll('[data-go]').forEach(b=>{const cur=b.dataset.go===v||(v==='client'&&b.dataset.go==='clients')||(b.closest('nav.bottom')&&b.dataset.go==='more'&&!['home','calendar','clients','tasks','vision','client'].includes(v));cur?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
-  const fabMod=MODS[v]?v:v==='home'?'tasks':v==='calendar'?'tasks':v==='client'?'tasks':null;
+  const fabMod=MODS[v]?v:v==='year1'?'deals':v==='home'?'tasks':v==='calendar'?'tasks':v==='client'?'tasks':null;
   $('#fab').hidden=!fabMod;if(fabMod){$('#fab').textContent='+ '+MODS[fabMod].one;$('#fab').dataset.mod=fabMod;$('#ctaAdd').textContent='+ '+MODS[fabMod].one;$('#ctaAdd').dataset.mod=fabMod}
   $('#ctaAdd').hidden=!fabMod||!S.ready;closeMega();
   window.scrollTo(0,0);render();
@@ -761,18 +883,18 @@ window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(S.re
 $('#fab').addEventListener('click',()=>openForm($('#fab').dataset.mod));
 $('#ctaAdd').addEventListener('click',()=>openForm($('#ctaAdd').dataset.mod));
 $('#searchBtn').addEventListener('click',()=>go('search'));
-const SHORT={life:'الصحة والمال والدراسة والعائلة',checkins:'وقفة أسبوعية وشهرية',clients:'المتاجر والمشاهير والشراكات',csales:'أرقام كل عميلة شهريًا',qreviews:'تقرير كل ٣ شهور',finance:'الرواتب والنسب والعمولات',contracts:'الاتفاقات المكتوبة',contacts:'الاستديوهات والمعلنات والعملاء المحتملين',tasks:'الاجتماعات والتشغيل'};
+const SHORT={life:'الصحة والمال والدراسة والعائلة',checkins:'وقفة أسبوعية وشهرية',clients:'المتاجر والمشاهير والشراكات',csales:'أرقام كل عميلة شهريًا',qreviews:'تقرير كل ٣ شهور',finance:'الرواتب والنسب والعمولات',contracts:'الاتفاقات المكتوبة',contacts:'الاستديوهات والمعلنات والعملاء المحتملين',tasks:'الاجتماعات والتشغيل',deals:'من أول تواصل لين التعاقد',okrs:'أهداف كل ربع ونتائجها',miles:'المحطات الكبيرة في الطريق',risks:'وش ممكن يوقفنا؟'};
 const groupOf=k=>(GROUPS.find(g=>g[1].includes(k))||[''])[0];
 const BIZ=()=>GROUPS.filter(g=>g!==LIFE_GROUP);
 function renderSide(){
-  $('#mega').innerHTML=`<div class="g">صفحات</div>${[['more','الإشعارات وكل الأدوات','فعّلي إشعارات المهام'],['pricing','حاسبة الأسعار','تكلفة العباية وسعرها وربحها'],['strategy','استراتيجية LA FER','الرؤية والخدمات والتسعير'],['niche','قرار التخصص','وين تميزنا؟ القرار في ٣١ ديسمبر'],['reports','التقارير','الدخل ونمو العميلات'],['backup','النسخ والتصدير','إكسل ونسخة احتياطية']].map(([k,l,d])=>`<button data-go="${k}"><b>${l}</b><span>${d}</span></button>`).join('')}
+  $('#mega').innerHTML=`<div class="g">صفحات</div>${[['year1','مشروع السنة الأولى','الطريق للـ٦٠ ألف'],['checkins','المراجعات','وقفة أسبوعية وشهرية'],['more','الإشعارات وكل الأدوات','فعّلي إشعارات المهام'],['pricing','حاسبة الأسعار','تكلفة العباية وسعرها وربحها'],['strategy','استراتيجية LA FER','الرؤية والخدمات والتسعير'],['niche','قرار التخصص','وين تميزنا؟ القرار في ٣١ ديسمبر'],['reports','التقارير','الدخل ونمو العميلات'],['backup','النسخ والتصدير','إكسل ونسخة احتياطية']].map(([k,l,d])=>`<button data-go="${k}"><b>${l}</b><span>${d}</span></button>`).join('')}
    ${BIZ().map(([g,ks])=>`<div class="g">${g}</div>${ks.map(k=>`<button data-go="${k}"><b>${MODS[k].title}</b><span>${SHORT[k]}</span></button>`).join('')}`).join('')}`;
 }
 function renderFoot(){
   const b=(k,l)=>`<li><button data-go="${k}">${l}</button></li>`;
   $('#foot').innerHTML=`<div class="in"><div><a class="logo" href="#home" data-go="home"><span class="mark">L</span><b>LA FER</b></a><p>لوحة إدارة LA FER: العميلات والمال والتشغيل وأهدافي · خاصة.</p><button type="button" class="lnk" onclick="laferSignOut()">تسجيل الخروج</button></div>
    ${GROUPS.map(([g,ks])=>`<div><h5>${g}</h5><ul>${ks.map(k=>b(k,MODS[k].title)).join('')}${g===LIFE_GROUP[0]?b('vision','لوحة الأحلام'):''}</ul></div>`).join('')}
-   <div><h5>أدوات</h5><ul>${b('pricing','حاسبة الأسعار')}${b('vision','لوحة الأحلام')}${b('strategy','استراتيجية LA FER')}${b('niche','قرار التخصص')}${b('reports','التقارير')}${b('backup','النسخ والتصدير')}</ul></div></div>`;
+   <div><h5>أدوات</h5><ul>${b('year1','مشروع السنة الأولى')}${b('pricing','حاسبة الأسعار')}${b('vision','لوحة الأحلام')}${b('strategy','استراتيجية LA FER')}${b('niche','قرار التخصص')}${b('reports','التقارير')}${b('backup','النسخ والتصدير')}</ul></div></div>`;
 }
 function closeMega(){const m=$('#mega');if(m){m.hidden=true;$('#ddbtn').setAttribute('aria-expanded','false')}}
 document.body.appendChild($('#mega'));
@@ -819,7 +941,7 @@ function render(){
   const v=S.view,el=$('#view');
   if(MODS[v]&&MODS[v].page)el.innerHTML=MODS[v].page();
   else if(MODS[v])el.innerHTML=rModule(v);
-  else el.innerHTML=({home:rHome,calendar:rCalendar,reports:rReports,niche:rNiche,strategy:rStrategy,assistant:rAssistant,search:rSearch,backup:rBackup,pricing:rPricing,more:rMore,client:rClient})[v]();
+  else el.innerHTML=({home:rHome,calendar:rCalendar,reports:rReports,niche:rNiche,strategy:rStrategy,assistant:rAssistant,search:rSearch,backup:rBackup,pricing:rPricing,more:rMore,client:rClient,year1:rYear1})[v]();
   document.body.classList.toggle('dreamy',v==='vision');
   if(v==='search')bindSearch();
   if(v==='pricing')prPaint();
@@ -1071,7 +1193,7 @@ function rVision(){
       <div class="ph" style="--g:${cat[2]}">${x.image?`<img src="${esc(/^https?:/.test(x.image)?x.image:'/_blob/'+x.image)}" alt="" loading="lazy" onerror="this.remove()">`:''}<svg viewBox="0 0 24 24" aria-hidden="true"${x.image?' style="position:absolute;opacity:0"':''}>${VICON[cat[0]]}</svg></div>
       <h4>${esc(x.title)}</h4>${x.note?`<p>${esc(x.note)}</p>`:''}
       <div class="meta"><span class="tag">${cat[1]}</span>${x.year?`<span class="yr">${esc(x.year)}</span>`:''}</div>
-      <div class="acts"><button class="mini" data-edit="vision" data-id="${esc(x.id)}">تعديل</button>${x.status==='dream'||!x.status?`<button class="mini" data-act="move" data-mod="vision" data-id="${esc(x.id)}" data-arg="progress">بدأت فيه</button>`:''}${!won?`<button class="mini win" data-act="achieve" data-mod="vision" data-id="${esc(x.id)}">تحقق ✦</button>`:''}</div>
+      <div class="acts"><button class="mini" data-edit="vision" data-id="${esc(x.id)}">تعديل</button>${x.status==='dream'||!x.status?`<button class="mini" data-act="move" data-mod="vision" data-id="${esc(x.id)}" data-arg="progress">بدأت فيه</button>`:''}${/LA ?FER/i.test(x.title||'')&&x.category==='business'?'<button class="mini" data-go="year1">متابعة المشروع ←</button>':''}${!won?`<button class="mini win" data-act="achieve" data-mod="vision" data-id="${esc(x.id)}">تحقق ✦</button>`:''}</div>
     </article>`};
   return `<section class="dream${enter?' in':''}">
     <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>${tw}
@@ -1089,6 +1211,260 @@ async function shrinkImage(file){
   try{const bmp=await createImageBitmap(file);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));if(k===1&&file.size<2.5e6)return file;
     const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
     return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.86))}catch{return file}
+}
+
+/* ---------- مشروع السنة الأولى ---------- */
+const kfmt=v=>v>=1000?NF.format(Math.round(v/100)/10)+'k':nf(v);
+const inRange=(d,a,b)=>!!d&&d>=a&&d<=b;
+const paidBetween=(x,a,b)=>Array.isArray(x.payments)?sum(x.payments.filter(p=>inRange(p.date,a,b)),p=>p.amount):(inRange(x.lastPayment,a,b)?+x.paid||0:0);
+const revKind=x=>x.cat==='راتب شهري'?'ret':x.cat==='نسبة مبيعات'?'pct':'one';
+const delta=(a,b,isMoney)=>{if(b==null||a==null||(!a&&!b))return '';const d=a-b,up=d>=0;return `<i class="dl ${d===0?'':up?'up':'dn'}">${d===0?'=':up?'▲':'▼'} ${isMoney?money(Math.abs(d)):nf(Math.abs(d))} <span>عن الشهر اللي قبل</span></i>`};
+
+function y1Calc(){
+  const C=Y1(),D=S.data,t=today(),m=t.slice(0,7);
+  const months=[];for(let mm=C.start.slice(0,7);mm<C.end.slice(0,7)&&months.length<36;mm=addMonths(mm,1))months.push(mm);
+  const inc=D.finance.filter(x=>x.type!=='expense');
+  const mRev=months.map(mm=>sum(inc,x=>monthPaid(x,mm)));
+  const mBy=k=>months.map(mm=>sum(inc.filter(x=>revKind(x)===k),x=>monthPaid(x,mm)));
+  const achieved=sum(mRev,v=>v);
+  const total=Math.max(1,Math.round((new Date(C.end)-new Date(C.start))/864e5));
+  const started=t>=C.start,ended=t>=C.end;
+  const elapsed=Math.max(0,Math.min(total,Math.round((new Date(t)-new Date(C.start))/864e5)+1));
+  const expected=C.target*elapsed/total,pace=started&&expected>0?achieved/expected:null;
+  const idx=months.indexOf(m),monthsLeft=Math.max(1,started?months.length-Math.max(0,idx):months.length);
+  const runRate=Math.max(0,C.target-achieved)/monthsLeft,goalM=C.target/Math.max(1,months.length);
+  const thisM=idx>=0?mRev[idx]:sum(inc,x=>monthPaid(x,m)),lastM=sum(inc,x=>monthPaid(x,addMonths(m,-1)));
+  const act=D.clients.filter(x=>x.status==='active'),ret=act.filter(x=>+x.salary||+x.rate);
+  const mrr=sum(act,x=>x.salary),mrrAll=sum(act,x=>(+x.salary||0)+clComm(x));
+  const payers=new Set(inc.filter(x=>months.some(mm=>monthPaid(x,mm)>0)).map(x=>x.party)).size;
+  const due=inc.filter(x=>+x.amount&&inRange(x.due,C.start,C.end)),coll=sum(due,x=>x.amount)?sum(due,x=>x.paid)/sum(due,x=>x.amount):null;
+  const deals=D.deals,open=deals.filter(openDeal),won=deals.filter(x=>x.status==='won'),lost=deals.filter(x=>x.status==='lost');
+  const pipeV=sum(open,x=>x.value),pipeW=sum(open,x=>(+x.value||0)*PROB(x.status));
+  const winRate=won.length+lost.length?won.length/(won.length+lost.length):null;
+  const cyc=won.filter(x=>x.date&&(x.wonAt||(x.reached||{}).won)).map(x=>-daysTo(x.date)+daysTo(x.wonAt||x.reached.won)),cycle=avg(cyc);
+  const loyal=act.filter(x=>x.start&&x.start<=addDays(t,-90)).length;
+  const inMonth=(d,mm)=>!!d&&d.slice(0,7)===mm,newLeads=deals.filter(x=>inMonth(x.date,m)).length,newLeadsL=deals.filter(x=>inMonth(x.date,addMonths(m,-1))).length;
+  const wonM=deals.filter(x=>inMonth(x.wonAt||(x.reached||{}).won,m)).length,wonL=deals.filter(x=>inMonth(x.wonAt||(x.reached||{}).won,addMonths(m,-1))).length;
+  return {C,t,m,months,mRev,mBy,achieved,total,elapsed,started,ended,expected,pace,monthsLeft,runRate,goalM,thisM,lastM,act,ret,mrr,mrrAll,payers,coll,open,won,lost,pipeV,pipeW,winRate,cycle,loyal,newLeads,newLeadsL,wonM,wonL,daysLeft:Math.max(0,daysTo(C.end)),daysToStart:daysTo(C.start)};
+}
+
+function paceInfo(c){
+  if(!c.started)return ['soon','يبدأ المشروع '+(c.daysToStart<=1?'بكرة':'بعد '+nf(c.daysToStart)+' يوم'),'أول شهر هدفه '+money(c.goalM)+'.'];
+  if(c.ended)return c.achieved>=c.C.target?['ahead','تحقق الهدف ✦','حققتي '+money(c.achieved)+' من '+money(c.C.target)+'.']:['behind','انتهت السنة','حققتي '+money(c.achieved)+' من '+money(c.C.target)+'.'];
+  const p=c.pace;
+  if(p==null)return ['on','على المسار',''];
+  const gap=Math.abs(c.achieved-c.expected);
+  if(p>1.05)return ['ahead','متقدمة على الخطة','قدّام بـ'+money(gap)+' عن المفروض لين اليوم.'];
+  if(p>=.95)return ['on','على المسار','ماشية مع الخطة بالضبط تقريبًا.'];
+  return ['behind','متأخرة عن الخطة','ورا الخطة بـ'+money(gap)+'.'];
+}
+
+function y1Actions(c){
+  const D=S.data,t=c.t,out=[];
+  const cold=c.open.filter(isCold);
+  if(cold.length)out.push(['bad',`${nf(cold.length)} ${cold.length===1?'فرصة بردت':'فرص بردت'}: ${cold.slice(0,3).map(x=>x.name).join('، ')}`,'تواصلي معهم اليوم. الفرصة بعد ٧ أيام بدون تواصل تقل كثير.','pipe']);
+  const dueD=c.open.filter(x=>x.nextDue&&x.nextDue<=t);
+  if(dueD.length)out.push(['warn',`${nf(dueD.length)} ${dueD.length===1?'خطوة':'خطوات'} مبيعات موعدها اليوم أو فات`,dueD.slice(0,3).map(x=>x.name+(x.nextStep?': '+x.nextStep:'')).join(' · '),'pipe']);
+  const noStep=c.open.filter(x=>!x.nextStep||!x.nextDue);
+  if(noStep.length)out.push(['warn',`${nf(noStep.length)} ${noStep.length===1?'فرصة':'فرص'} بدون خطوة جاية وموعد`,'كل فرصة مفتوحة لازم يكون لها خطوة جاية وتاريخ، وإلا بتضيع.','pipe']);
+  if(c.started&&!c.ended&&c.pace!=null&&c.pace<.95){const gapM=c.runRate-c.goalM,per=c.ret.length?Math.max(500,c.mrrAll/c.ret.length):1250;out.push(['bad',`متأخرة عن الخطة بـ${money(c.expected-c.achieved)}`,`تحتاجين ${money(c.runRate)} بالشهر من الحين بدل ${money(c.goalM)}. تقريبًا ${nf(Math.max(1,Math.ceil(gapM/per)))} عميلة إضافية بقيمة ${money(per)}.`,'over'])}
+  const od=D.finance.filter(x=>x.type!=='expense'&&finState(x)==='overdue');
+  if(od.length)out.push(['bad',`${money(sum(od,finBal))} متأخرة التحصيل`,'من: '+[...new Set(od.map(x=>x.party))].slice(0,4).join('، '),'finance']);
+  const ws=weekStart(t),tt=(D.wscore.find(x=>x.id===ws)||{}).tiktok;
+  if(c.started&&!(+tt>0))out.push(['warn','ما سجلتي فيديو تيك توك هالأسبوع','تيك توك واحد من مصدرين للعميلات. المستهدف '+nf(c.C.goals.tiktok)+' بالأسبوع.','week']);
+  const ren=y1Renewals().filter(r=>r.days>=0&&r.days<=30);
+  if(ren.length)out.push(['warn',`تجديد قريب: ${ren.map(r=>r.name).join('، ')}`,'جهزي تقرير النتائج قبل اجتماع التجديد بأسبوع. التقرير هو اللي يقنع.','clients']);
+  const noCon=c.act.filter(x=>!x.signed);
+  if(noCon.length)out.push(['warn',`${nf(noCon.length)} عميلة نشطة بدون عقد موقّع`,noCon.map(x=>x.name).join('، '),'clients']);
+  if(c.started&&!c.open.length)out.push(['warn','ما عندك أي فرصة مفتوحة','الدخل الجاي يجي من الفرص اللي تفتحينها اليوم. أضيفي ٣ عميلات محتملات من معارفك.','pipe']);
+  const day=+t.slice(8),revM=day>=25?t.slice(0,7):day<=5?addMonths(t.slice(0,7),-1):null;
+  if(c.started&&revM&&revM>=c.C.start.slice(0,7)&&!D.checkins.some(x=>x.period==='month'&&(x.date||'').slice(0,7)>=revM))out.push(['info','وقت المراجعة الشهرية','وقفة ١٥ دقيقة: الأرقام، وش نجح، وش نغيّر الشهر الجاي.','review']);
+  return out.slice(0,6);
+}
+
+function y1Renewals(){
+  const D=S.data,t=today();
+  return D.clients.filter(x=>x.status==='active').map(x=>{const con=D.contracts.filter(k=>k.status==='active'&&k.end&&(k.party===x.name)).sort((a,b)=>a.end<b.end?-1:1)[0];const d=con?con.end:null;return {name:x.name,date:d,days:d?daysTo(d):null}}).filter(r=>r.date);
+}
+
+function y1Health(){
+  const D=S.data,t=today();
+  return D.clients.filter(x=>x.status==='active').map(x=>{
+    const fin=D.finance.filter(f=>f.type!=='expense'&&(f.party===x.name||(x.code&&f.dealRef===x.code)));
+    const pay=fin.some(f=>finState(f)==='overdue')?'bad':fin.some(f=>finState(f)==='partial')?'mid':fin.length?'good':'mid';
+    const g=clGrowth(x),lv=clLastV(x),res=g==null?(num(x.goalSales)&&lv!=null?(lv>=num(x.goalSales)?'good':'mid'):'mid'):g>=0?'good':'bad';
+    const rv=D.qreviews.filter(r=>r.client===x.name).sort((a,b)=>(a.date||'')<(b.date||'')?1:-1)[0];
+    const logD=(Array.isArray(x.log)?x.log.map(l=>l.date):[]).concat(rv&&rv.date?[rv.date]:[]).filter(Boolean).sort().pop();
+    const com=x.nextReview&&x.nextReview<t?'bad':logD&&logD>=addDays(t,-30)?'good':'mid';
+    const pts={good:2,mid:1,bad:0},s=pts[pay]+pts[res]+pts[com];
+    const h=pay==='bad'||s<=2?'bad':s>=5?'good':'mid';
+    const con=D.contracts.filter(k=>k.status==='active'&&k.party===x.name&&k.end).sort((a,b)=>a.end<b.end?-1:1)[0];
+    return {x,pay,res,com,h,g,report:rv&&rv.date,renew:con?con.end:null,fee:(+x.salary||0)};
+  }).sort((a,b)=>({bad:0,mid:1,good:2}[a.h]-{bad:0,mid:1,good:2}[b.h]));
+}
+
+function barsTarget(labels,vals,goal){
+  const W=380,H=200,P=24,mx=Math.max(goal*1.3,...vals,1),gw=(W-2*P)/labels.length,bw=gw*.6,y=v=>H-P-v/mx*(H-2*P-12),cur=today().slice(0,7);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="الدخل الشهري مقابل المستهدف"><line x1="${P}" x2="${W-P}" y1="${H-P}" y2="${H-P}" stroke="var(--line)"/>
+   ${labels.map((l,i)=>{const v=vals[i]||0,bx=P+i*gw+(gw-bw)/2,fut=l>cur;return `${fut?`<rect x="${bx}" y="${y(goal)}" width="${bw}" height="${H-P-y(goal)}" rx="3" fill="none" stroke="var(--line)" stroke-dasharray="2 3"/>`:`<rect x="${bx}" y="${y(v)}" width="${bw}" height="${H-P-y(v)}" rx="3" fill="${v>=goal?'var(--good)':l===cur?'var(--accent-2)':'var(--accent)'}"/>`}${v?`<text x="${bx+bw/2}" y="${y(v)-4}" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--ink)">${kfmt(v)}</text>`:''}<text x="${P+i*gw+gw/2}" y="${H-8}" font-size="8.5" text-anchor="middle" fill="${l===cur?'var(--ink)':'var(--muted)'}">${l.slice(5)}/${l.slice(2,4)}</text>`}).join('')}
+   <line x1="${P}" x2="${W-P}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--warn)" stroke-dasharray="5 4" stroke-width="1.5"/></svg>
+   <div class="legend" dir="rtl"><span style="--c:var(--accent)">الدخل المحصّل</span><span style="--c:var(--good)">وصل المستهدف</span><span style="--c:var(--warn)">المستهدف الشهري ${nf(goal)}</span></div>`;
+}
+function cumLine(labels,vals,target){
+  const W=380,H=200,P=28,n=labels.length,cur=today().slice(0,7),x=i=>P+i*(W-2*P)/Math.max(1,n-1),y=v=>H-P-v/target*(H-2*P-10);
+  let acc=0;const pts=[];labels.forEach((l,i)=>{acc+=vals[i]||0;if(l<=cur)pts.push([x(i),y(Math.min(acc,target*1.1)),acc])});
+  const ideal=labels.map((l,i)=>[x(i),y(target*(i+1)/n)]);
+  const last=pts[pts.length-1];
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="التراكمي مقابل خط الـ${nf(target)}">
+   ${[.25,.5,.75,1].map(f=>`<line x1="${P}" x2="${W-P}" y1="${y(target*f)}" y2="${y(target*f)}" stroke="var(--line)" stroke-width=".6"/><text x="${P-4}" y="${y(target*f)+3}" font-size="8" text-anchor="end" fill="var(--faint)">${kfmt(target*f)}</text>`).join('')}
+   <path d="${ideal.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="none" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="5 4"/>
+   ${pts.length?`<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="var(--accent)"/>`).join('')}<text x="${last[0]}" y="${last[1]-9}" font-size="10" font-weight="800" text-anchor="middle" fill="var(--ink)">${nf(last[2])}</text>`:''}
+   ${labels.map((l,i)=>i%2?'':`<text x="${x(i)}" y="${H-8}" font-size="8.5" text-anchor="middle" fill="var(--muted)">${l.slice(5)}/${l.slice(2,4)}</text>`).join('')}</svg>
+   <div class="legend" dir="rtl"><span style="--c:var(--accent)">المحقق تراكميًا</span><span style="--c:var(--warn)">الخط المثالي للوصول لـ${nf(target)}</span></div>`;
+}
+
+function y1Hero(c){
+  const[pk,pl,pd]=paceInfo(c),p=Math.min(1,c.achieved/c.C.target),ex=Math.min(1,c.expected/c.C.target);
+  return `<section class="y1hero">
+   <div class="y1top"><div><span class="eyebrow">مشروع السنة الأولى · ${dateTxt(c.C.start)} ${c.C.start.slice(0,4)} ← ${dateTxt(c.C.end)} ${c.C.end.slice(0,4)}</span>
+     <h2>${esc(c.C.title)}</h2><p>المعارف + تيك توك ← عميلات دائمات ← ${money(c.goalM)} بالشهر</p></div>
+     <div class="y1count"><b>${nf(c.started?c.daysLeft:Math.max(0,c.daysToStart))}</b><span>${c.started?'يوم باقي':'يوم على البداية'}</span></div></div>
+   <div class="y1num"><b>${money(c.achieved)}</b><span>من ${money(c.C.target)}</span><em class="pace ${pk}">${pl}</em></div>
+   <div class="y1bar"><i style="width:${(p*100).toFixed(1)}%"></i>${c.started&&!c.ended?`<u style="inset-inline-start:${(ex*100).toFixed(1)}%" title="المفروض لين اليوم"></u>`:''}</div>
+   <div class="y1sub"><span>${pct(c.achieved/c.C.target)} من الهدف${c.started&&!c.ended?' · المفروض لين اليوم '+money(c.expected):''}</span><span>${esc(pd)}</span></div>
+   <div class="y1run"><div><span>المطلوب بالشهر من الحين</span><b>${money(c.runRate)}</b></div><div><span>محصّل هذا الشهر</span><b>${money(c.thisM)}</b></div><div><span>الدخل الشهري المتوقع من العميلات الحاليات</span><b>${money(c.mrrAll)}</b></div>
+    <div class="y1edit"><button class="mini" id="y1Set" type="button">تعديل الهدف</button></div></div>
+  </section>`;
+}
+
+function y1Kpis(c){
+  const k=(v,l,sub,cls)=>`<div class="tile kpi ${cls||''}"><b>${v}</b><span>${l}</span>${sub||''}</div>`;
+  return `<div class="tiles kpis">
+   ${k(money(c.thisM),'محصّل هذا الشهر',delta(c.thisM,c.lastM,1),'hl')}
+   ${k(money(c.mrr),'الدخل الثابت الشهري (MRR)',`<i class="dl">+ نسبة المبيعات: ${money(c.mrrAll-c.mrr)}</i>`)}
+   ${k(nf(c.ret.length)+' <small>/ ٤</small>','عميلات دائمات',`<div class="bar ${c.ret.length>=4?'good':''}"><i style="width:${Math.min(100,c.ret.length/4*100)}%"></i></div>`)}
+   ${k(c.payers?money(c.achieved/c.payers):'—','متوسط الدخل من العميلة')}
+   ${k(pct(c.coll),'نسبة التحصيل',c.coll!=null&&c.coll<.9?'<i class="dl dn">تحت ٩٠٪، تابعي المتأخر</i>':'',c.coll!=null&&c.coll<.8?'bad':'')}
+   ${k(money(c.pipeV),'قيمة الفرص المفتوحة',`<i class="dl">المرجّحة بالاحتمال: ${money(c.pipeW)}</i>`)}
+   ${k(pct(c.winRate),'نسبة الإغلاق',`<i class="dl">${c.cycle!=null?'متوسط مدة الإغلاق '+nf(c.cycle)+' يوم':'تنحسب بعد أول فرصة تنقفل'}</i>`)}
+   ${k(nf(c.newLeads),'عميلات محتملات جدد هالشهر',delta(c.newLeads,c.newLeadsL))}
+   ${k(nf(c.wonM),'تعاقدات هالشهر',delta(c.wonM,c.wonL))}
+   ${k(c.act.length?pct(c.loyal/c.act.length):'—','الاحتفاظ بالعميلات',`<i class="dl">${nf(c.loyal)} عميلة مكملة ٣ شهور أو أكثر</i>`)}
+  </div>`;
+}
+
+function y1Nba(c){
+  const a=y1Actions(c);
+  if(!a.length)return `<div class="nba ok"><b>ما فيه شي متأخر ✦</b><span>كملي على خطتك: فرص جديدة، متابعة، ومحتوى.</span></div>`;
+  return `<div class="nba"><h4>وش أسوي اليوم؟</h4>${a.map(([k,t,d,go])=>`<button class="nbi ${k}" data-y1tab="${go}"><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join('')}</div>`;
+}
+
+function pipeBoard(){
+  const all=S.data.deals;
+  return `<div class="board pipe">${PIPE.map(([k,l,p])=>{const it=all.filter(x=>(x.status||'lead')===k).sort(MODS.deals.sort),v=sum(it,x=>x.value);
+    return `<div class="col" data-drop="${k}"><h4>${l}<span>${nf(it.length)}</span></h4><p class="colv">${v?money(v)+(p&&p<1?' · '+NF.format(p*100)+'٪':''):'&nbsp;'}</p>${it.map(x=>cardHTML('deals',x).replace('<article class="card',`<article draggable="true" data-drag="${esc(x.id)}" class="card`)).join('')||'<p class="empty">فاضي</p>'}</div>`}).join('')}</div>`;
+}
+function pipeStats(){
+  const D=S.data.deals,st=PIPE.slice(0,5),cnt=st.map(([k])=>D.filter(x=>(x.reached||{})[k]||x.status===k).length);
+  const funnel=`<div class="y1fun">${st.map(([k,l],i)=>`<div class="fs"><b>${nf(cnt[i])}</b><span>${l}</span>${i?`<i>${cnt[i-1]?pct(cnt[i]/cnt[i-1]):'—'}</i>`:'<i>&nbsp;</i>'}</div>`).join('')}</div>`;
+  const bySrc=DSRC.map(([k,l])=>{const a=D.filter(x=>(x.source||'other')===k),w=a.filter(x=>x.status==='won'),lo=a.filter(x=>x.status==='lost');
+    const rev=sum(S.data.clients.filter(c=>w.some(x=>x.name===c.name)),c=>(+c.salary||0)+clComm(c));
+    return `<tr><td><b>${l}</b></td><td>${nf(a.length)}</td><td>${nf(w.length)}</td><td>${w.length+lo.length?pct(w.length/(w.length+lo.length)):'—'}</td><td>${money(rev||sum(w,x=>x.value))}</td></tr>`}).join('');
+  const lostR=LOST_R.slice(1).map(([k,l])=>[l,D.filter(x=>x.status==='lost'&&x.lostReason===k).length]).filter(r=>r[1]);
+  return `<div class="y1two">
+   <div class="panel"><h4>قمع المبيعات</h4><p class="hint">النسبة تحت كل مرحلة = كم وحدة انتقلت من المرحلة اللي قبلها.</p>${funnel}</div>
+   <div class="panel"><h4>حسب المصدر</h4><div class="tbl flat"><table><thead><tr><th>المصدر</th><th>فرص</th><th>تعاقد</th><th>نسبة الإغلاق</th><th>الدخل الشهري</th></tr></thead><tbody>${bySrc}</tbody></table></div>
+    ${lostR.length?`<p class="hint" style="margin-top:.7rem"><b>ليش ما تمّت الفرص؟</b> ${lostR.map(r=>esc(r[0])+' ('+nf(r[1])+')').join(' · ')}</p>`:''}</div></div>`;
+}
+function rDeals(){
+  return `<div class="ph"><div><span class="eyebrow">النمو والمبيعات</span><h2>فرص المبيعات</h2><p>${MODS.deals.desc} اسحبي البطاقة لمرحلة ثانية، أو استخدمي أزرار البطاقة.</p></div><div class="btns"><button class="btn ghost" data-go="year1">مشروع السنة</button><button class="btn primary" data-new="deals">+ فرصة</button></div></div>
+   ${pipeStats()}<div style="height:1.2rem"></div>${S.data.deals.length?pipeBoard():'<p class="empty">ما فيه فرص للحين. أضيفي أول عميلة محتملة من معارفك.</p>'}`;
+}
+
+function okrBlock(qk){
+  const items=S.data.okrs.filter(x=>x.quarter===qk);
+  if(!items.length)return `<p class="empty">ما فيه أهداف لهالربع. ابدئي بهدف واحد واضح، وتحته ٢ إلى ٣ نتائج تنقاس بالأرقام.<br><button class="btn primary sm" data-new="okrs" data-q="${qk}" style="margin-top:.7rem">+ أول نتيجة رئيسية</button></p>`;
+  const objs=[...new Set(items.map(x=>x.objective))];
+  return objs.map(o=>{const krs=items.filter(x=>x.objective===o),pr=avg(krs.map(krProg).filter(v=>v!=null)),sc=avg(krs.map(x=>x.score===''||x.score==null?null:+x.score).filter(v=>v!=null));
+    return `<div class="okr"><div class="okrh"><div><span class="hint">الهدف</span><h4>${esc(o)}</h4></div><div class="okrp"><span class="ring" style="--p:${Math.round((pr||0)*100)}"><i>${pr==null?'—':Math.round(pr*100)+'٪'}</i></span>${sc!=null?`<span class="pill ${sc>=.7?'good':sc>=.4?'mid':'bad'}">التقييم ${NF.format(Math.round(sc*10)/10)}</span>`:''}</div></div>
+     ${krs.map(x=>{const p=krProg(x);return `<div class="kr"><div class="krt"><b>${esc(x.kr)}</b><button class="mini" data-edit="okrs" data-id="${esc(x.id)}">تحديث</button></div>
+       <div class="bar ${p>=1?'good':''}"><i style="width:${Math.round((p||0)*100)}%"></i></div><div class="barlbl">${nf(num(x.current)||0)} من ${nf(x.target)} ${esc(x.unit||'')}${num(x.startVal)?' · البداية '+nf(x.startVal):''}${p!=null?' · '+Math.round(p*100)+'٪':''}${x.score!==''&&x.score!=null?' · تقييم '+NF.format(+x.score):''}</div></div>`}).join('')}
+     <button class="mini" data-new="okrs" data-q="${qk}" data-obj="${esc(o)}" style="margin-top:.6rem">+ نتيجة لهذا الهدف</button></div>`}).join('');
+}
+function okrsView(){
+  const cq=curQ();
+  return `<div class="okrtip"><b>طريقة Google:</b> الهدف جملة تحمّس وتوضح الاتجاه. النتيجة الرئيسية رقم تقدرين تقيسينه. آخر الربع تقيّمين كل نتيجة من ٠ إلى ١، و٠٫٧ تعتبر نجاح. لو كل نتائجك ١، معناها أهدافك كانت سهلة.</div>
+   ${Y1Q.map(([k,l])=>`<h3 class="sh">${l}${k===cq?' <span class="pill mid">الربع الحالي</span>':''}</h3>${okrBlock(k)}`).join('')}`;
+}
+function rOkrPage(){return `<div class="ph"><div><span class="eyebrow">النمو والمبيعات</span><h2>أهداف الربع (OKRs)</h2><p>${MODS.okrs.desc}</p></div><div class="btns"><button class="btn ghost" data-go="year1">مشروع السنة</button><button class="btn primary" data-new="okrs">+ نتيجة رئيسية</button></div></div>${okrsView()}`}
+
+const SC_ROWS=[['leads','عميلات محتملات جدد','auto'],['calls','مكالمات تعارف','auto'],['proposals','عروض مرسلة','auto'],['won','تعاقدات','auto'],['tiktok','فيديوهات تيك توك','manual'],['cash','المبلغ المحصّل','money']];
+function scWeekVal(k,ws){
+  const we=addDays(ws,6),D=S.data,inW=d=>inRange(d,ws,we);
+  if(k==='leads')return D.deals.filter(x=>inW(x.date)).length;
+  if(k==='calls')return D.deals.filter(x=>inW((x.reached||{}).call)).length;
+  if(k==='proposals')return D.deals.filter(x=>inW((x.reached||{}).proposal)).length;
+  if(k==='won')return D.deals.filter(x=>inW(x.wonAt||(x.reached||{}).won)).length;
+  if(k==='tiktok'){const r=D.wscore.find(x=>x.id===ws);return r&&num(r.tiktok)!=null?num(r.tiktok):null}
+  if(k==='cash')return sum(D.finance.filter(x=>x.type!=='expense'),x=>paidBetween(x,ws,we));
+}
+function scorecard(c){
+  const G=c.C.goals,cw=weekStart(today()),weeks=[];for(let i=0,w=cw;i<13;i++,w=addDays(w,-7))weeks.push(w);
+  const cell=(k,ws,typ)=>{const v=scWeekVal(k,ws),g=+G[k]||0,curW=ws===cw;
+    const cls=g&&v!=null?(v>=g?'ok':curW?'':'no'):'';
+    const txt=v==null?'—':typ==='money'?kfmt(v):nf(v);
+    return typ==='manual'?`<td class="${cls}"><button class="scb" data-y1tt="${ws}" aria-label="سجّلي فيديوهات أسبوع ${dateTxt(ws)}">${txt}</button></td>`:`<td class="${cls}">${txt}</td>`};
+  return `<div class="tbl sc"><table><thead><tr><th>المؤشر</th><th>المستهدف</th>${weeks.map(w=>`<th class="${w===cw?'cw':''}">${w===cw?'هالأسبوع':dateTxt(w)}</th>`).join('')}</tr></thead>
+   <tbody>${SC_ROWS.map(([k,l,typ])=>`<tr><th>${l}${typ==='manual'?' <span class="hint">(اضغطي الخانة)</span>':''}</th><td class="gl">${+G[k]?(typ==='money'?money(G[k]):nf(G[k])):'—'}</td>${weeks.map(w=>cell(k,w,typ)).join('')}</tr>`).join('')}</tbody></table></div>
+   <div class="y1foot"><p class="hint">الأرقام تنحسب تلقائيًا من الفرص والمالية. الأسبوع يبدأ الأحد. الأخضر وصل المستهدف، والأحمر ما وصل.</p><button class="mini" id="y1Goals" type="button">تعديل المستهدفات الأسبوعية</button></div>`;
+}
+
+function roadmap(){
+  const a=[...S.data.miles].sort(MODS.miles.sort);
+  if(!a.length)return `<p class="empty">ما فيه محطات للحين. أمثلة تبدئين فيها: أول عميلة من تيك توك، عميلتين دائمات، أول ٢٠ ألف، أول تجديد بسعر أعلى.<br><button class="btn primary sm" data-new="miles" style="margin-top:.7rem">+ أول محطة</button></p>`;
+  let lastM='';
+  return `<div class="road">${a.map(x=>{const m=(x.date||'').slice(0,7),hd=m!==lastM?(lastM=m,`<div class="rm">${m?monthLong(m):'بدون تاريخ'}</div>`):'';const late=x.status!=='done'&&x.date&&x.date<today();
+    return `${hd}<div class="rs ${x.status==='done'?'done':x.status==='risk'||late?'risk':x.status==='doing'?'doing':''}"><i></i>${cardHTML('miles',x)}</div>`}).join('')}</div>`;
+}
+
+function healthView(){
+  const h=y1Health(),dot=(s,t)=>`<span class="hd ${s}" title="${t}"></span>`;
+  if(!h.length)return '<p class="empty">ما فيه عميلات نشطات للحين. لما تتعاقدين مع فرصة، أضيفيها للعميلات وبتطلع صحتها هنا.</p>';
+  const ren=y1Renewals();
+  return `<div class="tbl"><table><thead><tr><th>العميلة</th><th>الصحة</th><th>الدفع</th><th>النتائج</th><th>التواصل</th><th>الراتب الشهري</th><th>النسبة</th><th>نمو مبيعاتها</th><th>آخر تقرير</th><th>التجديد</th></tr></thead><tbody>
+   ${h.map(r=>{const x=r.x,rn=r.renew?daysTo(r.renew):null;return `<tr><td><button class="lnk" data-go="client-${esc(clKey(x))}">${esc(x.name)}</button></td>
+    <td><span class="pill ${r.h}">${{good:'ممتازة',mid:'تحتاج انتباه',bad:'في خطر'}[r.h]}</span></td>
+    <td>${dot(r.pay,'الدفع')}${{good:'منتظم',mid:'—',bad:'متأخر'}[r.pay]}</td><td>${dot(r.res,'النتائج')}${{good:'تنمو',mid:'غير واضح',bad:'تنزل'}[r.res]}</td><td>${dot(r.com,'التواصل')}${{good:'مستمر',mid:'قليل',bad:'مراجعة فاتت'}[r.com]}</td>
+    <td>${+x.salary?money(x.salary):'—'}</td><td>${+x.rate?nf(x.rate)+'٪':'—'}</td><td>${r.g==null?'—':(r.g>=0?'+':'')+pct(r.g)}</td><td>${r.report?dateTxt(r.report):'<span class="hint">ما فيه</span>'}</td>
+    <td>${r.renew?`<span class="${rn!=null&&rn<=30?'late':''}">${dateTxt(r.renew)}${rn!=null&&rn<=30&&rn>=0?' · بعد '+nf(rn)+' يوم':''}</span>`:'<span class="hint">بدون عقد ساري</span>'}</td></tr>`}).join('')}</tbody></table></div>
+   <p class="hint" style="margin-top:.6rem">الصحة تنحسب من ٣ أشياء: انتظام الدفع (من المالية)، نمو مبيعاتها (من سجل المبيعات)، والتواصل (آخر ملاحظة أو مراجعة ربعية خلال ٣٠ يوم). التجديد من العقود السارية.${ren.some(r=>r.days>=0&&r.days<=30)?' <b>فيه تجديد خلال ٣٠ يوم.</b>':''}</p>`;
+}
+
+function reviewView(c){
+  const rv=S.data.checkins.filter(x=>x.period==='month').sort((a,b)=>(a.date||'')<(b.date||'')?1:-1);
+  return `<div class="y1foot" style="margin-bottom:1rem"><p>آخر كل شهر: الأرقام تتعبى تلقائيًا، وأنتِ تكتبين وش نجح ووش نغيّر.</p><button class="btn primary" id="y1Review" type="button">+ مراجعة ${monthLong(today().slice(0,7))}</button></div>
+   ${rv.length?`<div class="grid">${rv.slice(0,6).map(x=>cardHTML('checkins',x)).join('')}</div>${rv.length>6?'<button class="btn ghost" data-go="checkins" style="margin-top:.8rem">كل المراجعات</button>':''}`:'<p class="empty">ما فيه مراجعات شهرية للحين.</p>'}
+   <h3 class="sh">المخاطر والعوائق <button class="mini" data-new="risks">+ مخاطرة</button></h3>
+   ${S.data.risks.filter(x=>x.status!=='closed').length?`<div class="grid">${S.data.risks.filter(x=>x.status!=='closed').sort(MODS.risks.sort).map(x=>cardHTML('risks',x)).join('')}</div>`:'<p class="empty">ما فيه مخاطر مسجلة. فكري: وش أكثر شي ممكن يوقفك هالسنة؟ (الدراسة، الوقت، عميلة كبيرة تطلع…)</p>'}`;
+}
+
+const Y1TABS=[['over','نظرة عامة'],['pipe','المبيعات'],['week','الأسبوع'],['okr','أهداف الربع'],['road','المحطات'],['clients','صحة العميلات'],['review','المراجعة والمخاطر']];
+function rYear1(){
+  const c=y1Calc(),tab=Y1TABS.some(t=>t[0]===S.filter)?S.filter:'over';
+  let body='';
+  if(tab==='over')body=`${y1Kpis(c)}
+   <div class="y1two" style="margin-top:1.2rem"><div class="panel chart"><h4>الدخل الشهري مقابل المستهدف</h4><div dir="ltr">${barsTarget(c.months,c.mRev,c.goalM)}</div></div>
+    <div class="panel chart"><h4>الطريق للـ${nf(c.C.target)}</h4><div dir="ltr">${cumLine(c.months,c.mRev,c.C.target)}</div></div></div>
+   <div class="panel" style="margin-top:1rem"><h4>من وين يجي الدخل؟</h4>${(()=>{const t=[['ret','رواتب ثابتة'],['pct','نسبة مبيعات'],['one','مشاريع ومبالغ مقطوعة']].map(([k,l])=>[l,sum(c.mBy(k),v=>v)]),tot=sum(t,r=>r[1]);return tot?`<div class="mix">${t.map(([l,v],i)=>v?`<i style="flex:${v};--c:${['var(--accent)','var(--accent-2)','var(--info)'][i]}"></i>`:'').join('')}</div><div class="legend">${t.map(([l,v],i)=>`<span style="--c:${['var(--accent)','var(--accent-2)','var(--info)'][i]}">${l}: ${money(v)} (${pct(v/tot)})</span>`).join('')}</div><p class="hint" style="margin-top:.5rem">الوكالات القوية تخلي الثابت أكثر من نص الدخل، عشان الشهر الضعيف ما يهزها.</p>`:'<p class="empty">أول ما تسجلين دفعة في المالية، بيطلع هنا توزيع الدخل.</p>'})()}</div>`;
+  else if(tab==='pipe')body=`${pipeStats()}<div class="y1foot" style="margin:1rem 0"><p class="hint">اسحبي البطاقة لمرحلة ثانية، أو استخدمي أزرارها. الفرصة اللي ما تواصلتي معها ٧ أيام تطلع «بردت».</p><button class="btn primary" data-new="deals">+ فرصة</button></div>${S.data.deals.length?pipeBoard():'<p class="empty">ما فيه فرص للحين. اكتبي ٥ أسماء من معارفك عندهم متاجر، وأضيفيهم كعميلات محتملات.</p>'}`;
+  else if(tab==='week')body=scorecard(c);
+  else if(tab==='okr')body=`<div class="y1foot" style="margin-bottom:.4rem"><span></span><button class="btn primary" data-new="okrs">+ نتيجة رئيسية</button></div>${okrsView()}`;
+  else if(tab==='road')body=`<div class="y1foot" style="margin-bottom:1rem"><p class="hint">من ${monthLong(c.C.start.slice(0,7))} إلى ${monthLong(addMonths(c.C.end.slice(0,7),-1))}.</p><button class="btn primary" data-new="miles">+ محطة</button></div>${roadmap()}`;
+  else if(tab==='clients')body=healthView();
+  else body=reviewView(c);
+  return `${y1Hero(c)}${y1Nba(c)}
+   <div class="seg y1tabs">${Y1TABS.map(([k,l])=>`<button data-filter="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</div>
+   <div class="y1body">${body}</div>`;
 }
 
 /* ---------- calendar ---------- */
@@ -1503,7 +1879,7 @@ function rMore(){
   return `<div class="ph"><div><h2>كل الأدوات</h2></div></div>
    <h3 class="sh">الإشعارات</h3><div class="panel" style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between"><div><b>ملخص مهامك كل يوم الساعة ٩ الصبح</b><p id="pushState" style="margin:.3rem 0 0;color:var(--faint);font-size:.9rem">نتحقق من حالة الإشعارات…</p></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn primary" id="pushOn" type="button">فعّلي الإشعارات</button><button class="btn ghost" id="pushTest" type="button" hidden>إشعار تجربة</button></div></div>
    <h3 class="sh">حياتي</h3><div class="mgrid">${t('life','أهدافي',nf(activeLife().length)+' هدف نشط')}${t('checkins','المراجعات',nf(S.data.checkins.length)+' مراجعة')}${t('vision','لوحة الأحلام','الأحلام الكبيرة')}</div>
-   <h3 class="sh">صفحات</h3><div class="mgrid">${t('assistant','المساعد الذكي','اسأليه عن أي شي في لوحتك')}${t('reports','التقارير','الأداء والدخل')}${t('niche','قرار التخصص','وين تميزنا؟')}${t('strategy','الاستراتيجية','رؤية LA FER')}${t('search','البحث','في كل الأقسام')}</div>
+   <h3 class="sh">صفحات</h3><div class="mgrid">${t('year1','مشروع السنة الأولى','الطريق للـ٦٠ ألف')}${t('assistant','المساعد الذكي','اسأليه عن أي شي في لوحتك')}${t('reports','التقارير','الأداء والدخل')}${t('niche','قرار التخصص','وين تميزنا؟')}${t('strategy','الاستراتيجية','رؤية LA FER')}${t('search','البحث','في كل الأقسام')}</div>
    ${BIZ().map(([g,ks])=>`<h3 class="sh">${g}</h3><div class="mgrid">${ks.map(k=>t(k,MODS[k].title,nf(S.data[k].length)+' سجل')).join('')}</div>`).join('')}
    <h3 class="sh">أدوات</h3><div class="mgrid">${t('pricing','حاسبة الأسعار','تكلفة العباية وسعرها وربحها')}${t('backup','النسخ والتصدير','إكسل ونسخة احتياطية')}</div>`;
 }
@@ -1550,10 +1926,10 @@ function fieldHTML0(f,v){const[k,l,t,o={}]=f;
   if(t==='image')return `<label class="full">${l}<input type="file" name="${k}" accept="image/*">${v?`<img class="prev" src="${esc(/^https?:/.test(v)?v:'/_blob/'+v)}" alt="" onerror="this.remove()">`:'<span class="hint">اختياري: صورة تعبّر عن الحلم</span>'}</label>`;
   if(t==='check')return `<label class="chk"><input type="checkbox" name="${k}"${v?' checked':''}>${l}</label>`;
   if(t==='select')return `<label class="${full}">${l}<select name="${k}">${o.o.map(([a,b])=>`<option value="${esc(a)}"${String(a)===String(v??'')?' selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
-  if(t==='textarea')return `<label class="${full}">${l}<textarea name="${k}">${esc(v)}</textarea></label>`;
-  return `<label class="${full}">${l}<input name="${k}" type="${t==='number'?'text':t}" value="${esc(v??'')}"${o.req?' required':''}${t==='number'?' inputmode="decimal" dir="ltr" style="text-align:right" data-num="1"':''}></label>`;
+  if(t==='textarea')return `<label class="${full}">${l}<textarea name="${k}"${o.ph?` placeholder="${esc(o.ph)}"`:''}>${esc(v)}</textarea></label>`;
+  return `<label class="${full}">${l}<input name="${k}" type="${t==='number'?'text':t}" value="${esc(v??'')}"${o.req?' required':''}${o.ph?` placeholder="${esc(o.ph)}"`:''}${t==='number'?' inputmode="decimal" dir="ltr" style="text-align:right" data-num="1"':''}></label>`;
 }
-function defaultFor(o){if(!o||o.def==null)return '';if(o.def==='_today')return today();if(o.def==='_month')return today().slice(0,7);if(o.def==='_week'){const d=new Date(today()+'T00:00');return addDays(today(),-d.getDay())}return o.def}
+function defaultFor(o){if(!o||o.def==null)return '';if(o.def==='_today')return today();if(o.def==='_q')return curQ();if(o.def==='_month')return today().slice(0,7);if(o.def==='_week'){const d=new Date(today()+'T00:00');return addDays(today(),-d.getDay())}return o.def}
 function openForm(mk,item,prefill,after){
   const m=MODS[mk],it=item||{};
   FORM={mk,item,after};
@@ -1585,6 +1961,7 @@ $('#frm').addEventListener('submit',async e=>{
       if(t==='image'){const file=el.files&&el.files[0];if(file){if(!CAP.assets)throw {code:'no_assets'};toast('نرفع الصورة…');const up=await CAP.assets.upload(await shrinkImage(file));v[k]=up.id}else v[k]=item?item[k]||'':'';continue}
       v[k]=t==='check'?el.checked:(t==='number'?num(el.value):el.value.trim())}
     if(mk==='finance'&&item&&num(item.paid)!==v.paid)v.payments=null;
+    if(mk==='deals'){if(v.status==='lost'&&!v.lostReason){const el=e.target.elements.lostReason;if(el)el.focus();return toast('اختاري سبب عدم التعاقد، عشان نتعلم منه')}v.reached=reach({...(item||{}),...v},v.status);if(v.status==='won'&&!(item&&item.wonAt))v.wonAt=today()}
     let ref;
     if(m.idField){const id=v[m.idField];ref=refs[mk].doc(id);await ref.set(item?{...stripId(item),...v}:v);if(item&&item.id!==id)await refs[mk].doc(item.id).delete()}
     else if(item){ref=refs[mk].doc(item.id);await ref.set({...stripId(item),...v})}
@@ -1598,7 +1975,7 @@ const stripId=x=>{const{id,...r}=x;return r};
 document.addEventListener('click',async e=>{
   const t=e.target;
   const ed=t.closest('[data-edit]');if(ed){const k=ed.dataset.edit;const it=S.data[k].find(x=>x.id===ed.dataset.id);if(it)openForm(k,it);return}
-  const nw=t.closest('[data-new]');if(nw){const k=nw.dataset.new;if(nw.dataset.kind)return openForm(k,null,{kind:nw.dataset.kind});const pre=nw.dataset.date?(k==='tasks'?{due:nw.dataset.date}:{date:nw.dataset.date}):null;return openForm(k,null,pre)}
+  const nw=t.closest('[data-new]');if(nw){const k=nw.dataset.new;if(nw.dataset.kind)return openForm(k,null,{kind:nw.dataset.kind});if(nw.dataset.q)return openForm(k,null,{quarter:nw.dataset.q,...(nw.dataset.obj?{objective:nw.dataset.obj}:{})});const pre=nw.dataset.date?(k==='tasks'?{due:nw.dataset.date}:{date:nw.dataset.date}):null;return openForm(k,null,pre)}
   const fl=t.closest('[data-filter]');if(fl){S.filter=fl.dataset.filter;return render()}
   const cal=t.closest('[data-cal]');if(cal){const d=+cal.dataset.cal;if(d===0){S.calM=today().slice(0,7);S.calDay=today()}else S.calM=addMonths(S.calM,d);return render()}
   const day=t.closest('[data-day]');if(day){S.calDay=day.dataset.day;if(S.calDay.slice(0,7)!==S.calM)S.calM=S.calDay.slice(0,7);return render()}
@@ -1631,6 +2008,36 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('change',e=>{if(e.target.id==='impJ'&&e.target.files[0])importJson(e.target.files[0])});
 
+
+/* ============ مشروع السنة: الإجراءات والسحب ============ */
+async function moveDeal(x,st,ev){
+  if(st==='lost')return openMini('ليش ما تمّت؟ · '+x.name,[['r','السبب','select',{o:LOST_R.slice(1),val:'price'}],['note','ملاحظة تتعلمين منها','textarea',{full:1}]],async v=>{await refs.deals.doc(x.id).update({status:'lost',lostReason:v.r||'price',lostAt:today(),notes:[x.notes,v.note].filter(Boolean).join('\n')});toast('تم. السبب محفوظ عشان نتعلم منه')});
+  const up={status:st,reached:reach(x,st),lastContact:today()};if(st==='won'&&!x.wonAt)up.wonAt=today();
+  await refs.deals.doc(x.id).update(up);
+  if(st==='won'){burst(ev&&ev.clientX||innerWidth/2,ev&&ev.clientY||innerHeight/2);toast('مبروك! عميلة جديدة ✦ أضيفيها للعميلات')}else toast('انتقلت إلى: '+lbl(PIPE.map(p=>[p[0],p[1]]),st));
+}
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('[data-drag]');if(!c)return;e.dataTransfer.setData('text/plain',c.dataset.drag);e.dataTransfer.effectAllowed='move';c.classList.add('dragging')});
+document.addEventListener('dragend',()=>document.querySelectorAll('.dragging,.dropok').forEach(x=>x.classList.remove('dragging','dropok')));
+document.addEventListener('dragover',e=>{const col=e.target.closest&&e.target.closest('[data-drop]');if(!col)return;e.preventDefault();document.querySelectorAll('.dropok').forEach(x=>x!==col&&x.classList.remove('dropok'));col.classList.add('dropok')});
+document.addEventListener('drop',e=>{const col=e.target.closest&&e.target.closest('[data-drop]');if(!col)return;e.preventDefault();col.classList.remove('dropok');const id=e.dataTransfer.getData('text/plain'),x=S.data.deals.find(d=>d.id===id);if(x&&(x.status||'lead')!==col.dataset.drop)moveDeal(x,col.dataset.drop,e).catch(err=>toast(errMsg(err)))});
+
+document.addEventListener('click',async e=>{
+  const t=e.target;
+  const tb=t.closest('[data-y1tab]');if(tb){const k=tb.dataset.y1tab;if(Y1TABS.some(x=>x[0]===k)){S.filter=k;render();const s=$('.y1tabs');if(s)s.scrollIntoView({behavior:'smooth',block:'start'})}else go(k);return}
+  if(t.closest('#y1Set')){const C=Y1();return openMini('هدف مشروع السنة',[['title','اسم الهدف','text',{val:C.title,full:1}],['target','المبلغ المستهدف (ر.س)','number',{val:C.target}],['start','البداية','date',{val:C.start}],['end','الموعد','date',{val:C.end}]],async v=>{const tg=num(v.target);if(!tg||!v.start||!v.end||v.end<=v.start)throw new Error('bad');await settingsRef.doc('year1').set({...(S.y1||{}),title:v.title||Y1_DEF.title,target:tg,start:v.start,end:v.end});toast('تم تحديث الهدف')})}
+  if(t.closest('#y1Goals')){const G=Y1().goals;return openMini('المستهدفات الأسبوعية',SC_ROWS.map(([k,l,typ])=>[k,l+(typ==='money'?' (ر.س)':''),'number',{val:G[k]??''}]),async v=>{const g={};for(const[k]of SC_ROWS)g[k]=num(v[k])||0;await settingsRef.doc('year1').set({...(S.y1||{}),goals:g});toast('تم الحفظ')})}
+  const tt=t.closest('[data-y1tt]');if(tt){const ws=tt.dataset.y1tt,r=S.data.wscore.find(x=>x.id===ws)||{};return openMini('فيديوهات تيك توك · أسبوع '+dateTxt(ws),[['n','كم فيديو نشرتي هالأسبوع؟','number',{val:r.tiktok??''}]],async v=>{await refs.wscore.doc(ws).set({...r,tiktok:num(v.n)||0,id:undefined});toast('تم التسجيل')})}
+  if(t.closest('#y1Review')){const c=y1Calc(),m=today().slice(0,7),inM=d=>!!d&&d.slice(0,7)===m,D=S.data.deals;
+    return openForm('checkins',null,{period:'month',date:today(),wins:`الأرقام (${monthLong(m)}): المحصّل ${money(c.thisM)} · العميلات الدائمات ${nf(c.ret.length)} · فرص جديدة ${nf(c.newLeads)} · عروض ${nf(D.filter(x=>inM((x.reached||{}).proposal)).length)} · تعاقدات ${nf(c.wonM)} · المحقق من الهدف ${money(c.achieved)} (${pct(c.achieved/c.C.target)})\n\nوش نجح:\n`})}
+  const ac=t.closest('[data-act]');if(!ac)return;
+  const a=ac.dataset.act;if(!['stage','toClient','msTask'].includes(a))return;
+  const x=(S.data[ac.dataset.mod]||[]).find(i=>i.id===ac.dataset.id);if(!x)return;
+  try{
+    if(a==='stage'){ac.disabled=true;await moveDeal(x,ac.dataset.arg,e);ac.disabled=false}
+    else if(a==='toClient')openForm('clients',null,{name:x.name,kind:x.kind||'',status:'active',source:lbl(DSRC,x.source)+(x.refBy?' · '+x.refBy:''),contact:x.contact||'',start:today(),srcType:x.source==='ref'?'ref':x.source==='tiktok'?'social':'other'});
+    else if(a==='msTask')openForm('tasks',null,{area:'LA FER',party:x.title,due:x.date,owner:x.owner||''});
+  }catch(err){toast(errMsg(err));ac.disabled=false}
+});
 </script>
 </body>
 </html>
